@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "project": {
+    "name": "tspace official",
+    "productType": "Corporate technology website",
+    "stack": ["Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "Motion"]
+  },
+  "sources": {
+    "tokens": [],
+    "components": [],
+    "assets": [],
+    "instructions": [
+      "AGENTS.md"
+    ]
+  },
+  "design": {
+    "colorMode": "light",
+    "colors": {
+      "gold": "#D4AF37",
+      "goldDark": "#9A7414",
+      "white": "#FFFFFF",
+      "milk": "#F8F6F0",
+      "charcoal": "#1A1A1A"
+    },
+    "typography": {
+      "display": "Manrope (serif reserved for the temporary logo only)",
+      "body": "Manrope"
+    },
+    "spacing": {},
+    "radius": {},
+    "shadows": {},
+    "motion": {},
+    "density": "spacious"
+  },
+  "components": {
+    "installed": [],
+    "preferredPrimitives": [],
+    "patterns": []
+  },
+  "constraints": {
+    "must": [
+      "Present Tarispace as a corporate technology company",
+      "Use light white and milk surfaces with restrained gold accents",
+      "Keep claims verifiable and clearly label unfinished content"
+    ],
+    "avoid": [
+      "Dark backgrounds",
+      "Blue SaaS styling",
+      "Fabricated metrics, testimonials, clients, or products",
+      "Excessive glass effects and decorative gradients"
+    ]
+  },
+  "decisions": [
+    {
+      "decision": "Use a single full-viewport, image-backed hero composition across all public pages while preserving the established header.",
+      "reason": "The selected custom photography creates immediate corporate presence without a split-screen layout; a controlled charcoal overlay preserves readability and restrained gold remains the only accent."
+    },
+    {
+      "decision": "Use restrained gold-and-milk hover feedback across navigation, text links, cards, logo, and calls to action.",
+      "reason": "Consistent color, underline, border, and subtle motion cues make interactivity clear while preserving the premium corporate tone and avoiding layout shifts."
+    },
+    {
+      "decision": "Use varied image-backed editorial heroes and content-led compositions for Phase 1B inner pages.",
+      "reason": "This preserves the approved photography-led brand direction while avoiding a repeated generic page template and keeping long-form corporate content clear."
+    },
+    {
+      "decision": "Use a compact light corporate admin workspace with a persistent sidebar, restrained gold active states, and content-first tables and forms.",
+      "reason": "The administration area prioritizes operational clarity and brand continuity without decorative charts or unsupported statistics."
+    },
+    {
+      "decision": "Present administrator authentication as an isolated, full-screen milk-and-white security surface without the public header or footer.",
+      "reason": "A single centered panel, explicit restricted-access language, generous spacing, and restrained gold security cues make the entry point focused, trustworthy, and consistent with the corporate brand."
+    }
+  ],
+  "evidence": [
+    {
+      "fact": "project.instructions",
+      "source": "AGENTS.md"
+    }
+  ],
+  "generatedAt": "2026-10-15T19:01:52.741Z"
+}

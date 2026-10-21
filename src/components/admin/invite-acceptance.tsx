@@ -1,0 +1,12 @@
+"use client";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { Button } from "@/components/ui/button";
+import { createClient } from "@/lib/supabase/client";
+
+export function InviteAcceptance(){
+ const router=useRouter(); const [ready,setReady]=useState(false); const [message,setMessage]=useState("Validating your invitation…"); const [pending,setPending]=useState(false);
+ useEffect(()=>{void(async()=>{const supabase=createClient();const hash=new URLSearchParams(window.location.hash.slice(1));const access=hash.get("access_token"),refresh=hash.get("refresh_token");const code=new URL(window.location.href).searchParams.get("code");let error=null;if(access&&refresh)({error}=await supabase.auth.setSession({access_token:access,refresh_token:refresh}));else if(code)({error}=await supabase.auth.exchangeCodeForSession(code));else error=new Error("Invitation credentials are missing.");window.history.replaceState({},document.title,window.location.pathname);if(error){setMessage("This invitation is invalid or has expired. Request a new invitation.");return}setReady(true);setMessage("Choose a private password for your administrator account.");})()},[]);
+ async function submit(event:React.FormEvent<HTMLFormElement>){event.preventDefault();setPending(true);const data=new FormData(event.currentTarget),password=String(data.get("password")??""),confirm=String(data.get("confirm")??"");if(password.length<12||password!==confirm){setMessage("Use at least 12 characters and make both entries match.");setPending(false);return}const {error}=await createClient().auth.updateUser({password});if(error){setMessage("The password could not be saved. Request a new invitation if the link expired.");setPending(false);return}router.replace("/admin");router.refresh();}
+ return <form onSubmit={submit} className="mt-8 space-y-5"><p role="status" className="text-sm leading-6 text-muted-foreground">{message}</p>{ready?<><label className="block text-sm font-semibold">New password<input name="password" type="password" autoComplete="new-password" minLength={12} required className="mt-2 w-full rounded-md border border-input px-3.5 py-3"/></label><label className="block text-sm font-semibold">Confirm password<input name="confirm" type="password" autoComplete="new-password" minLength={12} required className="mt-2 w-full rounded-md border border-input px-3.5 py-3"/></label><Button type="submit" className="w-full" disabled={pending}>{pending?"Securing account…":"Set password and continue"}</Button></>:null}</form>;
+}

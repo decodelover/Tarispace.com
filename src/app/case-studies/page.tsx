@@ -1,0 +1,9 @@
+import type { Metadata } from "next";
+import { Container } from "@/components/container";
+import { EmptyState } from "@/components/empty-state";
+import { PageCta } from "@/components/page-cta";
+import { PageHero } from "@/components/page-hero";
+import { getPublishedCaseStudies } from "@/lib/data/public-content";
+export const metadata:Metadata={title:"Case Studies",description:"Approved Tarispace project case studies and verified results."};
+export const instant=false;
+export default async function Page(){const result=await getPublishedCaseStudies();return <><PageHero eyebrow="Case studies" title="Verified work, presented responsibly." description="Only approved project information and substantiated outcomes are published here." image="/images/hero-company.png" variant="editorial" breadcrumbs={[{label:"Home",href:"/"},{label:"Case studies"}]}/><section className="bg-white py-20 sm:py-24"><Container>{result.error?.code==="query_failed"?<EmptyState eyebrow="Temporarily unavailable" title="Case studies could not be loaded." description="Please try again later."/>:result.data.length?<div className="grid gap-8 lg:grid-cols-2">{result.data.map(x=><article key={x.id} className="rounded-xl border border-foreground/10 bg-milk p-7"><p className="eyebrow">Published case study</p><h2 className="mt-4 text-2xl font-semibold">{x.title}</h2><p className="mt-4 text-sm leading-7 text-muted-foreground">{x.summary}</p>{x.verified_results?<div className="mt-6 border-t border-foreground/10 pt-5"><h3 className="text-sm font-semibold">Verified results</h3><p className="mt-2 whitespace-pre-wrap text-sm leading-7 text-muted-foreground">{x.verified_results}</p></div>:null}</article>)}</div>:<EmptyState eyebrow="No published case studies" title="Approved work will appear here." description="Tarispace will not publish invented results or customer endorsements."/>}</Container></section><PageCta/></>}
