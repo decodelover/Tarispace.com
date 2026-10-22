@@ -10,13 +10,23 @@ import { cn } from "@/lib/utils";
 
 export function MobileNav() {
   const [open, setOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!open) return;
+    const trigger = triggerRef.current;
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
+      if (event.key !== "Tab") return;
+      const focusable = dialogRef.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])');
+      if (!focusable?.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     };
 
     document.body.style.overflow = "hidden";
@@ -26,6 +36,7 @@ export function MobileNav() {
     return () => {
       document.body.style.overflow = "";
       document.removeEventListener("keydown", handleKeyDown);
+      trigger?.focus();
     };
   }, [open]);
 
@@ -33,6 +44,7 @@ export function MobileNav() {
     <div className="lg:hidden">
       <button
         type="button"
+        ref={triggerRef}
         aria-expanded={open}
         aria-controls="mobile-navigation"
         aria-label={open ? "Close navigation menu" : "Open navigation menu"}
@@ -43,7 +55,7 @@ export function MobileNav() {
       </button>
 
       {open && (
-        <div className="fixed inset-0 z-50 bg-white" id="mobile-navigation">
+        <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="Site navigation" className="fixed inset-0 z-50 overflow-y-auto bg-white" id="mobile-navigation">
           <div className="flex h-[4.75rem] items-center justify-between border-b border-foreground/10 px-5 sm:h-20 sm:px-8">
             <Logo />
             <button
@@ -56,7 +68,7 @@ export function MobileNav() {
               <X className="size-5" aria-hidden="true" />
             </button>
           </div>
-          <nav aria-label="Mobile navigation" className="flex h-[calc(100%-5rem)] flex-col px-5 py-8 sm:px-8">
+          <nav aria-label="Mobile navigation" className="flex min-h-[calc(100svh-4.75rem)] flex-col px-5 py-8 sm:min-h-[calc(100svh-5rem)] sm:px-8">
             <ul className="divide-y divide-foreground/10 border-y border-foreground/10">
               {navigation.map((item, index) => (
                 <li key={item.href}>

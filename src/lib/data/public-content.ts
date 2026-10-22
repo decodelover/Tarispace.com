@@ -3,6 +3,7 @@ import { cache } from "react";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/server";
 import type { Database } from "@/types/database.types";
+import { parseApprovedPublicSettings, type ApprovedPublicSettings } from "@/lib/site-settings";
 
 type Tables = Database["public"]["Tables"];
 export type BackendError = { code: "not_configured" | "query_failed"; message: string };
@@ -41,6 +42,12 @@ export async function getPublishedSolutions(): Promise<BackendResult<Tables["sol
   return queryRows(() => supabase.from("solutions").select("*").eq("status", "published").order("created_at", { ascending: false }), []);
 }
 
+export const getPublishedSolutionBySlug = cache(async function getPublishedSolutionBySlug(slug: string): Promise<BackendResult<Tables["solutions"]["Row"] | null>> {
+  if (!isSupabaseConfigured()) return unavailable(null);
+  const supabase = await createClient();
+  return queryRows(() => supabase.from("solutions").select("*").eq("slug", slug).eq("status", "published").maybeSingle(), null);
+});
+
 export async function getPublishedCaseStudies(): Promise<BackendResult<Tables["case_studies"]["Row"][]>> {
   if (!isSupabaseConfigured()) return unavailable([]);
   const supabase = await createClient();
@@ -70,3 +77,11 @@ export async function getPublicSiteSettings(): Promise<BackendResult<Pick<Tables
   const supabase = await createClient();
   return queryRows(() => supabase.from("site_settings").select("key, value").eq("is_public", true).order("key"), []);
 }
+
+export const getApprovedPublicSettings = cache(async function getApprovedPublicSettings(): Promise<BackendResult<ApprovedPublicSettings>> {
+  const result = await getPublicSiteSettings();
+  return {
+    data: parseApprovedPublicSettings(result.data),
+    error: result.error,
+  } as BackendResult<ApprovedPublicSettings>;
+});

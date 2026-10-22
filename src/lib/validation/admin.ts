@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { siteSettingInputSchema } from "@/lib/site-settings";
 
 const slug = z.string().trim().min(2).max(160).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const optionalText = (max: number) => z.string().trim().max(max).transform((value) => value || null);
@@ -51,10 +52,7 @@ export const inquiryUpdateSchema = z.object({
   internalNotes: optionalText(5000),
 });
 
-export const settingSchema = z.object({
-  key: z.string().trim().regex(/^[a-z][a-z0-9_.-]{1,99}$/),
-  value: z.string().trim().max(10000), isPublic: z.enum(["true", "false"]).transform((value) => value === "true"),
-});
+export const settingSchema = siteSettingInputSchema;
 
 export const mediaMetaSchema = z.object({
   altText: optionalText(300),

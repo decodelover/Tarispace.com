@@ -21,7 +21,7 @@ export default function Home() {
             <span className="sm:block">Real-World Impact.</span>
           </>
         }
-        description="Tarispace creates intelligent software, digital platforms, and scalable technology solutions for modern businesses."
+        description="Tarispace designs and develops software, digital platforms, and technology systems for businesses and organizations."
       >
         <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
           <Link href="/services" className={buttonVariants({ variant: "accent", size: "xl" })}>
@@ -55,7 +55,7 @@ export default function Home() {
                 <SectionHeading
                   eyebrow="Our expertise"
                   title="Technology capabilities shaped around business needs."
-                  description="A proposed, editable capability set spanning product thinking, experience design, and dependable software delivery. Final offerings remain subject to company approval."
+                  description="Service areas span product planning, experience design, software development, enterprise systems, and automation."
                 />
               </div>
               <div className="lg:col-span-4 lg:flex lg:justify-end">
@@ -83,10 +83,10 @@ export default function Home() {
               <SectionHeading
                 eyebrow="Why Tarispace"
                 title="Clear decisions from strategy through delivery."
-                description="Good technology starts with understanding the problem and earns trust through disciplined execution."
+                description="Good technology begins with a clear understanding of the problem and the people affected by it."
               />
               <p className="mt-8 max-w-md border-l-2 border-gold pl-5 text-sm font-medium leading-6 text-foreground/75">
-                No inflated claims. No technology for its own sake.
+                Decisions stay connected to the operating need, from discovery through delivery.
               </p>
             </MotionReveal>
             <div className="grid gap-x-8 sm:grid-cols-2 lg:col-span-7">
@@ -113,7 +113,7 @@ export default function Home() {
               <SectionHeading
                 eyebrow="Our solutions"
                 title="Digital products designed to remain useful as needs evolve."
-                description="Tarispace is developing a focused portfolio of digital platforms and software products. A solution will appear here only when it is real, verified, and ready to be introduced."
+                description="Tarispace designs customer portals, workflow systems, automation tools, and connected digital platforms around specific operating needs."
               />
               <Link href="/solutions" className={cn(buttonVariants({ variant: "link" }), "mt-8")}>
                 Explore the solutions space
@@ -125,9 +125,9 @@ export default function Home() {
                 <div className="flex items-center justify-between gap-4 border-b border-foreground/10 pb-5">
                   <div>
                     <p className="text-[0.68rem] font-semibold tracking-[0.1em] text-gold-dark uppercase">Product principles</p>
-                    <p className="mt-1.5 text-sm font-semibold">The standard for future Tarispace solutions</p>
+                    <p className="mt-1.5 text-sm font-semibold">The standard for Tarispace solutions</p>
                   </div>
-                  <span className="rounded-full bg-milk px-3 py-1 text-[0.65rem] font-semibold text-muted-foreground">In development</span>
+                  <span className="rounded-full bg-milk px-3 py-1 text-[0.65rem] font-semibold text-muted-foreground">Delivery standard</span>
                 </div>
                 <div className="divide-y divide-foreground/10">
                   {[
@@ -158,7 +158,7 @@ export default function Home() {
                 <SectionHeading
                   eyebrow="Focus areas"
                   title="Technology that respects the operating context."
-                  description="These are intended areas of focus, not claims of completed client work. Each sector brings different users, responsibilities, and constraints."
+                  description="Each industry has different users, responsibilities, access conditions, and operating constraints."
                 />
               </div>
               <div className="lg:col-span-4 lg:flex lg:justify-end">
@@ -223,14 +223,14 @@ export default function Home() {
                 <SectionHeading
                   eyebrow="Insights"
                   title="Useful thinking, published with care."
-                  description="The Tarispace editorial space is being prepared for approved perspectives, practical guides, and company news."
+                  description="Read Tarispace perspectives on product planning, software delivery, automation, and digital operations."
                 />
               </div>
               <div className="lg:col-span-5">
                 <div className="rounded-lg bg-milk p-6 sm:p-8">
-                  <p className="text-[0.68rem] font-semibold tracking-[0.1em] text-gold-dark uppercase">Publication status</p>
-                  <p className="mt-4 text-lg font-semibold tracking-[-0.02em]">Editorial desk in preparation.</p>
-                  <p className="mt-2 text-sm leading-6 text-muted-foreground">No placeholder articles or fabricated company news.</p>
+                  <p className="text-[0.68rem] font-semibold tracking-[0.1em] text-gold-dark uppercase">From the Tarispace desk</p>
+                  <p className="mt-4 text-lg font-semibold tracking-[-0.02em]">Practical thinking for better digital decisions.</p>
+                  <p className="mt-2 text-sm leading-6 text-muted-foreground">Explore concise perspectives on scoping, automation, delivery, and operating software well.</p>
                   <Link href="/insights" className={cn(buttonVariants({ variant: "link" }), "mt-6")}>
                     Visit Insights
                     <ArrowRight aria-hidden="true" />

@@ -3,6 +3,7 @@ import { DM_Serif_Display, Manrope } from "next/font/google";
 import type { ReactNode } from "react";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { absoluteSiteUrl, getOfficialSiteUrl, getConfiguredSiteUrl, isIndexingEnabled, serializeJsonLd } from "@/lib/metadata";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -19,13 +20,14 @@ const dmSerif = DM_Serif_Display({
 });
 
 export const metadata: Metadata = {
-  metadataBase: process.env.NEXT_PUBLIC_SITE_URL ? new URL(process.env.NEXT_PUBLIC_SITE_URL) : undefined,
+  metadataBase: getConfiguredSiteUrl() ?? undefined,
   title: {
     default: "Tarispace | Digital Solutions for Real-World Impact",
     template: "%s | Tarispace",
   },
   description:
-    "Tarispace Digital Solutions Ltd designs and develops thoughtful digital solutions for businesses and organizations.",
+    "Tarispace Digital Solutions Ltd is a Nigerian information technology and digital solutions company.",
+  ...(absoluteSiteUrl("/") ? { alternates: { canonical: absoluteSiteUrl("/")! } } : {}),
   applicationName: "Tarispace",
   keywords: [
     "Tarispace",
@@ -40,18 +42,34 @@ export const metadata: Metadata = {
     siteName: "Tarispace",
     title: "Tarispace | Technology Built for Real-World Impact",
     description:
-      "Thoughtful digital solutions designed for businesses and organizations.",
+      "Software, digital platforms, and technology systems for businesses and organizations.",
   },
-  robots: {
-    index: true,
-    follow: true,
+  twitter: {
+    card: "summary",
+    title: "Tarispace | Technology Built for Real-World Impact",
+    description: "Software, digital platforms, and technology systems for businesses and organizations.",
   },
+  robots: isIndexingEnabled() ? { index: true, follow: true } : { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+  const siteUrl = getOfficialSiteUrl();
+  const organization = siteUrl
+    ? {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        name: "Tarispace Digital Solutions Ltd",
+        legalName: "Tarispace Digital Solutions Ltd",
+        alternateName: "Tarispace",
+        foundingDate: "2025-10-15",
+        url: siteUrl.toString(),
+      }
+    : null;
+
   return (
     <html lang="en" className={`${manrope.variable} ${dmSerif.variable}`}>
       <body className="flex min-h-screen flex-col">
+        {organization ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(organization) }} /> : null}
         <a
           href="#main-content"
           className="fixed top-3 left-3 z-[100] -translate-y-24 rounded-md bg-foreground px-4 py-2 text-sm font-semibold text-white transition-[background-color,transform] hover:bg-gold-dark focus:translate-y-0"

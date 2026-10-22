@@ -1,9 +1,10 @@
 "use server";
 
-import sanitizeHtml from "sanitize-html";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth/admin";
+import { extensionForMediaType, isAllowedMediaType, matchesMediaSignature } from "@/lib/security/media";
+import { richTextPlainText, sanitizeRichText } from "@/lib/security/rich-text";
 import { createClient } from "@/lib/supabase/server";
 import {
   careerSchema, caseStudySchema, inquiryUpdateSchema, mediaMetaSchema,
@@ -24,7 +25,7 @@ async function adminClient() { await requireAdmin(); return createClient(); }
 function publicPaths(table: keyof typeof routes, slug?: string) {
   revalidatePath(routes[table]);
   if (table === "services") { revalidatePath("/services"); if (slug) revalidatePath(`/services/${slug}`); }
-  if (table === "solutions") revalidatePath("/solutions");
+  if (table === "solutions") { revalidatePath("/solutions"); if (slug) revalidatePath(`/solutions/${slug}`); }
   if (table === "posts") { revalidatePath("/insights"); if (slug) revalidatePath(`/insights/${slug}`); }
   if (table === "case_studies") revalidatePath("/case-studies");
   if (table === "career_openings") revalidatePath("/careers");
@@ -41,27 +42,34 @@ export async function saveService(formData: FormData) {
   const { id, imagePath, sortOrder, ...rest } = parsed.data;
   const payload = { ...rest, image_path:imagePath, sort_order:sortOrder };
   const supabase = await adminClient();
-  const result = id ? await supabase.from("services").update(payload).eq("id",id) : await supabase.from("services").insert(payload);
+  const previous = id ? await supabase.from("services").select("slug").eq("id", id).maybeSingle() : null;
+  if (previous?.error || (id && !previous?.data)) done(routes.services, "The service no longer exists. Refresh and try again.", "error");
+  const previousSlug=previous?.data?.slug;
+  const result = id ? await supabase.from("services").update(payload).eq("id",id).select("id").single() : await supabase.from("services").insert(payload).select("id").single();
   if (result.error) done(routes.services, result.error.message, "error");
-  publicPaths("services", rest.slug); done(routes.services, id ? "Service updated." : "Service created.");
+  publicPaths("services", rest.slug); if(previousSlug&&previousSlug!==rest.slug)revalidatePath(`/services/${previousSlug}`); done(routes.services, id ? "Service updated." : "Service created.");
 }
 
 export async function saveSolution(formData: FormData) {
   const parsed=solutionSchema.safeParse({id:text(formData,"id"),title:text(formData,"title"),slug:text(formData,"slug"),summary:text(formData,"summary"),description:text(formData,"description"),thumbnail:text(formData,"thumbnail"),productUrl:text(formData,"productUrl"),status:text(formData,"status")});
   if(!parsed.success) done(routes.solutions,parsed.error.issues[0]?.message??"Review the solution fields.","error");
   const {id,productUrl,...rest}=parsed.data; const payload={...rest,product_url:productUrl}; const supabase=await adminClient();
-  const result=id?await supabase.from("solutions").update(payload).eq("id",id):await supabase.from("solutions").insert(payload);
-  if(result.error) done(routes.solutions,result.error.message,"error"); publicPaths("solutions"); done(routes.solutions,id?"Solution updated.":"Solution created.");
+  const previous=id?await supabase.from("solutions").select("slug").eq("id",id).maybeSingle():null;if(previous?.error||(id&&!previous?.data))done(routes.solutions,"The solution no longer exists. Refresh and try again.","error");
+  const previousSlug=previous?.data?.slug;
+  const result=id?await supabase.from("solutions").update(payload).eq("id",id).select("id").single():await supabase.from("solutions").insert(payload).select("id").single();
+  if(result.error) done(routes.solutions,result.error.message,"error"); publicPaths("solutions",rest.slug); if(previousSlug&&previousSlug!==rest.slug)revalidatePath(`/solutions/${previousSlug}`); done(routes.solutions,id?"Solution updated.":"Solution created.");
 }
 
 export async function savePost(formData: FormData) {
   const parsed=postSchema.safeParse({id:text(formData,"id"),title:text(formData,"title"),slug:text(formData,"slug"),excerpt:text(formData,"excerpt"),content:text(formData,"content"),coverImage:text(formData,"coverImage"),category:text(formData,"category"),status:text(formData,"status"),publishedAt:text(formData,"publishedAt"),seoTitle:text(formData,"seoTitle"),metaDescription:text(formData,"metaDescription")});
   if(!parsed.success) done(routes.posts,parsed.error.issues[0]?.message??"Review the article fields.","error");
   const {id,coverImage,publishedAt,seoTitle,metaDescription,...rest}=parsed.data;
-  const safeContent=sanitizeHtml(rest.content,{allowedTags:["p","h2","h3","strong","em","ul","ol","li","blockquote","a","br"],allowedAttributes:{a:["href","target","rel"]},allowedSchemes:["http","https","mailto"],transformTags:{a:sanitizeHtml.simpleTransform("a",{rel:"noopener noreferrer"})}});
+  const safeContent=sanitizeRichText(rest.content);
+  if(richTextPlainText(safeContent).length<50)done(routes.posts,"Article body must contain at least 50 readable characters after sanitization.","error");
   const payload={...rest,content:safeContent,cover_image:coverImage,published_at:rest.status==="published"?(nullableDate(publishedAt)??new Date().toISOString()):nullableDate(publishedAt),seo_title:seoTitle,meta_description:metaDescription};
-  const supabase=await adminClient(); const result=id?await supabase.from("posts").update(payload).eq("id",id):await supabase.from("posts").insert(payload);
-  if(result.error) done(routes.posts,result.error.message,"error"); publicPaths("posts",rest.slug); done(routes.posts,id?"Article updated.":"Article created.");
+  const supabase=await adminClient(); const previous=id?await supabase.from("posts").select("slug").eq("id",id).maybeSingle():null;if(previous?.error||(id&&!previous?.data))done(routes.posts,"The article no longer exists. Refresh and try again.","error");const result=id?await supabase.from("posts").update(payload).eq("id",id).select("id").single():await supabase.from("posts").insert(payload).select("id").single();
+  const previousSlug=previous?.data?.slug;
+  if(result.error) done(routes.posts,result.error.message,"error"); publicPaths("posts",rest.slug); if(previousSlug&&previousSlug!==rest.slug)revalidatePath(`/insights/${previousSlug}`); done(routes.posts,id?"Article updated.":"Article created.");
 }
 
 export async function saveCaseStudy(formData: FormData) {
@@ -69,7 +77,7 @@ export async function saveCaseStudy(formData: FormData) {
   if(!parsed.success) done(routes.case_studies,parsed.error.issues[0]?.message??"Review the case study fields.","error");
   const {id,coverImage,businessChallenge,solutionDelivered,verifiedResults,...rest}=parsed.data;
   const payload={...rest,cover_image:coverImage,business_challenge:businessChallenge,solution_delivered:solutionDelivered,verified_results:verifiedResults};
-  const supabase=await adminClient(); const result=id?await supabase.from("case_studies").update(payload).eq("id",id):await supabase.from("case_studies").insert(payload);
+  const supabase=await adminClient(); const result=id?await supabase.from("case_studies").update(payload).eq("id",id).select("id").single():await supabase.from("case_studies").insert(payload).select("id").single();
   if(result.error) done(routes.case_studies,result.error.message,"error"); publicPaths("case_studies"); done(routes.case_studies,id?"Case study updated.":"Case study created.");
 }
 
@@ -77,14 +85,16 @@ export async function saveCareer(formData: FormData) {
   const parsed=careerSchema.safeParse({id:text(formData,"id"),title:text(formData,"title"),department:text(formData,"department"),location:text(formData,"location"),employmentType:text(formData,"employmentType"),description:text(formData,"description"),status:text(formData,"status")});
   if(!parsed.success) done(routes.career_openings,parsed.error.issues[0]?.message??"Review the vacancy fields.","error");
   const {id,employmentType,...rest}=parsed.data; const payload={...rest,employment_type:employmentType}; const supabase=await adminClient();
-  const result=id?await supabase.from("career_openings").update(payload).eq("id",id):await supabase.from("career_openings").insert(payload);
+  const result=id?await supabase.from("career_openings").update(payload).eq("id",id).select("id").single():await supabase.from("career_openings").insert(payload).select("id").single();
   if(result.error) done(routes.career_openings,result.error.message,"error"); publicPaths("career_openings"); done(routes.career_openings,id?"Vacancy updated.":"Vacancy created.");
 }
 
 export async function deleteContent(formData: FormData) {
   const table=text(formData,"table") as keyof typeof routes; const id=text(formData,"id");
-  if(!(table in routes)||!/^[0-9a-f-]{36}$/i.test(id)) return;
-  const supabase=await adminClient(); const result=await supabase.from(table).delete().eq("id",id);
+  if(!(table in routes)||!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) done("/admin","Invalid deletion request.","error");
+  const supabase=await adminClient(); const existing=await supabase.from(table).select("id").eq("id",id).maybeSingle();
+  if(existing.error||!existing.data)done(routes[table],"The record no longer exists. Refresh and try again.","error");
+  const result=await supabase.from(table).delete().eq("id",id).select("id").single();
   if(result.error) done(routes[table],result.error.message,"error"); publicPaths(table); done(routes[table],"Record deleted.");
 }
 
@@ -105,9 +115,11 @@ export async function saveSetting(formData: FormData) {
 export async function uploadMedia(formData: FormData) {
   const admin=await requireAdmin(); const file=formData.get("file"); const meta=mediaMetaSchema.safeParse({altText:text(formData,"altText")});
   if(!(file instanceof File)||!meta.success) done("/admin/media","Choose a valid file and description.","error");
-  const allowed=new Set(["image/jpeg","image/png","image/webp","image/avif","application/pdf"]);
-  if(!allowed.has(file.type)||file.size<1||file.size>10_485_760) done("/admin/media","Use an approved image or PDF no larger than 10 MB.","error");
-  const extension=file.name.split(".").pop()?.toLowerCase().replace(/[^a-z0-9]/g,"")||"bin";
+  if(!isAllowedMediaType(file.type)||file.size<1||file.size>4_000_000) done("/admin/media","Use an approved image or PDF no larger than 4 MB.","error");
+  const signature=new Uint8Array(await file.slice(0,16).arrayBuffer());
+  if(!matchesMediaSignature(signature,file.type))done("/admin/media","The file contents do not match the selected media type.","error");
+  if(file.type.startsWith("image/")&&!meta.data.altText)done("/admin/media","Add an accessible description for the image.","error");
+  const extension=extensionForMediaType(file.type);
   const folder=file.type==="application/pdf"?"documents":"images"; const path=`${folder}/${crypto.randomUUID()}.${extension}`;
   const supabase=await createClient(); const uploaded=await supabase.storage.from("company-media").upload(path,file,{contentType:file.type,upsert:false});
   if(uploaded.error) done("/admin/media",uploaded.error.message,"error");
@@ -117,9 +129,11 @@ export async function uploadMedia(formData: FormData) {
 }
 
 export async function deleteMedia(formData: FormData) {
-  const id=text(formData,"id"),path=text(formData,"path"); if(!/^[0-9a-f-]{36}$/i.test(id)||!path) return;
-  const supabase=await adminClient(); const removed=await supabase.storage.from("company-media").remove([path]);
+  const id=text(formData,"id"); if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id))done("/admin/media","Invalid media deletion request.","error");
+  const supabase=await adminClient(); const asset=await supabase.from("media_assets").select("storage_path").eq("id",id).maybeSingle();
+  if(asset.error||!asset.data)done("/admin/media","The media record no longer exists. Refresh and try again.","error");
+  const removed=await supabase.storage.from("company-media").remove([asset.data.storage_path]);
   if(removed.error) done("/admin/media",removed.error.message,"error");
-  const {error}=await supabase.from("media_assets").delete().eq("id",id); if(error) done("/admin/media",error.message,"error");
+  const {error}=await supabase.from("media_assets").delete().eq("id",id).select("id").single(); if(error) done("/admin/media",error.message,"error");
   revalidatePath("/admin/media"); done("/admin/media","Media deleted.");
 }

@@ -1,30 +1,60 @@
 import type { Metadata } from "next";
-import { Search } from "lucide-react";
 import { Suspense } from "react";
 import { ArticleCard } from "@/components/article-card";
 import { Container } from "@/components/container";
-import { EmptyState } from "@/components/empty-state";
 import { MotionReveal } from "@/components/motion-reveal";
+import { PageCta } from "@/components/page-cta";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
 import { getPublishedArticles } from "@/lib/data/public-content";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = { title: "Insights & News", description: "The future home of approved Tarispace perspectives, practical guides, and company news." };
+export const metadata: Metadata = createPageMetadata({
+  title: "Insights & News",
+  description: "Read Tarispace perspectives on software delivery, product design, automation, and digital operations.",
+  path: "/insights",
+});
 
-const categories = ["All", "Perspectives", "Practical guides", "Company news"];
+const perspectives = [
+  {
+    number: "01",
+    title: "Start with the operating problem",
+    text: "A useful brief explains what happens today, where work breaks down, who feels the impact, and what a better result would change. That context is more useful than arriving with a fixed feature list.",
+  },
+  {
+    number: "02",
+    title: "Automate a defined decision or task",
+    text: "Automation works best when the input, expected output, exceptions, and human responsibility are clear. A narrow workflow can provide better evidence than a broad system built around assumptions.",
+  },
+  {
+    number: "03",
+    title: "Plan for operation, not only launch",
+    text: "Software needs ownership, support, security updates, useful documentation, and room to change. Those needs should influence the architecture and scope before development begins.",
+  },
+] as const;
 
 export default function InsightsPage() {
   return (
     <>
-      <PageHero eyebrow="Insights & news" title="Useful thinking, published with care." description="The Tarispace editorial space is being prepared for approved perspectives, practical technology guidance, and verified company updates." image="/images/hero-company.png" variant="centered" imagePosition="object-[60%_center] lg:object-center" breadcrumbs={[{ label: "Home", href: "/" }, { label: "Insights" }]} />
-      <section className="bg-white py-20 sm:py-24 lg:py-28"><Container><MotionReveal><SectionHeading eyebrow="Editorial desk" title="No placeholder stories presented as real news." description="Articles appear here only after their authorship, content, category, publication date, and company approval have been confirmed." /></MotionReveal><MotionReveal delay={0.04} className="mt-10"><div className="flex flex-col gap-4 border-y border-foreground/12 py-5 sm:flex-row sm:items-center sm:justify-between"><div className="flex flex-wrap gap-2" aria-label="Article categories">{categories.map((category, index) => <span key={category} className={`rounded-full border px-3 py-1.5 text-xs font-semibold ${index === 0 ? "border-gold bg-gold/10 text-foreground" : "border-foreground/12 text-muted-foreground"}`}>{category}</span>)}</div><div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground"><Search className="size-4" aria-hidden="true" />Search activates after approved content exists</div></div></MotionReveal><Suspense fallback={<p className="mt-10 border-y border-foreground/12 py-10 text-sm text-muted-foreground">Loading approved articles…</p>}><InsightsListing /></Suspense></Container></section>
+      <PageHero eyebrow="Insights & news" title="Ideas for better digital decisions." description="Perspectives from Tarispace on product planning, software delivery, automation, and the day-to-day operation of digital systems." image="/images/hero-company.png" variant="centered" imagePosition="object-[60%_center] lg:object-center" breadcrumbs={[{ label: "Home", href: "/" }, { label: "Insights" }]} />
+
+      <section className="bg-white py-20 sm:py-24 lg:py-28">
+        <Container>
+          <MotionReveal><SectionHeading eyebrow="Our perspective" title="Three principles we bring to technology work." description="They help teams move from a broad idea to a clearer problem, a realistic scope, and a system that can be operated well." /></MotionReveal>
+          <div className="mt-12 grid border-t border-foreground/12 lg:grid-cols-3">
+            {perspectives.map((item, index) => <MotionReveal key={item.title} delay={index * 0.04}><article className="h-full border-b border-foreground/12 py-8 lg:border-r lg:px-7"><span className="font-mono text-xs font-semibold text-gold-dark">{item.number}</span><h2 className="mt-10 text-2xl font-semibold tracking-[-0.035em]">{item.title}</h2><p className="mt-4 text-sm leading-7 text-muted-foreground">{item.text}</p></article></MotionReveal>)}
+          </div>
+        </Container>
+      </section>
+
+      <Suspense fallback={null}><PublishedInsights /></Suspense>
+      <PageCta title="Have a technology question worth examining?" description="Talk to Tarispace about the operating context, the decisions involved, and the outcome you need." />
     </>
   );
 }
 
-async function InsightsListing() {
+async function PublishedInsights() {
   const result = await getPublishedArticles();
-  if (result.error?.code === "query_failed") return <div className="mt-10"><EmptyState eyebrow="Temporarily unavailable" title="The editorial archive could not be loaded." description="No substitute stories are being displayed. Please try again later." /></div>;
-  if (!result.data.length) return <MotionReveal delay={0.06} className="mt-10"><EmptyState eyebrow="No published articles" title="The editorial archive is being prepared." description="Search, category filtering, featured content, and article detail templates are prepared for future approved content. No demonstration article is being represented as a company publication." /></MotionReveal>;
-  return <div className="mt-10 grid gap-x-10 lg:grid-cols-2">{result.data.map((article) => <ArticleCard key={article.id} article={{ slug: article.slug, title: article.title, summary: article.excerpt, category: article.category, publishedAt: new Intl.DateTimeFormat("en-NG", { dateStyle: "medium" }).format(new Date(article.published_at!)) }} />)}</div>;
+  if (result.error || !result.data.length) return null;
+  return <section className="border-y border-foreground/8 bg-milk py-20 sm:py-24"><Container><MotionReveal><SectionHeading eyebrow="Latest writing" title="Articles and company updates." /></MotionReveal><div className="mt-10 grid gap-x-10 lg:grid-cols-2">{result.data.map((article) => <ArticleCard key={article.id} article={{ slug: article.slug, title: article.title, summary: article.excerpt, category: article.category, publishedAt: new Intl.DateTimeFormat("en-NG", { dateStyle: "medium" }).format(new Date(article.published_at!)) }} />)}</div></Container></section>;
 }

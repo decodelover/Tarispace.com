@@ -10,7 +10,7 @@ export function Logo({ className, compact = false }: LogoProps) {
   return (
     <Link
       href="/"
-      aria-label="Tarispace home — temporary logo treatment"
+      aria-label="Tarispace home, temporary logo treatment"
       className={cn("group/logo inline-flex items-center gap-3 rounded-sm", className)}
       data-logo-status="temporary"
     >
@@ -23,16 +23,7 @@ export function Logo({ className, compact = false }: LogoProps) {
         </span>
         <span className="absolute right-1 bottom-1 h-px w-3 bg-gold" />
       </span>
-      {!compact && (
-        <span className="flex flex-col">
-          <span className="font-display text-[1.32rem] leading-none tracking-[0.01em] transition-colors duration-200 group-hover/logo:text-gold-dark">
-            Tarispace
-          </span>
-          <span className="mt-1 text-[0.48rem] font-bold tracking-[0.24em] text-gold-dark uppercase">
-            Digital Solution
-          </span>
-        </span>
-      )}
+      {!compact && <span className="max-w-24 text-center text-[0.48rem] font-bold leading-tight tracking-[0.2em] text-gold-dark uppercase">Digital Solution</span>}
     </Link>
   );
 }

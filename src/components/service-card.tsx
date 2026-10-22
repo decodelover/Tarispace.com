@@ -5,7 +5,7 @@ import type { Service } from "@/lib/site";
 export function ServiceCard({ service }: { service: Service }) {
   return (
     <Link
-      href="/services"
+      href={`/services/${service.slug}`}
       className="group grid gap-4 border-t border-foreground/12 py-7 transition-[background-color,border-color] duration-200 hover:border-gold-dark hover:bg-white/65 sm:grid-cols-[3rem_1fr_auto] sm:items-start sm:gap-6 sm:px-3"
     >
       <span className="font-mono text-[0.7rem] font-semibold tracking-[0.12em] text-gold-dark">

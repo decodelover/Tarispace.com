@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Container } from "@/components/container";
+import { ApprovedFooterContact } from "@/components/approved-contact";
 import { CopyrightYear } from "@/components/copyright-year";
 import { Logo } from "@/components/logo";
 import { buttonVariants } from "@/components/ui/button";
@@ -12,7 +13,7 @@ const footerNavigation = [
   ["Solutions", "/solutions"],
   ["Industries", "/industries"],
   ["Insights", "/insights"],
-  ["Case Studies", "/case-studies"],
+  ["Project Work", "/case-studies"],
   ["Careers", "/careers"],
   ["Contact", "/contact"],
 ] as const;
@@ -26,7 +27,7 @@ export function SiteFooter() {
           <div className="lg:col-span-6">
             <Logo />
             <p className="mt-6 max-w-md text-sm leading-7 text-muted-foreground">
-              Tarispace Digital Solutions Ltd is a Nigerian technology company designing thoughtful digital solutions for businesses and organizations.
+              Tarispace Digital Solutions Ltd is a Nigerian information technology and digital solutions company.
             </p>
           </div>
 
@@ -45,9 +46,7 @@ export function SiteFooter() {
 
           <div className="lg:col-span-3">
             <p className="eyebrow mb-5">New business</p>
-            <p className="max-w-xs text-sm leading-6 text-muted-foreground">
-              Official contact details are being finalized. Use the contact page for current availability.
-            </p>
+            <Suspense fallback={<p className="text-sm text-muted-foreground">Loading contact details…</p>}><ApprovedFooterContact /></Suspense>
             <Link href="/contact" className={`${buttonVariants({ variant: "link" })} mt-5`}>
               Contact Tarispace
               <ArrowRight aria-hidden="true" />
