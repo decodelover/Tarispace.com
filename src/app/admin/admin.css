@@ -294,7 +294,7 @@ body:has(.admin-area) > a[href="#main-content"] { display:none; }
 .admin-kpi-top { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:13px; gap:4px; }
 .admin-kpi-top > svg:last-child { color:#8f846c; }
 .admin-kpi-symbol { display:grid; place-items:center; background:#f7edd0; color:#856511; width:43px; height:43px; border:1px solid #f0e2b9; border-radius:11px; }
-.admin-kpi-top .admin-kpi-symbol svg { color:inherit; margin:0; }
+.admin-kpi-top .admin-kpi-symbol svg { display:block; color:inherit; margin:0; }
 .admin-kpi-featured .admin-kpi-symbol { background:#d4af37; border-color:#d4af37; color:#33260e; }
 .admin-kpi-symbol.admin-kpi-green { background:#e8f1e9; border-color:#d7e8db; color:#436b4c; }
 .admin-kpi-value { font-size:36px; font-weight:850; letter-spacing:-.06em; margin:0 0 6px; }
