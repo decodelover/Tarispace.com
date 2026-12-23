@@ -510,3 +510,47 @@ body:has(.corp-page) .corp-header + main {min-width:0;}
 @media(max-width:520px) {
   .corp-page .corp-hero .corp-kicker::before { display:none; }
 }
+
+/* Capability photography gets its own uninterrupted frame. Keep the editorial
+   three-plus-two layout while ensuring each image can actually be recognised. */
+.corp-image-item { display:flex; }
+.corp-capability-card,
+.corp-image-wide .corp-capability-card {
+  width:100%; height:100%; min-height:0; aspect-ratio:auto; padding:0;
+  display:flex; flex-direction:column; justify-content:flex-start;
+  border:1px solid #e1ded5; background:#fff; color:#1a1a1a;
+  transition:border-color .25s,box-shadow .25s;
+}
+.corp-capability-photo {
+  position:relative; width:100%; aspect-ratio:4/3; overflow:hidden;
+  background:#e9e5db;
+}
+.corp-image-wide .corp-capability-photo { aspect-ratio:3/2; }
+.corp-capability-photo img { object-fit:cover; }
+.corp-capability-icon {
+  display:grid; place-items:center; flex-shrink:0;
+  width:34px; height:34px; background:#f8f6f0; color:#876510;
+  transition:background .2s,color .2s;
+}
+.corp-capability-copy {
+  display:flex; flex-direction:column; flex:1; gap:.55rem;
+  padding:clamp(1.1rem,2.2vw,1.65rem); border-top:2px solid #d4af37;
+}
+.corp-capability-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:.7rem; }
+.corp-capability-card h3 { margin:0; color:#1a1a1a; line-height:1.2; }
+.corp-capability-card p { margin:0; color:#626262; font-size:.86rem; }
+.corp-capability-card .corp-image-action {
+  margin-top:auto; padding-top:1rem; min-height:44px; color:#876510;
+  justify-content:space-between; border-bottom:1px solid #e1ded5;
+  padding-bottom:.55rem;
+}
+@media (hover:hover) {
+  .corp-capability-card:hover { border-color:#d4af37; box-shadow:0 10px 28px #1a1a1a0d; }
+  .corp-capability-card:hover .corp-capability-icon { background:#d4af37; color:#1a1a1a; }
+}
+@media(max-width:850px) { .corp-image-wide .corp-capability-photo { aspect-ratio:4/3; } }
+@media(max-width:520px) {
+  .corp-capability-photo,.corp-image-wide .corp-capability-photo { aspect-ratio:4/3; }
+  .corp-capability-copy { padding:1.15rem; }
+  .corp-capability-card .corp-image-action { padding-top:.65rem; }
+}

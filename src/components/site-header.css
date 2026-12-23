@@ -1,0 +1,271 @@
+/* The mobile header has its own compact, editorial proportions.
+   Desktop navigation retains the existing corporate composition. */
+.corp-menu .corp-menu-mobile-title,
+.corp-menu .corp-menu-mobile-arrow { display: none; }
+.corp-menu-link-arrow { display: inline-flex; align-items: center; justify-content: center; flex: none; }
+
+@media (max-width: 1023px) {
+  .corp-header.corp-header-polished {
+    background: #fff;
+    border-bottom: 1px solid #e9e2d3;
+    box-shadow: 0 4px 18px #372b1610;
+  }
+
+  /* Match the fixed reading-progress rule to the new 80px outer header. */
+  body:has(.corp-header-polished) .corp-scroll-progress { top: 79px; }
+
+  .corp-header-polished .corp-header-inner {
+    height: 79px;
+    min-height: 79px;
+    padding-inline: clamp(1rem, 5vw, 2rem);
+    gap: 1rem;
+  }
+
+  /* Preserve the company's supplied logo and exact DIGITAL SOLUTION lockup. */
+  .corp-header-polished .corp-header-logo {
+    width: 6.45rem;
+    margin: 0;
+    gap: 4px;
+  }
+  .corp-header-polished .corp-header-logo > span:first-child {
+    width: 43px;
+    height: 43px;
+  }
+
+  /* Deliberate, touch-sized gold control: avoid the previous outline box. */
+  .corp-header-polished .corp-menu-toggle {
+    min-width: 104px;
+    min-height: 52px;
+    gap: .65rem;
+    padding: 0 0 0 .45rem;
+    border: 0;
+    border-radius: 14px;
+    background: transparent;
+    color: #1a1a1a;
+    transition: color .18s;
+  }
+  .corp-header-polished .corp-menu-toggle:hover {
+    background: transparent;
+    color: #876510;
+  }
+  .corp-header-polished .corp-menu-label {
+    font-size: .69rem;
+    font-weight: 800;
+    letter-spacing: .135em;
+  }
+  .corp-header-polished .corp-hamburger {
+    position: relative;
+    display: flex;
+    width: 52px;
+    height: 52px;
+    gap: 5px;
+    align-items: flex-end;
+    justify-content: center;
+    padding-inline: 13px;
+    border-radius: 15px;
+    background: #d4af37;
+    color: #1a1a1a;
+    box-shadow: 0 3px 9px #8b681526;
+    transition: background .18s, transform .18s;
+  }
+  .corp-header-polished .corp-hamburger span {
+    height: 2px;
+    border-radius: 9px;
+  }
+  .corp-header-polished .corp-hamburger span:nth-child(1) { width: 100%; }
+  .corp-header-polished .corp-hamburger span:nth-child(2) { width: 77%; }
+  .corp-header-polished .corp-hamburger span:nth-child(3) { width: 100%; }
+  .corp-header-polished .corp-menu-toggle:hover .corp-hamburger {
+    background: #cda631;
+  }
+  .corp-header-polished .corp-menu-toggle:active .corp-hamburger {
+    transform: scale(.94);
+  }
+
+  /* A floating, bounded navigation sheet. Native dialog keeps the outside
+     content inert; short devices scroll inside the sheet, never behind it. */
+  .corp-menu .corp-menu-dialog.corp-menu-polished {
+    inset: auto;
+    top: max(12px, env(safe-area-inset-top));
+    right: max(12px, env(safe-area-inset-right));
+    width: min(calc(100% - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)), 476px);
+    height: auto;
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: #fff;
+    border: 1px solid #e5dac1;
+    border-top: 3px solid #d4af37;
+    border-radius: 22px;
+    box-shadow: 0 16px 60px #211a1633;
+    scrollbar-width: thin;
+  }
+  .corp-menu .corp-menu-dialog.corp-menu-polished::backdrop {
+    background: #24211b55;
+    backdrop-filter: blur(5px);
+  }
+  .corp-menu .corp-menu-dialog.corp-menu-polished[open] {
+    animation: tarispace-menu-sheet-in .32s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes tarispace-menu-sheet-in {
+    from { opacity: 0; transform: translateY(-14px) scale(.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .corp-menu .corp-menu-polished .corp-menu-panel {
+    min-height: 0;
+    padding: clamp(1rem, 4vw, 1.5rem);
+    gap: 1.2rem;
+  }
+
+  .corp-menu .corp-menu-polished .corp-menu-top {
+    align-items: center;
+    padding-bottom: .95rem;
+    border-bottom: 1px solid #e8e1d1;
+    gap: .75rem;
+  }
+  .corp-menu .corp-menu-polished .corp-menu-brand {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    font-size: .62rem;
+    letter-spacing: .18em;
+    color: #876510;
+  }
+  .corp-menu .corp-menu-polished .corp-menu-brand::before {
+    content: "";
+    display: block;
+    width: 16px;
+    height: 2px;
+    border-radius: 2px;
+    background: #d4af37;
+  }
+  .corp-menu .corp-menu-polished .corp-menu-top h2 {
+    font-size: clamp(1.3rem, 5.5vw, 1.65rem);
+    letter-spacing: -.045em;
+    line-height: 1.15;
+    margin-top: .4rem;
+  }
+  .corp-menu .corp-menu-polished .corp-menu-mobile-title,
+  .corp-menu .corp-menu-polished .corp-menu-mobile-arrow { display: inline; }
+  .corp-menu .corp-menu-polished .corp-menu-desktop-title,
+  .corp-menu .corp-menu-polished .corp-menu-desktop-arrow { display: none; }
+
+  .corp-menu .corp-menu-polished .corp-menu-close {
+    flex: none;
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    min-height: 46px;
+    border: 1px solid #e8dfca;
+    border-radius: 14px;
+    background: #f8f6f0;
+    color: #1a1a1a;
+  }
+  .corp-menu .corp-menu-polished .corp-menu-close:hover {
+    border-color: #d4af37;
+    color: #876510;
+    background: #f8eed0;
+  }
+  .corp-menu .corp-menu-polished .corp-menu-links {
+    border-top: 0;
+    display: grid;
+    gap: .3rem;
+  }
+  .corp-menu .corp-menu-polished .corp-menu-links a {
+    min-height: 55px;
+    grid-template-columns: 1.65rem minmax(0,1fr) auto;
+    gap: .65rem;
+    color: #1a1a1a;
+    font-size: clamp(1.13rem, 4.5vw, 1.42rem);
+    font-weight: 750;
+    padding: .55rem .7rem;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    transition: background .18s, color .18s, border-color .18s;
+  }
+  .corp-menu .corp-menu-polished .corp-menu-links a:hover {
+    color: #876510;
+    background: #f8f6f0;
+  }
+  .corp-menu .corp-menu-polished .corp-menu-links a[aria-current="page"] {
+    color: #715410;
+    background: #f8f2df;
+    border-color: #eee2bd;
+    position: relative;
+  }
+  .corp-menu .corp-menu-polished .corp-menu-links a[aria-current="page"]::before {
+    content: "";
+    position: absolute;
+    left: -1px;
+    top: 12px;
+    bottom: 12px;
+    width: 3px;
+    border-radius: 3px;
+    background: #d4af37;
+  }
+  .corp-menu .corp-menu-polished .corp-menu-number {
+    color: #82745a;
+    font-size: .65rem;
+    font-weight: 650;
+    letter-spacing: .04em;
+  }
+  .corp-menu .corp-menu-polished .corp-menu-link-arrow {
+    width: 32px;
+    height: 32px;
+  }
+  .corp-menu .corp-menu-polished .corp-menu-link-arrow svg {
+    color: #876510;
+    transition: transform .18s;
+  }
+  .corp-menu .corp-menu-polished .corp-menu-links a:hover svg { transform: translateX(2px); }
+
+  .corp-menu .corp-menu-polished[open] .corp-menu-links li {
+    animation: tarispace-menu-link-in .34s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .corp-menu .corp-menu-polished[open] .corp-menu-links li:nth-child(2) { animation-delay: .035s; }
+  .corp-menu .corp-menu-polished[open] .corp-menu-links li:nth-child(3) { animation-delay: .07s; }
+  .corp-menu .corp-menu-polished[open] .corp-menu-links li:nth-child(4) { animation-delay: .105s; }
+  .corp-menu .corp-menu-polished[open] .corp-menu-links li:nth-child(5) { animation-delay: .14s; }
+  @keyframes tarispace-menu-link-in {
+    from { opacity: 0; transform: translateY(7px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .corp-menu .corp-menu-polished .corp-menu-bottom {
+    padding: .9rem;
+    gap: .65rem;
+    background: #f8f6f0;
+    border: 1px solid #eee7d9;
+    border-radius: 14px;
+  }
+  .corp-menu .corp-menu-polished .corp-menu-bottom > p {
+    font-size: .78rem;
+    font-weight: 750;
+  }
+  .corp-menu .corp-menu-polished .corp-menu-bottom .corp-button {
+    min-height: 49px;
+    border: 1px solid #d4af37;
+    border-radius: 10px;
+    background: #d4af37;
+    color: #1a1a1a;
+    padding-inline: .9rem;
+    font-size: .82rem;
+    font-weight: 800;
+  }
+  .corp-menu .corp-menu-polished .corp-menu-bottom .corp-button:hover {
+    background: #cda631;
+    color: #1a1a1a;
+  }
+  .corp-menu .corp-menu-polished .corp-menu-bottom small {
+    margin-top: .15rem;
+    font-size: .62rem;
+    font-weight: 600;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .corp-menu .corp-menu-dialog.corp-menu-polished[open],
+    .corp-menu .corp-menu-polished[open] .corp-menu-links li { animation: none; }
+    .corp-header-polished .corp-hamburger { transition: none; }
+  }
+}

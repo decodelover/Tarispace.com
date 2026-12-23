@@ -57,7 +57,7 @@ export function MobileNav() {
         ref={dialogRef}
         id="site-navigation-menu"
         aria-labelledby="site-navigation-title"
-        className="corp-menu-dialog"
+        className="corp-menu-dialog corp-menu-polished"
         onClose={() => { setOpen(false); triggerRef.current?.focus({ preventScroll: true }); }}
         onClick={event => { if (event.target === event.currentTarget) closeMenu(); }}
       >
@@ -65,7 +65,7 @@ export function MobileNav() {
           <div className="corp-menu-top">
             <div>
               <p className="corp-menu-brand">Tarispace</p>
-              <h2 id="site-navigation-title">Navigation</h2>
+              <h2 id="site-navigation-title"><span className="corp-menu-desktop-title">Navigation</span><span className="corp-menu-mobile-title">Explore Tarispace</span></h2>
             </div>
             <button type="button" ref={closeRef} className="corp-menu-close" aria-label="Close navigation menu" onClick={closeMenu}>
               <X size={24} strokeWidth={1.8} aria-hidden="true"/>
@@ -79,7 +79,7 @@ export function MobileNav() {
                   <Link href={item.href} aria-current={active ? "page" : undefined} onClick={closeMenu}>
                     <span className="corp-menu-number" aria-hidden="true">0{index + 1}</span>
                     <span>{item.label}</span>
-                    <ArrowUpRight size={21} strokeWidth={1.8} aria-hidden="true"/>
+                    <span className="corp-menu-link-arrow" aria-hidden="true"><ArrowUpRight className="corp-menu-desktop-arrow" size={21} strokeWidth={1.8}/><ArrowRight className="corp-menu-mobile-arrow" size={20} strokeWidth={1.8}/></span>
                   </Link>
                 </li>;
               })}

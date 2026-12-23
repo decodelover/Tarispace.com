@@ -4,11 +4,11 @@ import { ArrowRight, ArrowDown, Bot, Boxes, Building2, Code2, Layers3, Smartphon
 import type { ReactNode } from "react";
 
 export const capabilities = [
- { id:"software", title:"Software & Web Development", summary:"Custom software · Web applications · Business platforms", icon:Code2, image:"/images/hero-technology.png", position:"center 45%", href:"/services#software" },
- { id:"mobile", title:"Mobile Applications", summary:"Mobile experiences · API integration · App development", icon:Smartphone, image:"/images/hero-home.png", position:"right center", href:"/services#mobile" },
- { id:"automation", title:"AI & Automation", summary:"AI integration · Workflow automation · Intelligent systems", icon:Bot, image:"/images/hero-technology.png", position:"right center", href:"/services#automation" },
- { id:"design", title:"Product & Experience Design", summary:"UI/UX · Digital products · Design systems", icon:Layers3, image:"/images/hero-company.png", position:"left center", href:"/services#design" },
- { id:"enterprise", title:"Enterprise Digital Solutions", summary:"Business systems · Integrations · Digital operations", icon:Building2, image:"/images/hero-home.png", position:"left center", href:"/services#enterprise" },
+  { id: "software", title: "Software & Web Development", summary: "Custom software · Web applications · Business platforms", icon: Code2, image: "/images/capability-software.webp", position: "center", href: "/services#software" },
+  { id: "mobile", title: "Mobile Applications", summary: "Mobile experiences · API integration · App development", icon: Smartphone, image: "/images/capability-mobile.webp", position: "center", href: "/services#mobile" },
+  { id: "automation", title: "AI & Automation", summary: "AI integration · Workflow automation · Intelligent systems", icon: Bot, image: "/images/capability-automation.webp", position: "center", href: "/services#automation" },
+  { id: "design", title: "Product & Experience Design", summary: "UI/UX · Digital products · Design systems", icon: Layers3, image: "/images/capability-design.webp", position: "center", href: "/services#design" },
+  { id: "enterprise", title: "Enterprise Digital Solutions", summary: "Business systems · Integrations · Digital operations", icon: Building2, image: "/images/capability-enterprise.webp", position: "center", href: "/services#enterprise" },
 ] as const;
 
 export function Wrap({children,className=""}:{children:ReactNode;className?:string}){return <div className={"corp-wrap "+className}>{children}</div>}
@@ -25,7 +25,37 @@ export function CorporateHero({kicker,title,description,children,breadcrumb,home
  </Wrap></section>
 }
 export function Facts({items}:{items:readonly (readonly [string,string])[]}){return <section className="corp-facts"><Wrap className="corp-facts-grid">{items.map(([value,label])=><div key={label}><strong>{value}</strong><span>{label}</span></div>)}</Wrap></section>}
-export function ImageCapabilities(){return <div className="corp-image-grid">{capabilities.map((item,i)=>{const Icon=item.icon;return <div key={item.id} className={"corp-image-item "+(i>2?"corp-image-wide":"")}><Link href={item.href} className="corp-image-card"><Image src={item.image} alt="" fill sizes={i>2?"(min-width: 768px) 50vw, 100vw":"(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"} style={{objectPosition:item.position}}/><div className="corp-image-shade"/><div className="relative z-10"><Icon className="size-8 text-gold" aria-hidden="true"/><h3>{item.title}</h3><p>{item.summary}</p></div><span className="corp-image-action">Explore capability <ArrowRight className="size-4" aria-hidden="true"/></span></Link></div>})}</div>}
+export function ImageCapabilities() {
+  return (
+    <div className="corp-image-grid">
+      {capabilities.map((item, index) => {
+        const Icon = item.icon;
+        return (
+          <div key={item.id} className={"corp-image-item " + (index > 2 ? "corp-image-wide" : "")}>
+            <Link href={item.href} className="corp-image-card corp-capability-card">
+              <div className="corp-capability-photo">
+                <Image
+                  src={item.image}
+                  alt=""
+                  fill
+                  sizes={index > 2
+                    ? "(max-width: 520px) 100vw, (max-width: 1248px) 50vw, 600px"
+                    : "(max-width: 520px) 100vw, (max-width: 850px) 50vw, (max-width: 1248px) 33vw, 400px"}
+                  style={{ objectPosition: item.position }}
+                />
+              </div>
+              <div className="corp-capability-copy">
+                <div className="corp-capability-heading"><h3>{item.title}</h3><span className="corp-capability-icon" aria-hidden="true"><Icon size={22}/></span></div>
+                <p>{item.summary}</p>
+                <span className="corp-image-action">Explore capability <ArrowRight className="size-4" aria-hidden="true"/></span>
+              </div>
+            </Link>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
 export function CorporateCta({kicker="LET'S WORK TOGETHER",title,description,primary="Start a Project",secondary="Our Services"}:{kicker?:string;title:ReactNode;description:string;primary?:string;secondary?:string}){return <section className="corp-dark corp-cta"><Mark/><Wrap className="relative z-10"><Kicker light>{kicker}</Kicker><h2>{title}</h2><p>{description}</p><div className="corp-actions"><ButtonLink href="/contact" kind="gold">{primary}</ButtonLink><ButtonLink href="/services" kind="light">{secondary}</ButtonLink></div></Wrap></section>}
 export function FocusPills(){return <div className="corp-pills">{capabilities.map(item=>{const Icon=item.icon;return <Link href={item.href} key={item.id}><Icon aria-hidden="true" className="size-4 text-gold-dark"/>{item.title}</Link>})}<Link href="/services#enterprise"><Boxes className="size-4 text-gold-dark" aria-hidden="true"/>Systems Integration</Link></div>}
 export function DownLink({href="#main-section",children="SCROLL TO EXPLORE"}:{href?:string;children?:ReactNode}){return <Link className="corp-down" href={href}>{children}<ArrowDown className="size-4" aria-hidden="true"/></Link>}
