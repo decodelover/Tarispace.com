@@ -453,3 +453,60 @@ body:has(.corp-page) .corp-header + main {min-width:0;}
   .corp-contact-form input:not([type=checkbox]),.corp-contact-form select,.corp-contact-form textarea { font-size:16px; }
   .corp-footer { padding-top:3rem; }
 }
+
+/* Public-page motion: purposeful, one-time reveals and lightweight interaction feedback. */
+.corp-scroll-progress { position:fixed; z-index:41; top:79px; left:0; width:100%; height:3px; pointer-events:none; background:#d4af37; transform:scaleX(0); transform-origin:left center; }
+@media(max-width:767px) { .corp-scroll-progress { top:71px; } }
+@media(prefers-reduced-motion:reduce) { .corp-scroll-progress { display:none; } }
+
+@media(prefers-reduced-motion:no-preference) {
+  .corp-page .hero-enter-title { animation-duration: .82s; }
+  .corp-page .hero-enter-description { animation-duration: .8s; animation-delay: .15s; }
+  .corp-page .hero-enter-actions { animation-duration: .8s; animation-delay: .24s; }
+  .corp-page .corp-hero .corp-watermark { animation:corp-mark-arrival 1.2s cubic-bezier(.22,1,.36,1) both; }
+  .corp-page .corp-hero .corp-kicker::before {
+    content:""; display:inline-block; width:24px; height:2px; margin-right:9px; vertical-align:middle;
+    background:#d4af37; transform-origin:left; animation:corp-rule-in .8s .16s cubic-bezier(.22,1,.36,1) both;
+  }
+  .corp-page .corp-portfolio-visual { animation:corp-portfolio-arrival .86s .18s cubic-bezier(.22,1,.36,1) both; }
+  .corp-page [data-corp-motion="revealed"] { animation:corp-scroll-reveal .72s cubic-bezier(.22,1,.36,1); animation-fill-mode:backwards; }
+  .corp-page [data-corp-motion-step="1"] { animation-delay:65ms; }
+  .corp-page [data-corp-motion-step="2"] { animation-delay:130ms; }
+  .corp-page [data-corp-motion-step="3"] { animation-delay:195ms; }
+  .corp-page [data-corp-motion="revealed"]:focus-within { animation:none; }
+  .corp-page .corp-section-title[data-corp-motion="revealed"] .corp-kicker::after {
+    content:""; display:inline-block; width:30px; height:2px; margin-left:10px; vertical-align:middle;
+    background:#d4af37; transform-origin:left; animation:corp-rule-in .78s .15s cubic-bezier(.22,1,.36,1) both;
+  }
+  .corp-page .corp-filter button { transition:background .2s, color .2s, border-color .2s, transform .2s; }
+  .corp-page .corp-image-shade { transition:opacity .4s ease; }
+  .corp-page .corp-image-action svg,.corp-page .corp-card-link svg,.corp-page .corp-card-icon svg { transition:transform .3s cubic-bezier(.22,1,.36,1); }
+  .corp-page .corp-project-card { transition:box-shadow .3s,border-color .3s; }
+  .corp-page .corp-button:active,.corp-page .corp-filter button:active { transform:scale(.98); }
+  .corp-page .corp-pills a { transition:background .2s,border-color .2s,color .2s,transform .2s; }
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  .corp-page .corp-image-card:hover .corp-image-shade { opacity:.86; }
+  .corp-page .corp-image-card:hover img { transform:scale(1.07); }
+  .corp-page .corp-image-card:hover .corp-image-action svg,.corp-page .corp-card:hover .corp-card-link svg,.corp-page .corp-card-link:hover svg { transform:translateX(5px); }
+  .corp-page .corp-card:hover .corp-card-icon svg { transform:scale(1.15) rotate(-4deg); }
+  .corp-page .corp-project-card:hover { border-color:#d4af37; box-shadow:0 12px 32px #1a1a1a1a; }
+  .corp-page .corp-pills a:hover { background:#f8f6f0; transform:translateY(-2px); }
+  .corp-page .corp-filter button:hover:not(.selected) { border-color:#876510; color:#876510; transform:translateY(-1px); }
+}
+@keyframes corp-scroll-reveal {
+  from { opacity:.18; transform:translateY(26px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@keyframes corp-mark-arrival {
+  from { transform:translate(6%,7%) rotate(-10deg) scale(1.07); opacity:0; }
+  to { transform:translate(0,0) rotate(-13deg) scale(1); }
+}
+@keyframes corp-rule-in { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+@keyframes corp-portfolio-arrival {
+  from { opacity:.35; transform:translateY(18px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@media(max-width:520px) {
+  .corp-page .corp-hero .corp-kicker::before { display:none; }
+}

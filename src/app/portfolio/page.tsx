@@ -1,3 +1,4 @@
+import { PublicMotion } from "@/components/public-motion";
 import type {Metadata} from "next";
 import { Suspense } from "react";
 import Image from "next/image";
@@ -9,11 +10,11 @@ import { createPageMetadata } from "@/lib/metadata";
 export const metadata:Metadata=createPageMetadata({title:"Portfolio",description:"Explore selected websites, software development projects and published work from Tarispace.",path:"/portfolio"});
 async function Catalogue(){return <PortfolioGrid entries={await getPortfolioEntries()}/>}
 async function ProjectLinks(){const entries=await getPortfolioEntries();return <div className="flex flex-wrap items-center gap-2">{entries.filter(e=>e.url).slice(0,4).map(e=><a className="text-xs font-semibold border border-white/25 px-3 py-2 hover:border-gold" href={e.url} key={e.id} target="_blank" rel="noopener noreferrer">{e.name} ↗</a>)}</div>}
-export default function PortfolioPage(){return <div className="corp-page">
+export default function PortfolioPage(){return <div className="corp-page"><PublicMotion/>
  <section className="corp-hero corp-portfolio-hero"><Mark/><Wrap className="relative z-10">
  <p className="corp-breadcrumb">Home <span>›</span> Portfolio</p>
- <div className="corp-row"><div><Kicker>OUR PORTFOLIO · SOFTWARE & DIGITAL PRODUCTS</Kicker><h1>We Build Websites, <span className="corp-gold">Applications & Business Platforms.</span></h1><p className="corp-hero-copy">Explore our public development projects and approved project work, from web products and commerce platforms to intelligent mobile applications.</p><div className="corp-actions"><ButtonLink href="#catalog">See Our Work</ButtonLink><ButtonLink href="/contact" kind="outline">Start a Project</ButtonLink></div></div>
- <div className="relative"><div className="corp-feature-image"><Image src="/images/hero-home.png" alt="" fill sizes="(min-width: 768px) 50vw, 100vw"/></div><div className="relative -mt-10 mx-3 bg-[#1a1a1a] text-white p-5 shadow-xl border-l-4 border-gold"><p className="corp-kicker corp-kicker-light mb-3">PUBLIC PROJECT PREVIEWS · EXPLORE</p><Suspense fallback={<p>Loading links…</p>}><ProjectLinks/></Suspense></div></div></div>
+ <div className="corp-row"><div><p className="hero-enter corp-kicker">OUR PORTFOLIO · SOFTWARE & DIGITAL PRODUCTS</p><h1 className="hero-enter hero-enter-title">We Build Websites, <span className="corp-gold">Applications & Business Platforms.</span></h1><p className="hero-enter hero-enter-description corp-hero-copy">Explore our public development projects and approved project work, from web products and commerce platforms to intelligent mobile applications.</p><div className="hero-enter hero-enter-actions corp-actions"><ButtonLink href="#catalog">See Our Work</ButtonLink><ButtonLink href="/contact" kind="outline">Start a Project</ButtonLink></div></div>
+ <div className="relative corp-portfolio-visual"><div className="corp-feature-image"><Image src="/images/hero-home.png" alt="" fill sizes="(min-width: 768px) 50vw, 100vw"/></div><div className="relative -mt-10 mx-3 bg-[#1a1a1a] text-white p-5 shadow-xl border-l-4 border-gold"><p className="corp-kicker corp-kicker-light mb-3">PUBLIC PROJECT PREVIEWS · EXPLORE</p><Suspense fallback={<p>Loading links…</p>}><ProjectLinks/></Suspense></div></div></div>
  </Wrap></section>
  <Facts items={[["Web","Digital platforms"],["Mobile","App development"],["AI","Intelligent workflows"],["Nigeria","Engineering roots"]]}/>
  <section className="corp-section corp-light" id="catalog"><Wrap><SectionTitle kicker="OUR WORK" title="Websites & Platforms" description="Filter the project catalogue to explore public development work and published solutions. Development projects are identified separately from live websites."/><Suspense fallback={<p>Loading portfolio…</p>}><Catalogue/></Suspense></Wrap></section>

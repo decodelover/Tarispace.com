@@ -1,3 +1,4 @@
+import { PublicMotion } from "@/components/public-motion";
 import type {Metadata} from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -19,7 +20,7 @@ const groups=[
  {id:"design",title:"Product & Experience Design",desc:"Define clear interfaces and useful digital experiences before and during engineering.",items:["UI/UX design","Prototypes","Design systems"],links:[["Explore product design","/services/ui-ux-design"]]},
  {id:"enterprise",title:"Enterprise Digital Solutions",desc:"Plan and build internal systems and integrations that improve operations.",items:["Internal portals","Process digitisation","System architecture"],links:[["Explore enterprise solutions","/services/enterprise-digital-solutions"]]},
 ];
-export default function ServicesPage(){return <div className="corp-page">
+export default function ServicesPage(){return <div className="corp-page"><PublicMotion/>
  <CorporateHero kicker="WHAT WE OFFER" breadcrumb="Our Services" title={<>Connected Capabilities.<br/> <span className="corp-gold">One Way Forward.</span></>} description="Tarispace brings software engineering, mobile development, product design and AI automation together. Whether you need a new digital product or an improved business system, we can discuss an approach that fits."><div className="corp-actions"><ButtonLink href="#arms">Explore Our Services</ButtonLink><ButtonLink kind="outline" href="/contact">Talk to Us</ButtonLink></div></CorporateHero>
  <Facts items={[["5","Capability areas"],["6","Core services"],["AI","Automation ready"],["End-to-End","Discovery to release"]]}/>
  <section className="corp-section"><Wrap><SectionTitle kicker="START HERE" title="What Are You Building?" description="Choose the challenge that sounds closest to your business need."/><div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">{intent.map(x=><Link href={x.href} className="corp-card corp-light" key={x.href}><div className="corp-card-icon"><x.icon className="size-6"/></div><h3>{x.title}</h3><p className="corp-muted">{x.text}</p><span className="corp-card-link">Explore this area <ArrowRight className="size-4"/></span></Link>)}</div></Wrap></section>

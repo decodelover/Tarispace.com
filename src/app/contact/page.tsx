@@ -1,3 +1,4 @@
+import { PublicMotion } from "@/components/public-motion";
 import type {Metadata} from "next";
 import { Suspense } from "react";
 import Link from "next/link";
@@ -19,7 +20,7 @@ async function ContactMethods(){
  <article className="corp-card"><div className="corp-card-icon"><Share2/></div><h3>{social.length?"Follow Tarispace":"Explore Our Work"}</h3>{social.length?<div className="flex gap-2 flex-wrap">{social.map(([label,href])=><a key={label} href={href!} target="_blank" rel="noopener noreferrer" className="border border-foreground/15 px-3 py-2 text-sm font-semibold hover:text-gold-dark">{label}</a>)}</div>:<><p className="corp-muted">See the public software projects and platforms in our development portfolio.</p><Link href="/portfolio" className="corp-card-link">Visit Portfolio <ArrowRight className="size-4"/></Link></>}</article>
  </div>
 }
-export default function ContactPage(){return <div className="corp-page corp-contact-page">
+export default function ContactPage(){return <div className="corp-page corp-contact-page"><PublicMotion/>
  <CorporateHero kicker="GET IN TOUCH" breadcrumb="Contact Us" title={<>Let’s Build Something <span className="corp-gold">That Works.</span></>} description="Whether you need a website, an application, an improved operational system or a technology partnership, we would like to hear about your project."><div className="corp-actions"><ButtonLink href="#contact-form">Send Us a Message</ButtonLink><ButtonLink href="#contact-methods" kind="outline">Other Ways to Reach Us</ButtonLink></div></CorporateHero>
  <section id="contact-form" className="corp-section corp-dark corp-contact-section"><Mark/><Wrap className="relative z-10 grid items-start gap-8 lg:gap-12 lg:grid-cols-[1.2fr_.8fr]"><div className="min-w-0 bg-white text-foreground p-4 sm:p-8 xl:p-10 shadow-xl corp-contact-form"><ContactForm/></div><div className="min-w-0"><SectionTitle kicker="HOW CAN WE HELP?" title="Tell Us What You Are Here For." description="Share the business challenge, the project you have in mind and the outcome you want to achieve." light/><div className="grid gap-4">
  {[{icon:Code2,title:"Build a Digital Product",text:"Websites, applications and software platforms."},{icon:Bot,title:"Improve Operations",text:"AI, automation and connected business systems."},{icon:Rocket,title:"Develop a New Idea",text:"Product design, discovery and technical planning."},{icon:Building2,title:"Work With Tarispace",text:"Business, organisation and technology partnerships."}].map(x=><article className="flex gap-4 border-b border-white/15 py-4" key={x.title}><x.icon className="text-gold size-6 shrink-0"/><div><h3>{x.title}</h3><p className="mt-2">{x.text}</p></div></article>)}</div></div></Wrap></section>
