@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, BriefcaseBusiness, Building2, FileText, FolderKanban, Image, Inbox, LayoutDashboard, LogOut, Menu, Settings, Shapes, ShieldCheck, X } from "lucide-react";
+import { ArrowUpRight, ChevronRight, BriefcaseBusiness, Building2, FileText, FolderKanban, Image, Inbox, LayoutDashboard, LogOut, Menu, Settings, Shapes, ShieldCheck, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -9,11 +9,11 @@ import { Logo } from "@/components/logo";
 import { cn } from "@/lib/utils";
 
 const navigation = [
-  { label: "Workspace", items: [
-    { href: "/admin", label: "Overview", icon: LayoutDashboard },
+  { label: "Overview", items: [
+    { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
     { href: "/admin/inquiries", label: "Inquiries", icon: Inbox },
   ] },
-  { label: "Content", items: [
+  { label: "Website content", items: [
     { href: "/admin/services", label: "Services", icon: Shapes },
     { href: "/admin/solutions", label: "Solutions", icon: Building2 },
     { href: "/admin/insights", label: "Insights", icon: FileText },
@@ -106,10 +106,11 @@ export function AdminShell({ children, identity }: { children: ReactNode; identi
 
   return (
     <div className="admin-shell">
+      <a href="#admin-content" className="admin-skip-link">Skip to workspace</a>
       <aside className="admin-sidebar" aria-label="Administration sidebar">
         <div className="admin-sidebar-brand">
-          <Logo stacked className="shrink-0"/>
-          <div><p className="admin-brand-label">TARISPACE</p><p className="admin-brand-title">Workspace</p></div>
+          <Logo compact className="shrink-0"/>
+          <div><p className="admin-brand-label">Tarispace</p><p className="admin-brand-title">Admin workspace</p></div>
         </div>
         <WorkspaceNavigation pathname={pathname} identity={identity}/>
       </aside>
@@ -119,13 +120,12 @@ export function AdminShell({ children, identity }: { children: ReactNode; identi
           <div className="flex min-w-0 items-center gap-3">
             <button ref={trigger} type="button" className="admin-menu-trigger" onClick={openMenu} aria-label="Open administration menu" aria-haspopup="dialog" aria-expanded={open} aria-controls="admin-navigation-drawer"><Menu size={21} aria-hidden="true"/></button>
             <div className="min-w-0">
-              <p className="text-[0.65rem] font-bold uppercase tracking-[0.13em] text-muted-foreground">Administration</p>
-              <p className="truncate text-sm font-bold">{currentItem(pathname)?.label || "Workspace"}</p>
+              <span className="admin-breadcrumb"><Link href="/admin">Workspace</Link><ChevronRight size={14} aria-hidden="true"/><strong>{currentItem(pathname)?.label || "Administration"}</strong></span>
             </div>
           </div>
-          <Link href="/" target="_blank" rel="noopener noreferrer" className="admin-view-site">View website <ArrowUpRight size={16} aria-hidden="true"/></Link>
+          <div className="admin-topbar-actions"><span className="admin-secure-label"><ShieldCheck size={15} aria-hidden="true"/> Administrator</span><Link href="/" target="_blank" rel="noopener noreferrer" className="admin-view-site"><span>View website</span> <ArrowUpRight size={16} aria-hidden="true"/></Link></div>
         </header>
-        <div id="admin-content" className="admin-content">{children}</div>
+        <div id="admin-content" tabIndex={-1} className="admin-content">{children}</div>
       </div>
 
       <dialog ref={drawer} id="admin-navigation-drawer" className="admin-drawer" aria-labelledby="admin-drawer-title"
@@ -133,7 +133,7 @@ export function AdminShell({ children, identity }: { children: ReactNode; identi
         onClick={event => { if (event.target === event.currentTarget) closeMenu(); }}>
         <div className="admin-drawer-panel">
           <div className="admin-drawer-heading">
-            <div><p className="admin-brand-label">TARISPACE</p><h2 id="admin-drawer-title">Workspace</h2></div>
+            <div className="admin-sidebar-brand admin-drawer-brand"><Logo compact className="shrink-0"/><div><p className="admin-brand-label">Tarispace</p><h2 id="admin-drawer-title">Admin workspace</h2></div></div>
             <button ref={closeButton} type="button" className="admin-menu-close" onClick={closeMenu} aria-label="Close administration menu"><X size={22} aria-hidden="true"/></button>
           </div>
           <WorkspaceNavigation pathname={pathname} identity={identity} onNavigate={closeMenu}/>
