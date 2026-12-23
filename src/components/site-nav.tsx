@@ -3,19 +3,21 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { navigation } from "@/lib/site";
-import { cn } from "@/lib/utils";
 
 export function DesktopNav() {
   const pathname = usePathname();
-  return <nav aria-label="Primary navigation" className="hidden lg:block">
-    <ul className="flex items-center gap-6 xl:gap-8">
-      {navigation.map(item => {
-        const active = pathname === item.href || (item.href !== "/" && pathname?.startsWith(item.href + "/"));
-        return <li key={item.href}><Link href={item.href} aria-current={active?"page":undefined}
-          className={cn("nav-item relative inline-flex min-h-11 items-center rounded-sm px-2.5 text-[0.93rem] font-medium text-foreground/75 transition-colors duration-200 hover:text-gold-dark xl:px-3",active && "text-gold-dark")}>
-          {item.label}
-        </Link></li>;
-      })}
-    </ul>
-  </nav>;
+  return (
+    <nav aria-label="Primary navigation" className="corp-desktop-nav">
+      <ul>
+        {navigation.map(item => {
+          const active = pathname === item.href || (item.href !== "/" && pathname?.startsWith(item.href + "/"));
+          return <li key={item.href}>
+            <Link href={item.href} aria-current={active ? "page" : undefined} className="nav-item">
+              {item.label}
+            </Link>
+          </li>;
+        })}
+      </ul>
+    </nav>
+  );
 }

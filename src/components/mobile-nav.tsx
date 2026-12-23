@@ -1,100 +1,99 @@
 "use client";
 
-import { ArrowRight, Menu, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, X } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
-import { Logo } from "@/components/logo";
-import { buttonVariants } from "@/components/ui/button";
 import { navigation } from "@/lib/site";
-import { cn } from "@/lib/utils";
 
 export function MobileNav() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const closeButtonRef = useRef<HTMLButtonElement>(null);
-  const dialogRef = useRef<HTMLDivElement>(null);
+
+  function openMenu() {
+    const dialog = dialogRef.current;
+    if (!dialog || dialog.open) return;
+    dialog.showModal();
+    setOpen(true);
+    closeRef.current?.focus();
+  }
+
+  function closeMenu() {
+    dialogRef.current?.close();
+  }
 
   useEffect(() => {
     if (!open) return;
-    const trigger = triggerRef.current;
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
-      if (event.key !== "Tab") return;
-      const focusable = dialogRef.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])');
-      if (!focusable?.length) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-      if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-    };
-
+    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    document.addEventListener("keydown", handleKeyDown);
-    closeButtonRef.current?.focus();
-
+    const closeOnHistory = () => dialogRef.current?.close();
+    window.addEventListener("popstate", closeOnHistory);
     return () => {
-      document.body.style.overflow = "";
-      document.removeEventListener("keydown", handleKeyDown);
-      trigger?.focus();
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("popstate", closeOnHistory);
     };
   }, [open]);
 
   return (
-    <div className="lg:hidden">
+    <div className="corp-menu">
       <button
         type="button"
         ref={triggerRef}
+        aria-haspopup="dialog"
         aria-expanded={open}
-        aria-controls="mobile-navigation"
-        aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-        className="grid size-11 place-items-center rounded-md border border-foreground/15 bg-white text-foreground transition-[background-color,border-color,color] duration-200 hover:border-gold/60 hover:bg-milk hover:text-gold-dark"
-        onClick={() => setOpen((current) => !current)}
+        aria-controls="site-navigation-menu"
+        aria-label="Open navigation menu"
+        className="corp-menu-toggle"
+        onClick={openMenu}
       >
-        {open ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
+        <span className="corp-menu-label">Menu</span>
+        <span className="corp-hamburger" aria-hidden="true"><span/><span/><span/></span>
       </button>
 
-      {open && createPortal(
-        <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="Site navigation" className="fixed inset-0 z-50 overflow-y-auto bg-white" id="mobile-navigation">
-          <div className="flex h-[4.75rem] items-center justify-between border-b border-foreground/10 px-5 sm:h-20 sm:px-8">
-            <Logo stacked />
-            <button
-              type="button"
-              ref={closeButtonRef}
-              aria-label="Close navigation menu"
-              className="grid size-11 place-items-center rounded-md border border-foreground/15 transition-[background-color,border-color,color] duration-200 hover:border-gold/60 hover:bg-milk hover:text-gold-dark"
-              onClick={() => setOpen(false)}
-            >
-              <X className="size-5" aria-hidden="true" />
+      <dialog
+        ref={dialogRef}
+        id="site-navigation-menu"
+        aria-labelledby="site-navigation-title"
+        className="corp-menu-dialog"
+        onClose={() => { setOpen(false); triggerRef.current?.focus({ preventScroll: true }); }}
+        onClick={event => { if (event.target === event.currentTarget) closeMenu(); }}
+      >
+        <div className="corp-menu-panel">
+          <div className="corp-menu-top">
+            <div>
+              <p className="corp-menu-brand">Tarispace</p>
+              <h2 id="site-navigation-title">Navigation</h2>
+            </div>
+            <button type="button" ref={closeRef} className="corp-menu-close" aria-label="Close navigation menu" onClick={closeMenu}>
+              <X size={24} strokeWidth={1.8} aria-hidden="true"/>
             </button>
           </div>
-          <nav aria-label="Mobile navigation" className="flex min-h-[calc(100svh-4.75rem)] flex-col px-5 py-8 sm:min-h-[calc(100svh-5rem)] sm:px-8">
-            <ul className="divide-y divide-foreground/10 border-y border-foreground/10">
-              {navigation.map((item, index) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    onClick={() => setOpen(false)}
-                    className="group -mx-3 flex items-center justify-between rounded-md px-3 py-4 text-lg font-semibold tracking-[-0.025em] transition-[background-color,color] duration-200 hover:bg-milk hover:text-gold-dark"
-                  >
-                    {item.label}
-                    <span className="text-xs font-bold text-gold-dark transition-transform duration-200 group-hover:translate-x-0.5">0{index + 1}</span>
+          <nav aria-label="Site menu">
+            <ul className="corp-menu-links">
+              {navigation.map((item, index) => {
+                const active = pathname === item.href || (item.href !== "/" && pathname?.startsWith(item.href + "/"));
+                return <li key={item.href}>
+                  <Link href={item.href} aria-current={active ? "page" : undefined} onClick={closeMenu}>
+                    <span className="corp-menu-number" aria-hidden="true">0{index + 1}</span>
+                    <span>{item.label}</span>
+                    <ArrowUpRight size={21} strokeWidth={1.8} aria-hidden="true"/>
                   </Link>
-                </li>
-              ))}
+                </li>;
+              })}
             </ul>
-            <Link
-              href="/contact"
-              onClick={() => setOpen(false)}
-              className={cn(buttonVariants({ size: "xl" }), "mt-auto w-full")}
-            >
-              Start a Project
-              <ArrowRight aria-hidden="true" />
-            </Link>
           </nav>
-        </div>, document.body
-      )}
+          <div className="corp-menu-bottom">
+            <p>Have a project in mind?</p>
+            <Link href="/contact#contact-form" className="corp-button corp-button-gold" onClick={closeMenu}>
+              Start a Project <ArrowRight size={19} aria-hidden="true"/>
+            </Link>
+            <small>Tarispace Digital Solutions Ltd</small>
+          </div>
+        </div>
+      </dialog>
     </div>
   );
 }
