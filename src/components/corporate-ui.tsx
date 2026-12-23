@@ -18,7 +18,7 @@ export function Kicker({children,light=false}:{children:ReactNode;light?:boolean
 export function ButtonLink({href,children,kind="primary",arrow=true}:{href:string;children:ReactNode;kind?:"primary"|"gold"|"outline"|"light";arrow?:boolean}){return <Link href={href} className={"corp-button corp-button-"+kind}>{children}{arrow&&<ArrowRight className="size-4" aria-hidden="true"/>}</Link>}
 export function SectionTitle({kicker,title,description,center=false,light=false}:{kicker:string;title:ReactNode;description?:string;center?:boolean;light?:boolean}){return <div className={"corp-section-title"+(center?" corp-center":"")}><Kicker light={light}>{kicker}</Kicker><h2>{title}</h2>{description&&<p>{description}</p>}</div>}
 export function CorporateHero({kicker,title,description,children,breadcrumb,home=false}:{kicker:string;title:ReactNode;description?:string;children?:ReactNode;breadcrumb?:string;home?:boolean}){
- return <section className={"corp-hero "+(home?"corp-hero-home":"corp-hero-inner")}><Mark/><Wrap className="relative z-10">
+ return <section className={"corp-hero "+(home?"corp-hero-home":breadcrumb?"corp-hero-inner corp-hero-with-breadcrumb":"corp-hero-inner")}><Mark/><Wrap className="relative z-10">
   {breadcrumb&&<p className="corp-breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">›</span>{breadcrumb}</p>}
   <p className="hero-enter corp-kicker">{kicker}</p><h1 className="hero-enter hero-enter-title">{title}</h1>
   {description&&<p className="hero-enter hero-enter-description corp-hero-copy">{description}</p>}

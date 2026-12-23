@@ -347,3 +347,17 @@ details summary:focus-visible {
 .corp-contact-form a{color:#876510;}
 /* Sticky header occupies its own layout space instead of floating over content. */
 body:has(.corp-page) .corp-header + main {min-width:0;}
+/* Match the reference's top-aligned editorial opening and compact portfolio hero. */
+.corp-hero h1 { font-size:clamp(2.8rem,4.9vw,4.65rem); }
+.corp-hero h1 .corp-gold { color:#ac8320; }
+.corp-hero-home { align-items:flex-start; padding-top:2.4rem; }
+.corp-hero-with-breadcrumb { align-items:flex-start; padding-top:3.6rem; }
+.corp-portfolio-hero { align-items:flex-start; padding-block:3.5rem 4rem; }
+.corp-portfolio-hero h1 { font-size:clamp(2.5rem,3.85vw,3.55rem); line-height:1.14; }
+.corp-project-grid .corp-project-single { grid-column:1/-1; max-width:860px; width:100%; justify-self:start; }
+.corp-project-card[id] { scroll-margin-top:6.5rem; }
+@media(max-width:850px){
+ .corp-hero-home,.corp-hero-with-breadcrumb,.corp-portfolio-hero { padding-block:3.25rem 4rem; }
+ .corp-portfolio-hero h1 {font-size:clamp(2.35rem,8vw,3.35rem);}
+}
+@media(max-width:520px){.corp-hero h1{font-size:clamp(2.3rem,10vw,3.2rem);} }
