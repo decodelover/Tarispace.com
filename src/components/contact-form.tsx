@@ -10,7 +10,7 @@ import { inquirySchema, type InquiryInput, type ValidatedInquiry } from "@/lib/v
 
 const fieldClass = "mt-2 w-full rounded-md border border-input bg-white px-3.5 py-3 text-base sm:text-sm text-foreground shadow-xs transition-[border-color,box-shadow] placeholder:text-muted-foreground/70 hover:border-gold-dark/55 focus-visible:border-gold-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-dark";
 
-export function ContactForm() {
+export function ContactForm({copy,services}:{copy?:{kicker:string;title:string;description:string};services?:string[]}) {
   const [status, setStatus] = useState<{ kind: "idle" | "success" | "error"; message?: string }>({ kind: "idle" });
   const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm<InquiryInput, unknown, ValidatedInquiry>({ resolver: zodResolver(inquirySchema), defaultValues: { fullName: "", company: "", email: "", phone: "", service: "", description: "", consent: false, website: "" } });
 
@@ -34,9 +34,9 @@ export function ContactForm() {
   return (
     <form noValidate onSubmit={handleSubmit(submitInquiry)} className="space-y-6">
       <div className="border-b border-foreground/10 pb-6">
-        <p className="eyebrow">Project inquiry</p>
-        <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">Tell us what you need.</h2>
-        <p className="mt-2 text-sm leading-6 text-muted-foreground">Start with a few details about your business and the project you have in mind. Required fields are marked with an asterisk.</p>
+        <p className="eyebrow">{copy?.kicker??"Project inquiry"}</p>
+        <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">{copy?.title??"Tell us what you need."}</h2>
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">{copy?.description??"Start with a few details about your business and the project you have in mind. Required fields are marked with an asterisk."}</p>
       </div>
       <div className="absolute left-[-10000px] top-auto h-px w-px overflow-hidden" aria-hidden="true"><label htmlFor="website">Website</label><input id="website" type="text" tabIndex={-1} autoComplete="off" {...register("website")} /></div>
       <div className="grid gap-5 sm:grid-cols-2">
@@ -45,7 +45,7 @@ export function ContactForm() {
         <Field label="Email address" required error={errors.email?.message} id="email"><input id="email" type="email" autoComplete="email" inputMode="email" placeholder="name@example.com" className={fieldClass} {...register("email")} {...errorProps("email")} /></Field>
         <Field label="Phone number" error={errors.phone?.message} id="phone"><input id="phone" type="tel" autoComplete="tel" inputMode="tel" placeholder="Optional" className={fieldClass} {...register("phone")} {...errorProps("phone")} /></Field>
       </div>
-      <Field label="Service interest" required error={errors.service?.message} id="service"><select id="service" className={fieldClass} defaultValue="" {...register("service")} {...errorProps("service")}><option value="" disabled>Select an area</option><option>Custom Software Development</option><option>Web Applications</option><option>Mobile Application Development</option><option>Artificial Intelligence and Automation</option><option>UI/UX Design</option><option>Enterprise Digital Solutions</option><option>Not sure yet</option></select></Field>
+      <Field label="Service interest" required error={errors.service?.message} id="service"><select id="service" className={fieldClass} defaultValue="" {...register("service")} {...errorProps("service")}><option value="" disabled>Select an area</option>{(services??["Custom Software Development","Web Applications","Mobile Application Development","Artificial Intelligence and Automation","UI/UX Design","Enterprise Digital Solutions"]).map(service=><option key={service}>{service}</option>)}<option>Not sure yet</option></select></Field>
       <Field label="Project description" required error={errors.description?.message} id="description"><textarea id="description" rows={7} placeholder="What are you building or trying to improve? Tell us the problem, your goals, and any timeline you have in mind." className={`${fieldClass} resize-y`} {...register("description")} {...errorProps("description")} /><p className="mt-2 text-xs leading-5 text-muted-foreground">Do not include passwords, financial account information, health records, or other sensitive personal data.</p></Field>
       <div><label className="flex cursor-pointer items-start gap-3 text-sm leading-6"><input type="checkbox" className="mt-1 size-4 rounded border-input accent-gold-dark" {...register("consent")} {...errorProps("consent")} /><span>I consent to Tarispace processing my information to review this business inquiry, subject to the draft privacy notice. <span className="text-gold-dark" aria-hidden="true">*</span></span></label>{errors.consent ? <p id="consent-error" role="alert" className="mt-2 flex items-center gap-2 text-xs font-medium text-red-700"><AlertCircle className="size-3.5" aria-hidden="true" />{errors.consent.message}</p> : null}</div>
       <div className="flex flex-col gap-4 border-t border-foreground/12 pt-6"><Button type="submit" size="lg" className="w-full sm:w-fit" disabled={isSubmitting}>{isSubmitting ? "Submitting securely…" : "Send project inquiry"}<ArrowRight aria-hidden="true" /></Button><p className="max-w-sm text-xs leading-5 text-muted-foreground">Your details are submitted through our secure inquiry form. See our draft privacy notice below.</p></div>

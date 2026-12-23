@@ -14,6 +14,7 @@ const navigation = [
     { href: "/admin/inquiries", label: "Inquiries", icon: Inbox },
   ] },
   { label: "Website content", items: [
+    { href: "/admin/website", label: "Website pages", icon: Globe2 },
     { href: "/admin/services", label: "Services", icon: Shapes },
     { href: "/admin/solutions", label: "Solutions", icon: Building2 },
     { href: "/admin/insights", label: "Insights", icon: FileText },
@@ -119,7 +120,7 @@ export function AdminShell({ children, identity }: { children: ReactNode; identi
         <header className="admin-topbar">
           <div className="admin-topbar-left">
             <button ref={trigger} type="button" className="admin-menu-trigger" onClick={openMenu} aria-label="Open administration menu" aria-haspopup="dialog" aria-expanded={open} aria-controls="admin-navigation-drawer"><Menu size={24} aria-hidden="true"/></button>
-            <div className="admin-mobile-brand"><Logo stacked className="admin-brand-logo"/></div>
+
             <div className="admin-header-title"><p>TARISPACE / ADMINISTRATION</p><strong>{currentItem(pathname)?.label || "Workspace"}</strong></div>
           </div>
           <div className="admin-topbar-actions">

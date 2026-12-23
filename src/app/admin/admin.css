@@ -572,3 +572,22 @@ body:has(.admin-area) > a[href="#main-content"] { display:none; }
 }
 @keyframes admin-login-enter { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
 @keyframes admin-login-mark { from { opacity:0; transform:translateX(3%) rotate(-9deg) scale(1.06); } to { transform:rotate(-13deg) scale(1); } }
+/* Website content editor uses the control centre's existing visual language. */
+.admin-website-nav { display:flex; flex-wrap:wrap; gap:8px; margin:18px 0; }
+.admin-website-tab { display:inline-flex; align-items:center; gap:7px; background:white; border:1px solid #e1d9c3; padding:10px 13px; min-height:44px; border-radius:8px; color:#514b3c; font-size:12px; font-weight:700; }
+.admin-website-tab.active { background:#d4af37; color:#26200e; border-color:#d4af37; }
+.admin-website-panel { overflow:visible; }
+.admin-website-form { padding:17px; }
+.admin-website-tip { display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:12px; border:1px solid #e8dcb6; background:#fbf7e9; color:#665326; border-radius:8px; font-size:12px; margin-bottom:16px; }
+.admin-website-tip a { text-decoration:underline; font-weight:800; }
+.admin-website-section { border:1px solid #e8e2d5; border-radius:9px; margin-bottom:12px; overflow:hidden; }
+.admin-website-section > summary { display:flex; justify-content:space-between; align-items:center; gap:8px; list-style:none; cursor:pointer; padding:14px; font-size:13px; }
+.admin-website-section > summary strong { font-weight:800; }
+.admin-website-section > summary span { color:#726a58; font-size:11px; margin-left:auto; }
+.admin-website-fields { display:grid; gap:15px; padding:16px; border-top:1px solid #e9e1cf; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.admin-website-field > span { font-size:11px; font-weight:750; overflow-wrap:anywhere; }
+.admin-website-field small { display:block; margin-top:5px; color:#746c5b; font-size:10px; }
+.admin-website-image-field { grid-column:1/-1; }
+.admin-website-save { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding:14px 0 0; border-top:1px solid #e9e1d2; }
+.admin-website-save p { font-size:11px;color:#655f52; }
+@media(max-width:650px){.admin-website-fields{grid-template-columns:minmax(0,1fr);padding:12px}.admin-website-form{padding:12px}.admin-website-tab{padding:9px;font-size:11px}.admin-website-save button{width:100%}.admin-header-title{padding-left:0;border-left:0;}}

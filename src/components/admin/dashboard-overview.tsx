@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, BriefcaseBusiness, Building2, ChevronRight, FileText, FolderKanban, Image, Inbox, ListChecks, MailPlus, Plus, Shapes } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BriefcaseBusiness, Building2, ChevronRight, FileText, FolderKanban, Globe2, Image, Inbox, ListChecks, MailPlus, Plus, Shapes } from "lucide-react";
 import { ActivityChart } from "@/components/admin/activity-chart";
 import type { ActivityDay } from "@/lib/admin/activity-series";
 import { StatusBadge } from "@/components/admin/admin-ui";
@@ -18,7 +18,7 @@ export const dashboardMetrics = [
 const shortcuts = [
   ["Add service", "Manage offerings", "/admin/services?new=1", Plus],
   ["Write article", "Create an insight", "/admin/insights?new=1", FileText],
-  ["Add case study", "Showcase verified work", "/admin/case-studies?new=1", FolderKanban],
+  ["Edit website", "Publish page changes", "/admin/website", Globe2],
   ["Upload media", "Manage assets", "/admin/media", Image],
 ] as const;
 

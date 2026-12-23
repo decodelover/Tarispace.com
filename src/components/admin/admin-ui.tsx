@@ -1,4 +1,4 @@
-import { BriefcaseBusiness, Building2, FileText, FolderKanban, Image, Inbox, Settings, Shapes } from "lucide-react";
+import { BriefcaseBusiness, Building2, FileText, FolderKanban, Globe2, Image, Inbox, Settings, Shapes } from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
@@ -6,7 +6,7 @@ export const inputClass="mt-2 w-full rounded-md border border-input bg-white px-
 export const textareaClass=cn(inputClass,"min-h-28 resize-y leading-6");
 export const labelClass="text-[0.8rem] font-semibold text-foreground/85";
 
-const pageIcons = {
+const pageIcons = { "Website pages":Globe2,
   "Business inquiries":Inbox,"Services":Shapes,"Solutions":Building2,"Insights and news":FileText,"Case studies":FolderKanban,"Careers":BriefcaseBusiness,"Media library":Image,"Site settings":Settings,
 };
 export function AdminHeader({eyebrow,title,description,action}:{eyebrow:string;title:string;description?:string;action?:ReactNode}){

@@ -1,4 +1,6 @@
 import "server-only";
+import { getPublicPageValues } from "@/lib/data/website-content";
+import { createPageTranslator } from "@/lib/website-content";
 import { getPublishedCaseStudies, getPublishedSolutions } from "@/lib/data/public-content";
 
 export type PortfolioEntry={id:string;name:string;category:string;summary:string;description:string;features:string[];url?:string;source?:string;status:string;image?:string;theme:"purple"|"luxury"|"blue"|"gold"};
@@ -15,11 +17,16 @@ function publicUrl(raw:string|null|undefined){if(!raw)return undefined;try{const
 function publicCover(raw:string|null|undefined){if(!raw)return undefined;if(raw.startsWith("/")&&!raw.startsWith("//"))return raw;const u=publicUrl(raw);if(!u)return undefined;try{return process.env.NEXT_PUBLIC_SUPABASE_URL && new URL(u).origin===new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).origin?u:undefined}catch{return undefined}}
 
 export async function getPortfolioEntries():Promise<PortfolioEntry[]>{
- const [cases,solutions]=await Promise.all([getPublishedCaseStudies(),getPublishedSolutions()]);
+ const [cases,solutions,values]=await Promise.all([getPublishedCaseStudies(),getPublishedSolutions(),getPublicPageValues("portfolio")]);
+ const c=createPageTranslator("portfolio",values);
  const records:PortfolioEntry[]=[
-  ...cases.data.map(x=>({id:"case-"+x.id,name:x.title,category:"Project work",summary:x.summary,description:[x.business_challenge,x.solution_delivered,x.verified_results].filter(Boolean).join("\n\n")||x.summary,features:[],status:"Published case study",image:publicCover(x.cover_image),theme:"gold" as const})),
-  ...solutions.data.map(x=>({id:"solution-"+x.id,name:x.title,category:"Software products",summary:x.summary,description:x.description,features:[],status:"Published product",url:publicUrl(x.product_url),theme:"gold" as const})),
+  ...cases.data.map(x=>({id:"case-"+x.id,name:x.title,category:"Project work",summary:x.summary,description:[x.business_challenge,x.solution_delivered,x.verified_results].filter(Boolean).join("\n\n")||x.summary,features:[],status:"Published case study",image:publicCover(x.cover_image)??(x.cover_image?.startsWith("images/")?"/api/content-image/case/"+x.id:undefined),theme:"gold" as const})),
+  ...solutions.data.map(x=>({id:"solution-"+x.id,name:x.title,category:"Software products",summary:x.summary,description:x.description,features:[],status:"Published product",url:publicUrl(x.product_url),image:publicCover(x.thumbnail)??(x.thumbnail?.startsWith("images/")?"/api/content-image/solution/"+x.id:undefined),theme:"gold" as const})),
  ];
  const names=new Set(records.map(x=>x.name.toLowerCase().trim()));
- return [...records,...publicProjects.filter(x=>!names.has(x.name.toLowerCase()))];
+ const starter=publicProjects.filter(x=>c.get("project_"+x.id+"_visible")!=="hide").map(x=>{
+  const prefix="project_"+x.id+"_";
+  return {...x,name:c.get(prefix+"name"),category:c.get(prefix+"category"),summary:c.get(prefix+"summary"),description:c.get(prefix+"description"),status:c.get(prefix+"status"),features:x.features.map((_,i)=>c.get(prefix+"feature"+i)),url:publicUrl(c.get(prefix+"url")),source:publicUrl(c.get(prefix+"source")),image:c.imageById(prefix+"image")||undefined};
+ });
+ return [...records,...starter.filter(x=>!names.has(x.name.toLowerCase()))];
 }

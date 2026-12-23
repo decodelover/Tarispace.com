@@ -25,10 +25,10 @@ async function adminClient() { await requireAdmin(); return createClient(); }
 function publicPaths(table: keyof typeof routes, slug?: string) {
   revalidatePath(routes[table]);
   if (table === "services") { revalidatePath("/services"); if (slug) revalidatePath(`/services/${slug}`); }
-  if (table === "solutions") { revalidatePath("/solutions"); if (slug) revalidatePath(`/solutions/${slug}`); }
-  if (table === "posts") { revalidatePath("/insights"); if (slug) revalidatePath(`/insights/${slug}`); }
-  if (table === "case_studies") revalidatePath("/case-studies");
-  if (table === "career_openings") revalidatePath("/careers");
+  if (table === "solutions") { revalidatePath("/"); revalidatePath("/portfolio"); revalidatePath("/solutions"); if (slug) revalidatePath(`/solutions/${slug}`); }
+  if (table === "posts") { revalidatePath("/about"); revalidatePath("/insights"); if (slug) revalidatePath(`/insights/${slug}`); }
+  if (table === "case_studies") { revalidatePath("/"); revalidatePath("/portfolio"); revalidatePath("/case-studies"); }
+  if (table === "career_openings") { revalidatePath("/contact"); revalidatePath("/careers"); }
   revalidatePath("/admin");
 }
 
@@ -132,6 +132,16 @@ export async function deleteMedia(formData: FormData) {
   const id=text(formData,"id"); if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id))done("/admin/media","Invalid media deletion request.","error");
   const supabase=await adminClient(); const asset=await supabase.from("media_assets").select("storage_path").eq("id",id).maybeSingle();
   if(asset.error||!asset.data)done("/admin/media","The media record no longer exists. Refresh and try again.","error");
+  const {data:pages,error:pagesError}=await supabase.from("site_settings").select("value").like("key","website.page.%").eq("is_public",true);
+  if(pagesError)done("/admin/media","Could not check website image use. Try again.","error");
+  if(pages?.some(row=>row.value&&typeof row.value==="object"&&!Array.isArray(row.value)&&"fields" in row.value&&row.value.fields&&typeof row.value.fields==="object"&&Object.values(row.value.fields).includes("media:"+id)))done("/admin/media","This image is published on your website. Replace it in Website pages before deleting.","error");
+  const usage=await Promise.all([
+    supabase.from("services").select("id",{count:"exact",head:true}).eq("image_path",asset.data.storage_path).eq("status","published"),
+    supabase.from("solutions").select("id",{count:"exact",head:true}).eq("thumbnail",asset.data.storage_path).eq("status","published"),
+    supabase.from("case_studies").select("id",{count:"exact",head:true}).eq("cover_image",asset.data.storage_path).eq("status","published"),
+  ]);
+  if(usage.some(r=>r.error))done("/admin/media","Could not check published content use. Try again.","error");
+  if(usage.some(r=>(r.count??0)>0))done("/admin/media","This media asset is used in published content. Replace it before deleting.","error");
   const removed=await supabase.storage.from("company-media").remove([asset.data.storage_path]);
   if(removed.error) done("/admin/media",removed.error.message,"error");
   const {error}=await supabase.from("media_assets").delete().eq("id",id).select("id").single(); if(error) done("/admin/media",error.message,"error");

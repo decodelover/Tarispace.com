@@ -24,16 +24,16 @@ async function queryRows<T>(run: () => PromiseLike<{ data: T | null; error: { me
   }
 }
 
-export async function getPublishedServices(): Promise<BackendResult<Tables["services"]["Row"][]>> {
+export const getPublishedServices = cache(async function getPublishedServices(): Promise<BackendResult<Tables["services"]["Row"][]>> {
   if (!isSupabaseConfigured()) return unavailable([]);
   const supabase = await createClient();
   return queryRows(() => supabase.from("services").select("*").eq("status", "published").order("sort_order").order("title"), []);
-}
+});
 
 export const getPublishedServiceBySlug = cache(async function getPublishedServiceBySlug(slug: string): Promise<BackendResult<Tables["services"]["Row"] | null>> {
   if (!isSupabaseConfigured()) return unavailable(null);
   const supabase = await createClient();
-  return queryRows(() => supabase.from("services").select("*").eq("slug", slug).eq("status", "published").maybeSingle(), null);
+  try { const {data,error}=await supabase.from("services").select("*").eq("slug",slug).eq("status","published").maybeSingle(); return error?{data:null,error:{code:"query_failed",message:error.message}}:{data,error:null}; } catch { return {data:null,error:{code:"query_failed",message:"The service could not be loaded."}}; }
 });
 
 export async function getPublishedSolutions(): Promise<BackendResult<Tables["solutions"]["Row"][]>> {

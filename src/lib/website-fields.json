@@ -1,0 +1,2618 @@
+{
+  "home": [
+    {
+      "id": "text_f829b92ea27b",
+      "label": "TARISPACE DIGITAL SOLUTIONS LTD",
+      "group": "Hero",
+      "kind": "text",
+      "defaultValue": "TARISPACE DIGITAL SOLUTIONS LTD"
+    },
+    {
+      "id": "text_29ff3a91e093",
+      "label": "Technology built to help",
+      "group": "Hero",
+      "kind": "text",
+      "defaultValue": "Technology built to help"
+    },
+    {
+      "id": "text_e1e5f29b426a",
+      "label": "Businesses Move Forward.",
+      "group": "Hero",
+      "kind": "text",
+      "defaultValue": "Businesses Move Forward."
+    },
+    {
+      "id": "text_696ab4d5bfb5",
+      "label": "Who we are",
+      "group": "Hero",
+      "kind": "text",
+      "defaultValue": "Who we are"
+    },
+    {
+      "id": "text_72e1ca353f1c",
+      "label": "Tarispace is a Nigerian technology company building software, digital…",
+      "group": "Hero",
+      "kind": "text",
+      "defaultValue": "Tarispace is a Nigerian technology company building software, digital platforms and intelligent solutions for businesses and organisations."
+    },
+    {
+      "id": "text_652ec3adabc9",
+      "label": "We bring together engineering, design and automation to turn business…",
+      "group": "Hero",
+      "kind": "text",
+      "defaultValue": "We bring together engineering, design and automation to turn business ideas into useful, dependable products. From a new website to a complex operational system, we build around the work that matters."
+    },
+    {
+      "id": "text_8d8cd546b58d",
+      "label": "Learn More",
+      "group": "Hero",
+      "kind": "text",
+      "defaultValue": "Learn More"
+    },
+    {
+      "id": "text_ef2d127de37b",
+      "label": "5",
+      "group": "Company facts",
+      "kind": "text",
+      "defaultValue": "5"
+    },
+    {
+      "id": "text_0533b60c4de7",
+      "label": "Connected capability areas",
+      "group": "Company facts",
+      "kind": "text",
+      "defaultValue": "Connected capability areas"
+    },
+    {
+      "id": "text_e7f6c011776e",
+      "label": "6",
+      "group": "Company facts",
+      "kind": "text",
+      "defaultValue": "6"
+    },
+    {
+      "id": "text_3d019be6f8e6",
+      "label": "Core technology services",
+      "group": "Company facts",
+      "kind": "text",
+      "defaultValue": "Core technology services"
+    },
+    {
+      "id": "text_04952a0f984d",
+      "label": "Nigeria",
+      "group": "Company facts",
+      "kind": "text",
+      "defaultValue": "Nigeria"
+    },
+    {
+      "id": "text_bbd85570b645",
+      "label": "Locally rooted",
+      "group": "Company facts",
+      "kind": "text",
+      "defaultValue": "Locally rooted"
+    },
+    {
+      "id": "text_8f381ae1c00b",
+      "label": "End-to-End",
+      "group": "Company facts",
+      "kind": "text",
+      "defaultValue": "End-to-End"
+    },
+    {
+      "id": "text_c0f772e5b4fe",
+      "label": "Design to delivery",
+      "group": "Company facts",
+      "kind": "text",
+      "defaultValue": "Design to delivery"
+    },
+    {
+      "id": "text_8bd5573a1d42",
+      "label": "OUR BELIEF",
+      "group": "Our belief",
+      "kind": "text",
+      "defaultValue": "OUR BELIEF"
+    },
+    {
+      "id": "text_6e06ca4abf74",
+      "label": "Technology creates real value when it solves a clear business problem…",
+      "group": "Our belief",
+      "kind": "text",
+      "defaultValue": "Technology creates real value when it solves a clear business problem, makes work simpler and gives organisations the confidence to grow."
+    },
+    {
+      "id": "text_f231844d7d11",
+      "label": "Tarispace exists to put that belief into practice. We develop digital…",
+      "group": "Our belief",
+      "kind": "text",
+      "defaultValue": "Tarispace exists to put that belief into practice. We develop digital products with a focus on purpose, sound engineering and the people who depend on them."
+    },
+    {
+      "id": "image_cad28d8e22e0",
+      "label": "hero company",
+      "group": "Our response",
+      "kind": "image",
+      "defaultValue": "/images/hero-company.png"
+    },
+    {
+      "id": "text_f33caedeea08",
+      "label": "OUR RESPONSE",
+      "group": "Our response",
+      "kind": "text",
+      "defaultValue": "OUR RESPONSE"
+    },
+    {
+      "id": "text_88cd7344c366",
+      "label": "Ideas Into Working Systems.",
+      "group": "Our response",
+      "kind": "text",
+      "defaultValue": "Ideas Into Working Systems."
+    },
+    {
+      "id": "text_0bfc92c2b9e9",
+      "label": "We connect software development, digital product design and responsib…",
+      "group": "Our response",
+      "kind": "text",
+      "defaultValue": "We connect software development, digital product design and responsible automation in one delivery process. The starting point is always the business need: what must improve, who will use the solution and how it will operate."
+    },
+    {
+      "id": "text_95b8d6b76d69",
+      "label": "Every project is scoped around these decisions, with a clear plan for…",
+      "group": "Our response",
+      "kind": "text",
+      "defaultValue": "Every project is scoped around these decisions, with a clear plan for design, development, testing and release."
+    },
+    {
+      "id": "text_bb02bd341ff4",
+      "label": "CAPABILITIES",
+      "group": "Capabilities",
+      "kind": "text",
+      "defaultValue": "CAPABILITIES"
+    },
+    {
+      "id": "text_97f1f6835666",
+      "label": "What We Do",
+      "group": "Capabilities",
+      "kind": "text",
+      "defaultValue": "What We Do"
+    },
+    {
+      "id": "text_201d5d8bc636",
+      "label": "OUR WORK",
+      "group": "Our work",
+      "kind": "text",
+      "defaultValue": "OUR WORK"
+    },
+    {
+      "id": "text_a081a07145ba",
+      "label": "Websites & Digital Platforms",
+      "group": "Our work",
+      "kind": "text",
+      "defaultValue": "Websites & Digital Platforms"
+    },
+    {
+      "id": "text_fbe8309de010",
+      "label": "Explore selected public software projects and published work from the…",
+      "group": "Our work",
+      "kind": "text",
+      "defaultValue": "Explore selected public software projects and published work from the Tarispace development portfolio."
+    },
+    {
+      "id": "text_16cfbdf23a5c",
+      "label": "Loading selected projects…",
+      "group": "Our work",
+      "kind": "text",
+      "defaultValue": "Loading selected projects…"
+    },
+    {
+      "id": "text_21f0f12f6a9b",
+      "label": "Explore Full Portfolio",
+      "group": "Our work",
+      "kind": "text",
+      "defaultValue": "Explore Full Portfolio"
+    },
+    {
+      "id": "text_2f2ccdf5845b",
+      "label": "OUR EXPERTISE",
+      "group": "Expertise",
+      "kind": "text",
+      "defaultValue": "OUR EXPERTISE"
+    },
+    {
+      "id": "text_b00a6c956d70",
+      "label": "Connected Technology Capabilities",
+      "group": "Expertise",
+      "kind": "text",
+      "defaultValue": "Connected Technology Capabilities"
+    },
+    {
+      "id": "text_646e46ecaf19",
+      "label": "From a customer-facing website to an integrated business system, our …",
+      "group": "Expertise",
+      "kind": "text",
+      "defaultValue": "From a customer-facing website to an integrated business system, our services work together around your goals."
+    },
+    {
+      "id": "text_cd70bc64aaa9",
+      "label": "See How We Work",
+      "group": "Expertise",
+      "kind": "text",
+      "defaultValue": "See How We Work"
+    },
+    {
+      "id": "text_91460bd1e478",
+      "label": "Ready to Move Your Business Forward?",
+      "group": "Closing call to action",
+      "kind": "text",
+      "defaultValue": "Ready to Move Your Business Forward?"
+    },
+    {
+      "id": "text_e8ea318f1172",
+      "label": "Whether you are planning a new product, improving an existing platfor…",
+      "group": "Closing call to action",
+      "kind": "text",
+      "defaultValue": "Whether you are planning a new product, improving an existing platform or automating a business workflow, let’s discuss the right solution."
+    },
+    {
+      "id": "text_886180cddf2c",
+      "label": "Title: Software & Web Development",
+      "group": "Capability cards",
+      "kind": "text",
+      "defaultValue": "Software & Web Development"
+    },
+    {
+      "id": "text_0016216eefdb",
+      "label": "Summary: Software & Web Development",
+      "group": "Capability cards",
+      "kind": "text",
+      "defaultValue": "Custom software · Web applications · Business platforms"
+    },
+    {
+      "id": "image_6ec840707d52",
+      "label": "Image: Software & Web Development",
+      "group": "Capability cards",
+      "kind": "image",
+      "defaultValue": "/images/capability-software-web-agent.webp"
+    },
+    {
+      "id": "text_8b45106af1eb",
+      "label": "Title: Mobile Applications",
+      "group": "Capability cards",
+      "kind": "text",
+      "defaultValue": "Mobile Applications"
+    },
+    {
+      "id": "text_ab5317877dd4",
+      "label": "Summary: Mobile Applications",
+      "group": "Capability cards",
+      "kind": "text",
+      "defaultValue": "Mobile experiences · API integration · App development"
+    },
+    {
+      "id": "image_cf1dcac18589",
+      "label": "Image: Mobile Applications",
+      "group": "Capability cards",
+      "kind": "image",
+      "defaultValue": "/images/capability-mobile-app-stores.webp"
+    },
+    {
+      "id": "text_5510f99112dc",
+      "label": "Title: AI & Automation",
+      "group": "Capability cards",
+      "kind": "text",
+      "defaultValue": "AI & Automation"
+    },
+    {
+      "id": "text_1c12905756ec",
+      "label": "Summary: AI & Automation",
+      "group": "Capability cards",
+      "kind": "text",
+      "defaultValue": "AI integration · Workflow automation · Intelligent systems"
+    },
+    {
+      "id": "image_6aa64afafa8f",
+      "label": "Image: AI & Automation",
+      "group": "Capability cards",
+      "kind": "image",
+      "defaultValue": "/images/capability-automation.webp"
+    },
+    {
+      "id": "text_4baf6a0f1d41",
+      "label": "Title: Product & Experience Design",
+      "group": "Capability cards",
+      "kind": "text",
+      "defaultValue": "Product & Experience Design"
+    },
+    {
+      "id": "text_c0dffc41653b",
+      "label": "Summary: Product & Experience Design",
+      "group": "Capability cards",
+      "kind": "text",
+      "defaultValue": "UI/UX · Digital products · Design systems"
+    },
+    {
+      "id": "image_dcc1a5db1328",
+      "label": "Image: Product & Experience Design",
+      "group": "Capability cards",
+      "kind": "image",
+      "defaultValue": "/images/capability-design.webp"
+    },
+    {
+      "id": "text_42ebfec5b300",
+      "label": "Title: Enterprise Digital Solutions",
+      "group": "Capability cards",
+      "kind": "text",
+      "defaultValue": "Enterprise Digital Solutions"
+    },
+    {
+      "id": "text_f10d5f0567d1",
+      "label": "Summary: Enterprise Digital Solutions",
+      "group": "Capability cards",
+      "kind": "text",
+      "defaultValue": "Business systems · Integrations · Digital operations"
+    },
+    {
+      "id": "image_43334b674b7d",
+      "label": "Image: Enterprise Digital Solutions",
+      "group": "Capability cards",
+      "kind": "image",
+      "defaultValue": "/images/capability-enterprise.webp"
+    },
+    {
+      "id": "seo_title",
+      "label": "Search engine page title",
+      "group": "Search and sharing",
+      "kind": "text",
+      "defaultValue": "Tarispace | Software Development & Digital Solutions"
+    },
+    {
+      "id": "seo_description",
+      "label": "Search engine page description",
+      "group": "Search and sharing",
+      "kind": "text",
+      "defaultValue": "Tarispace Digital Solutions Ltd is a Nigerian technology company providing custom software development, web and mobile applications, UI/UX design and AI automation."
+    }
+  ],
+  "about": [
+    {
+      "id": "text_d4896739f587",
+      "label": "THE CHALLENGE",
+      "group": "Company stories",
+      "kind": "text",
+      "defaultValue": "THE CHALLENGE"
+    },
+    {
+      "id": "text_0c3bd42fb002",
+      "label": "Business ideas deserve better digital systems.",
+      "group": "Company stories",
+      "kind": "text",
+      "defaultValue": "Business ideas deserve better digital systems."
+    },
+    {
+      "id": "text_e8142a8a11d7",
+      "label": "Organisations often rely on disconnected tools, manual processes or s…",
+      "group": "Company stories",
+      "kind": "text",
+      "defaultValue": "Organisations often rely on disconnected tools, manual processes or software that no longer fits the way they work. The right technology can help, but it starts with understanding the problem and agreeing on what a better outcome looks like."
+    },
+    {
+      "id": "image_cad28d8e22e0",
+      "label": "hero company",
+      "group": "Company stories",
+      "kind": "image",
+      "defaultValue": "/images/hero-company.png"
+    },
+    {
+      "id": "text_1049e2eb15e4",
+      "label": "UNDERSTAND THE BUSINESS",
+      "group": "Company stories",
+      "kind": "text",
+      "defaultValue": "UNDERSTAND THE BUSINESS"
+    },
+    {
+      "id": "text_52cae1e20f81",
+      "label": "OUR APPROACH",
+      "group": "Company stories",
+      "kind": "text",
+      "defaultValue": "OUR APPROACH"
+    },
+    {
+      "id": "text_1b3855f0b35f",
+      "label": "Engineering, design and automation in one process.",
+      "group": "Company stories",
+      "kind": "text",
+      "defaultValue": "Engineering, design and automation in one process."
+    },
+    {
+      "id": "text_459ef3180128",
+      "label": "We bring the people, requirements and systems into the same conversat…",
+      "group": "Company stories",
+      "kind": "text",
+      "defaultValue": "We bring the people, requirements and systems into the same conversation. A project begins with discovery, moves through design and development, and is tested against the agreed scope before release."
+    },
+    {
+      "id": "image_9123f4b2a509",
+      "label": "hero technology",
+      "group": "Company stories",
+      "kind": "image",
+      "defaultValue": "/images/hero-technology.png"
+    },
+    {
+      "id": "text_1996a8942309",
+      "label": "BUILD WITH PURPOSE",
+      "group": "Company stories",
+      "kind": "text",
+      "defaultValue": "BUILD WITH PURPOSE"
+    },
+    {
+      "id": "text_d2b24d41d728",
+      "label": "OUR DIRECTION",
+      "group": "Company stories",
+      "kind": "text",
+      "defaultValue": "OUR DIRECTION"
+    },
+    {
+      "id": "text_3e0560845be2",
+      "label": "Digital solutions built for lasting use.",
+      "group": "Company stories",
+      "kind": "text",
+      "defaultValue": "Digital solutions built for lasting use."
+    },
+    {
+      "id": "text_7be9f6f86536",
+      "label": "Our ambition is to become a trusted technology company that builds de…",
+      "group": "Company stories",
+      "kind": "text",
+      "defaultValue": "Our ambition is to become a trusted technology company that builds dependable products for organisations in Nigeria and beyond. We focus on maintainable foundations, useful interfaces and responsible innovation rather than technology for its own sake."
+    },
+    {
+      "id": "image_0a3306a6b167",
+      "label": "hero home",
+      "group": "Company stories",
+      "kind": "image",
+      "defaultValue": "/images/hero-home.png"
+    },
+    {
+      "id": "text_ef235367ba1d",
+      "label": "DESIGN FOR THE FUTURE",
+      "group": "Company stories",
+      "kind": "text",
+      "defaultValue": "DESIGN FOR THE FUTURE"
+    },
+    {
+      "id": "text_f67c9644ee12",
+      "label": "ABOUT TARISPACE",
+      "group": "Hero",
+      "kind": "text",
+      "defaultValue": "ABOUT TARISPACE"
+    },
+    {
+      "id": "text_cebc83af6f1f",
+      "label": "Building the Connection Between",
+      "group": "Hero",
+      "kind": "text",
+      "defaultValue": "Building the Connection Between"
+    },
+    {
+      "id": "text_d6a2d71f9da6",
+      "label": "Ideas and Impact.",
+      "group": "Hero",
+      "kind": "text",
+      "defaultValue": "Ideas and Impact."
+    },
+    {
+      "id": "text_56c563b3bda7",
+      "label": "Tarispace Digital Solutions Ltd is a Nigerian information technology …",
+      "group": "Hero",
+      "kind": "text",
+      "defaultValue": "Tarispace Digital Solutions Ltd is a Nigerian information technology and digital solutions company. We help organisations turn meaningful ideas into working software, useful digital experiences and dependable systems."
+    },
+    {
+      "id": "text_186fa1c46314",
+      "label": "SCROLL TO EXPLORE",
+      "group": "Hero",
+      "kind": "text",
+      "defaultValue": "SCROLL TO EXPLORE"
+    },
+    {
+      "id": "text_40e0b413fd81",
+      "label": "OUR PURPOSE",
+      "group": "Purpose",
+      "kind": "text",
+      "defaultValue": "OUR PURPOSE"
+    },
+    {
+      "id": "text_a09e5f464e0f",
+      "label": "We believe businesses should have access to technology that fits thei…",
+      "group": "Purpose",
+      "kind": "text",
+      "defaultValue": "We believe businesses should have access to technology that fits their needs, supports their people and creates long-term value."
+    },
+    {
+      "id": "text_014434122077",
+      "label": "Our work spans custom software, web and mobile applications, AI autom…",
+      "group": "Purpose",
+      "kind": "text",
+      "defaultValue": "Our work spans custom software, web and mobile applications, AI automation, experience design and enterprise digital solutions."
+    },
+    {
+      "id": "text_82fb9cd0b771",
+      "label": "VISION",
+      "group": "Vision and mission",
+      "kind": "text",
+      "defaultValue": "VISION"
+    },
+    {
+      "id": "text_e820d178fd0e",
+      "label": "Where We Are Going.",
+      "group": "Vision and mission",
+      "kind": "text",
+      "defaultValue": "Where We Are Going."
+    },
+    {
+      "id": "text_799dfeea4eee",
+      "label": "To become a trusted African technology company, recognised for depend…",
+      "group": "Vision and mission",
+      "kind": "text",
+      "defaultValue": "To become a trusted African technology company, recognised for dependable engineering, responsible innovation and digital products that address meaningful needs."
+    },
+    {
+      "id": "text_78532b626e71",
+      "label": "MISSION",
+      "group": "Vision and mission",
+      "kind": "text",
+      "defaultValue": "MISSION"
+    },
+    {
+      "id": "text_7fa526d365fe",
+      "label": "What We Work Towards.",
+      "group": "Vision and mission",
+      "kind": "text",
+      "defaultValue": "What We Work Towards."
+    },
+    {
+      "id": "text_704190eda00f",
+      "label": "To design and build software that helps organisations improve their o…",
+      "group": "Vision and mission",
+      "kind": "text",
+      "defaultValue": "To design and build software that helps organisations improve their operations, serve customers and develop technology they can maintain over time."
+    },
+    {
+      "id": "text_1736b7bd094b",
+      "label": "OUR PRINCIPLES",
+      "group": "Principles",
+      "kind": "text",
+      "defaultValue": "OUR PRINCIPLES"
+    },
+    {
+      "id": "text_3f9e013049a2",
+      "label": "How We Approach Technology",
+      "group": "Principles",
+      "kind": "text",
+      "defaultValue": "How We Approach Technology"
+    },
+    {
+      "id": "text_4adc5722e497",
+      "label": "The values that guide the way we define, design and deliver solutions.",
+      "group": "Principles",
+      "kind": "text",
+      "defaultValue": "The values that guide the way we define, design and deliver solutions."
+    },
+    {
+      "id": "text_d4e8830a71c7",
+      "label": "Purpose",
+      "group": "Principles",
+      "kind": "text",
+      "defaultValue": "Purpose"
+    },
+    {
+      "id": "text_b73ce48fc7ac",
+      "label": "Choose technology based on the business need.",
+      "group": "Principles",
+      "kind": "text",
+      "defaultValue": "Choose technology based on the business need."
+    },
+    {
+      "id": "text_1b2c08a8733d",
+      "label": "Quality",
+      "group": "Principles",
+      "kind": "text",
+      "defaultValue": "Quality"
+    },
+    {
+      "id": "text_2c9b5de5eb9e",
+      "label": "Build with testing, maintainability and clear technical decisions.",
+      "group": "Principles",
+      "kind": "text",
+      "defaultValue": "Build with testing, maintainability and clear technical decisions."
+    },
+    {
+      "id": "text_ad5ea6aae7ca",
+      "label": "Integrity",
+      "group": "Principles",
+      "kind": "text",
+      "defaultValue": "Integrity"
+    },
+    {
+      "id": "text_7c0f2e572a2a",
+      "label": "Be honest about scope, progress and responsibilities.",
+      "group": "Principles",
+      "kind": "text",
+      "defaultValue": "Be honest about scope, progress and responsibilities."
+    },
+    {
+      "id": "text_11a2b0f91452",
+      "label": "Collaboration",
+      "group": "Principles",
+      "kind": "text",
+      "defaultValue": "Collaboration"
+    },
+    {
+      "id": "text_2daf434b96f8",
+      "label": "Work with the people who understand the problem.",
+      "group": "Principles",
+      "kind": "text",
+      "defaultValue": "Work with the people who understand the problem."
+    },
+    {
+      "id": "text_f24ac70a4749",
+      "label": "OUR STRUCTURE",
+      "group": "Capability structure",
+      "kind": "text",
+      "defaultValue": "OUR STRUCTURE"
+    },
+    {
+      "id": "text_0b4f1212840b",
+      "label": "Five Connected Capability Areas",
+      "group": "Capability structure",
+      "kind": "text",
+      "defaultValue": "Five Connected Capability Areas"
+    },
+    {
+      "id": "text_73a7e52cfb55",
+      "label": "Our company brings complementary services together around the needs o…",
+      "group": "Capability structure",
+      "kind": "text",
+      "defaultValue": "Our company brings complementary services together around the needs of each engagement."
+    },
+    {
+      "id": "text_5feceb66ffc8",
+      "label": "0",
+      "group": "Capability structure",
+      "kind": "text",
+      "defaultValue": "0"
+    },
+    {
+      "id": "text_5847f31cbd3d",
+      "label": "Explore service",
+      "group": "Capability structure",
+      "kind": "text",
+      "defaultValue": "Explore service"
+    },
+    {
+      "id": "text_f32dc840205a",
+      "label": "COMPANY INFORMATION",
+      "group": "Company information",
+      "kind": "text",
+      "defaultValue": "COMPANY INFORMATION"
+    },
+    {
+      "id": "text_abd4c82b0e97",
+      "label": "A Nigerian Technology Company",
+      "group": "Company information",
+      "kind": "text",
+      "defaultValue": "A Nigerian Technology Company"
+    },
+    {
+      "id": "text_07f883c3b610",
+      "label": "Legal name",
+      "group": "Company information",
+      "kind": "text",
+      "defaultValue": "Legal name"
+    },
+    {
+      "id": "text_3981a1faeb5f",
+      "label": "Tarispace Digital Solutions Ltd",
+      "group": "Company information",
+      "kind": "text",
+      "defaultValue": "Tarispace Digital Solutions Ltd"
+    },
+    {
+      "id": "text_58f801b93fa8",
+      "label": "Company type",
+      "group": "Company information",
+      "kind": "text",
+      "defaultValue": "Company type"
+    },
+    {
+      "id": "text_02ac6ac5fdf1",
+      "label": "Private Company Limited by Shares",
+      "group": "Company information",
+      "kind": "text",
+      "defaultValue": "Private Company Limited by Shares"
+    },
+    {
+      "id": "text_d69b9ac78e0f",
+      "label": "Jurisdiction",
+      "group": "Company information",
+      "kind": "text",
+      "defaultValue": "Jurisdiction"
+    },
+    {
+      "id": "text_04952a0f984d",
+      "label": "Nigeria",
+      "group": "Company information",
+      "kind": "text",
+      "defaultValue": "Nigeria"
+    },
+    {
+      "id": "text_b44484a0fa28",
+      "label": "Industry",
+      "group": "Company information",
+      "kind": "text",
+      "defaultValue": "Industry"
+    },
+    {
+      "id": "text_c439698f10bc",
+      "label": "Information Technology and Digital Solutions",
+      "group": "Company information",
+      "kind": "text",
+      "defaultValue": "Information Technology and Digital Solutions"
+    },
+    {
+      "id": "text_552962a54443",
+      "label": "Let’s Build the Next Solution Together.",
+      "group": "Closing call to action",
+      "kind": "text",
+      "defaultValue": "Let’s Build the Next Solution Together."
+    },
+    {
+      "id": "text_8b4b675a58e7",
+      "label": "Bring your business idea, existing platform or operating challenge to…",
+      "group": "Closing call to action",
+      "kind": "text",
+      "defaultValue": "Bring your business idea, existing platform or operating challenge to Tarispace."
+    },
+    {
+      "id": "seo_title",
+      "label": "Search engine page title",
+      "group": "Search and sharing",
+      "kind": "text",
+      "defaultValue": "About Us"
+    },
+    {
+      "id": "seo_description",
+      "label": "Search engine page description",
+      "group": "Search and sharing",
+      "kind": "text",
+      "defaultValue": "Meet Tarispace Digital Solutions Ltd, a Nigerian software and digital solutions company."
+    }
+  ],
+  "services": [
+    {
+      "id": "text_273160407a0b",
+      "label": "I need a website or business app",
+      "group": "Starting a project",
+      "kind": "text",
+      "defaultValue": "I need a website or business app"
+    },
+    {
+      "id": "text_e90b36982fe5",
+      "label": "Build a responsive website, customer portal or custom system for your…",
+      "group": "Starting a project",
+      "kind": "text",
+      "defaultValue": "Build a responsive website, customer portal or custom system for your organisation."
+    },
+    {
+      "id": "text_f97f84d7f843",
+      "label": "I’m developing a digital product",
+      "group": "Starting a project",
+      "kind": "text",
+      "defaultValue": "I’m developing a digital product"
+    },
+    {
+      "id": "text_247f8ae1a5ca",
+      "label": "Shape your product experience and build the software that supports it.",
+      "group": "Starting a project",
+      "kind": "text",
+      "defaultValue": "Shape your product experience and build the software that supports it."
+    },
+    {
+      "id": "text_262c82492399",
+      "label": "I want to automate my operations",
+      "group": "Starting a project",
+      "kind": "text",
+      "defaultValue": "I want to automate my operations"
+    },
+    {
+      "id": "text_2cd3a025b49f",
+      "label": "Connect your tools and reduce repetitive work with practical automation.",
+      "group": "Starting a project",
+      "kind": "text",
+      "defaultValue": "Connect your tools and reduce repetitive work with practical automation."
+    },
+    {
+      "id": "text_c6098c93a7dc",
+      "label": "I need enterprise technology",
+      "group": "Starting a project",
+      "kind": "text",
+      "defaultValue": "I need enterprise technology"
+    },
+    {
+      "id": "text_66f0465ddc1d",
+      "label": "Modernise internal processes, services and connected business systems.",
+      "group": "Starting a project",
+      "kind": "text",
+      "defaultValue": "Modernise internal processes, services and connected business systems."
+    },
+    {
+      "id": "text_886180cddf2c",
+      "label": "Software & Web Development",
+      "group": "Capability areas",
+      "kind": "text",
+      "defaultValue": "Software & Web Development"
+    },
+    {
+      "id": "text_ef4c5ac55eeb",
+      "label": "We build responsive web applications, business platforms and custom s…",
+      "group": "Capability areas",
+      "kind": "text",
+      "defaultValue": "We build responsive web applications, business platforms and custom software around agreed requirements."
+    },
+    {
+      "id": "text_a800ef9d7368",
+      "label": "Company websites and portals",
+      "group": "Capability areas",
+      "kind": "text",
+      "defaultValue": "Company websites and portals"
+    },
+    {
+      "id": "text_d5ec66adb30a",
+      "label": "Custom business applications",
+      "group": "Capability areas",
+      "kind": "text",
+      "defaultValue": "Custom business applications"
+    },
+    {
+      "id": "text_13b9a0457ae2",
+      "label": "Frontend and backend engineering",
+      "group": "Capability areas",
+      "kind": "text",
+      "defaultValue": "Frontend and backend engineering"
+    },
+    {
+      "id": "text_7d400197ad0a",
+      "label": "API integration",
+      "group": "Capability areas",
+      "kind": "text",
+      "defaultValue": "API integration"
+    },
+    {
+      "id": "text_42299e0c1ddf",
+      "label": "Custom software",
+      "group": "Capability areas",
+      "kind": "text",
+      "defaultValue": "Custom software"
+    },
+    {
+      "id": "text_e78782c9032f",
+      "label": "Web applications",
+      "group": "Capability areas",
+      "kind": "text",
+      "defaultValue": "Web applications"
+    },
+    {
+      "id": "text_8b45106af1eb",
+      "label": "Mobile Applications",
+      "group": "Capability areas",
+      "kind": "text",
+      "defaultValue": "Mobile Applications"
+    },
+    {
+      "id": "text_47019763998a",
+      "label": "Develop mobile products around user journeys, platform requirements a…",
+      "group": "Capability areas",
+      "kind": "text",
+      "defaultValue": "Develop mobile products around user journeys, platform requirements and reliable backend services."
+    },
+    {
+      "id": "text_54578904355b",
+      "label": "Cross-platform apps",
+      "group": "Capability areas",
+      "kind": "text",
+      "defaultValue": "Cross-platform apps"
+    },
+    {
+      "id": "text_d09c5eb802f9",
+      "label": "Mobile product design",
+      "group": "Capability areas",
+      "kind": "text",
+      "defaultValue": "Mobile product design"
+    },
+    {
+      "id": "text_6cc71f3f1989",
+      "label": "Explore mobile development",
+      "group": "Capability areas",
+      "kind": "text",
+      "defaultValue": "Explore mobile development"
+    },
+    {
+      "id": "text_5510f99112dc",
+      "label": "AI & Automation",
+      "group": "Capability areas",
+      "kind": "text",
+      "defaultValue": "AI & Automation"
+    },
+    {
+      "id": "text_d6cdb34a3ebe",
+      "label": "Identify suitable repetitive workflows, connect systems, and integrat…",
+      "group": "Capability areas",
+      "kind": "text",
+      "defaultValue": "Identify suitable repetitive workflows, connect systems, and integrate AI with clear oversight."
+    },
+    {
+      "id": "text_40bd8bb4bf7c",
+      "label": "AI services",
+      "group": "Capability areas",
+      "kind": "text",
+      "defaultValue": "AI services"
+    },
+    {
+      "id": "text_795f417fc18c",
+      "label": "Workflow design",
+      "group": "Capability areas",
+      "kind": "text",
+      "defaultValue": "Workflow design"
+    },
+    {
+      "id": "text_e341dcdaa9d7",
+      "label": "Data integration",
+      "group": "Capability areas",
+      "kind": "text",
+      "defaultValue": "Data integration"
+    },
+    {
+      "id": "text_c11024951d52",
+      "label": "Explore automation",
+      "group": "Capability areas",
+      "kind": "text",
+      "defaultValue": "Explore automation"
+    },
+    {
+      "id": "text_4baf6a0f1d41",
+      "label": "Product & Experience Design",
+      "group": "Capability areas",
+      "kind": "text",
+      "defaultValue": "Product & Experience Design"
+    },
+    {
+      "id": "text_c7394a73adf6",
+      "label": "Define clear interfaces and useful digital experiences before and dur…",
+      "group": "Capability areas",
+      "kind": "text",
+      "defaultValue": "Define clear interfaces and useful digital experiences before and during engineering."
+    },
+    {
+      "id": "text_cb63a4879aaa",
+      "label": "UI/UX design",
+      "group": "Capability areas",
+      "kind": "text",
+      "defaultValue": "UI/UX design"
+    },
+    {
+      "id": "text_87c4108b8fc4",
+      "label": "Prototypes",
+      "group": "Capability areas",
+      "kind": "text",
+      "defaultValue": "Prototypes"
+    },
+    {
+      "id": "text_a9e927e72b3d",
+      "label": "Design systems",
+      "group": "Capability areas",
+      "kind": "text",
+      "defaultValue": "Design systems"
+    },
+    {
+      "id": "text_cdcea91162ad",
+      "label": "Explore product design",
+      "group": "Capability areas",
+      "kind": "text",
+      "defaultValue": "Explore product design"
+    },
+    {
+      "id": "text_42ebfec5b300",
+      "label": "Enterprise Digital Solutions",
+      "group": "Capability areas",
+      "kind": "text",
+      "defaultValue": "Enterprise Digital Solutions"
+    },
+    {
+      "id": "text_f293e4c28bdd",
+      "label": "Plan and build internal systems and integrations that improve operati…",
+      "group": "Capability areas",
+      "kind": "text",
+      "defaultValue": "Plan and build internal systems and integrations that improve operations."
+    },
+    {
+      "id": "text_e8301751eaa1",
+      "label": "Internal portals",
+      "group": "Capability areas",
+      "kind": "text",
+      "defaultValue": "Internal portals"
+    },
+    {
+      "id": "text_224177c90b83",
+      "label": "Process digitisation",
+      "group": "Capability areas",
+      "kind": "text",
+      "defaultValue": "Process digitisation"
+    },
+    {
+      "id": "text_b6a6e848dc5d",
+      "label": "System architecture",
+      "group": "Capability areas",
+      "kind": "text",
+      "defaultValue": "System architecture"
+    },
+    {
+      "id": "text_4fee4bb2bbe0",
+      "label": "Explore enterprise solutions",
+      "group": "Capability areas",
+      "kind": "text",
+      "defaultValue": "Explore enterprise solutions"
+    },
+    {
+      "id": "text_45f33ac6690c",
+      "label": "WHAT WE OFFER",
+      "group": "Hero",
+      "kind": "text",
+      "defaultValue": "WHAT WE OFFER"
+    },
+    {
+      "id": "text_3b7388ca6f4f",
+      "label": "Our Services",
+      "group": "Hero",
+      "kind": "text",
+      "defaultValue": "Our Services"
+    },
+    {
+      "id": "text_257a2bbc4716",
+      "label": "Connected Capabilities.",
+      "group": "Hero",
+      "kind": "text",
+      "defaultValue": "Connected Capabilities."
+    },
+    {
+      "id": "text_8a0fe4dd8d6c",
+      "label": "One Way Forward.",
+      "group": "Hero",
+      "kind": "text",
+      "defaultValue": "One Way Forward."
+    },
+    {
+      "id": "text_31b06ae4ecad",
+      "label": "Tarispace brings software engineering, mobile development, product de…",
+      "group": "Hero",
+      "kind": "text",
+      "defaultValue": "Tarispace brings software engineering, mobile development, product design and AI automation together. Whether you need a new digital product or an improved business system, we can discuss an approach that fits."
+    },
+    {
+      "id": "text_516fe6deced5",
+      "label": "Explore Our Services",
+      "group": "Hero",
+      "kind": "text",
+      "defaultValue": "Explore Our Services"
+    },
+    {
+      "id": "text_381e606aa034",
+      "label": "Talk to Us",
+      "group": "Hero",
+      "kind": "text",
+      "defaultValue": "Talk to Us"
+    },
+    {
+      "id": "text_ef2d127de37b",
+      "label": "5",
+      "group": "Company facts",
+      "kind": "text",
+      "defaultValue": "5"
+    },
+    {
+      "id": "text_9babbf20aa69",
+      "label": "Capability areas",
+      "group": "Company facts",
+      "kind": "text",
+      "defaultValue": "Capability areas"
+    },
+    {
+      "id": "text_e7f6c011776e",
+      "label": "6",
+      "group": "Company facts",
+      "kind": "text",
+      "defaultValue": "6"
+    },
+    {
+      "id": "text_e4000ef1cb41",
+      "label": "Core services",
+      "group": "Company facts",
+      "kind": "text",
+      "defaultValue": "Core services"
+    },
+    {
+      "id": "text_11fb682be0a0",
+      "label": "AI",
+      "group": "Company facts",
+      "kind": "text",
+      "defaultValue": "AI"
+    },
+    {
+      "id": "text_0241232a9e01",
+      "label": "Automation ready",
+      "group": "Company facts",
+      "kind": "text",
+      "defaultValue": "Automation ready"
+    },
+    {
+      "id": "text_8f381ae1c00b",
+      "label": "End-to-End",
+      "group": "Company facts",
+      "kind": "text",
+      "defaultValue": "End-to-End"
+    },
+    {
+      "id": "text_c24be59dacd0",
+      "label": "Discovery to release",
+      "group": "Company facts",
+      "kind": "text",
+      "defaultValue": "Discovery to release"
+    },
+    {
+      "id": "text_e44a4595fc68",
+      "label": "START HERE",
+      "group": "Starting a project",
+      "kind": "text",
+      "defaultValue": "START HERE"
+    },
+    {
+      "id": "text_d1fc347f08b7",
+      "label": "What Are You Building?",
+      "group": "Starting a project",
+      "kind": "text",
+      "defaultValue": "What Are You Building?"
+    },
+    {
+      "id": "text_5de1d862ff5e",
+      "label": "Choose the challenge that sounds closest to your business need.",
+      "group": "Starting a project",
+      "kind": "text",
+      "defaultValue": "Choose the challenge that sounds closest to your business need."
+    },
+    {
+      "id": "text_0cf3c36586a7",
+      "label": "Explore this area",
+      "group": "Starting a project",
+      "kind": "text",
+      "defaultValue": "Explore this area"
+    },
+    {
+      "id": "text_56c4cc1eb400",
+      "label": "OUR CAPABILITIES",
+      "group": "Capability areas",
+      "kind": "text",
+      "defaultValue": "OUR CAPABILITIES"
+    },
+    {
+      "id": "text_7767498705fd",
+      "label": "Five Areas.",
+      "group": "Capability areas",
+      "kind": "text",
+      "defaultValue": "Five Areas."
+    },
+    {
+      "id": "text_ddd685d8ea19",
+      "label": "One Connected Approach.",
+      "group": "Capability areas",
+      "kind": "text",
+      "defaultValue": "One Connected Approach."
+    },
+    {
+      "id": "text_345651eef5d2",
+      "label": "Each capability supports a distinct need. Together, they offer a comp…",
+      "group": "Capability areas",
+      "kind": "text",
+      "defaultValue": "Each capability supports a distinct need. Together, they offer a complete path from the initial idea to a working digital solution."
+    },
+    {
+      "id": "text_5feceb66ffc8",
+      "label": "0",
+      "group": "Capability areas",
+      "kind": "text",
+      "defaultValue": "0"
+    },
+    {
+      "id": "image_9123f4b2a509",
+      "label": "hero technology",
+      "group": "Capability areas",
+      "kind": "image",
+      "defaultValue": "/images/hero-technology.png"
+    },
+    {
+      "id": "text_1a2787fcc013",
+      "label": "POPULAR SERVICES",
+      "group": "Popular services",
+      "kind": "text",
+      "defaultValue": "POPULAR SERVICES"
+    },
+    {
+      "id": "text_777e0bb4672c",
+      "label": "What We Can Build for You.",
+      "group": "Popular services",
+      "kind": "text",
+      "defaultValue": "What We Can Build for You."
+    },
+    {
+      "id": "text_60fe94614c4b",
+      "label": "Explore specific technology services and the types of work they support.",
+      "group": "Popular services",
+      "kind": "text",
+      "defaultValue": "Explore specific technology services and the types of work they support."
+    },
+    {
+      "id": "text_1445799c033a",
+      "label": "Learn more",
+      "group": "Popular services",
+      "kind": "text",
+      "defaultValue": "Learn more"
+    },
+    {
+      "id": "text_d1809293afed",
+      "label": "HOW WE WORK",
+      "group": "Delivery stages",
+      "kind": "text",
+      "defaultValue": "HOW WE WORK"
+    },
+    {
+      "id": "text_0774cc484f18",
+      "label": "Getting Started Is Straightforward.",
+      "group": "Delivery stages",
+      "kind": "text",
+      "defaultValue": "Getting Started Is Straightforward."
+    },
+    {
+      "id": "text_2b8e0cd2d24e",
+      "label": "We explain the next steps, define the scope and deliver in stages.",
+      "group": "Delivery stages",
+      "kind": "text",
+      "defaultValue": "We explain the next steps, define the scope and deliver in stages."
+    },
+    {
+      "id": "text_3051967681d9",
+      "label": "Reach Out",
+      "group": "Delivery stages",
+      "kind": "text",
+      "defaultValue": "Reach Out"
+    },
+    {
+      "id": "text_9a0efd62395f",
+      "label": "Tell us what you want to build, automate or improve.",
+      "group": "Delivery stages",
+      "kind": "text",
+      "defaultValue": "Tell us what you want to build, automate or improve."
+    },
+    {
+      "id": "text_80fc40213320",
+      "label": "Discovery",
+      "group": "Delivery stages",
+      "kind": "text",
+      "defaultValue": "Discovery"
+    },
+    {
+      "id": "text_01bcaa28447d",
+      "label": "We discuss your goals, users and constraints.",
+      "group": "Delivery stages",
+      "kind": "text",
+      "defaultValue": "We discuss your goals, users and constraints."
+    },
+    {
+      "id": "text_5d2195c14680",
+      "label": "Plan & Proposal",
+      "group": "Delivery stages",
+      "kind": "text",
+      "defaultValue": "Plan & Proposal"
+    },
+    {
+      "id": "text_14072d3c326e",
+      "label": "We agree on the work, priorities and delivery plan.",
+      "group": "Delivery stages",
+      "kind": "text",
+      "defaultValue": "We agree on the work, priorities and delivery plan."
+    },
+    {
+      "id": "text_9c14919c8d6d",
+      "label": "Build & Deliver",
+      "group": "Delivery stages",
+      "kind": "text",
+      "defaultValue": "Build & Deliver"
+    },
+    {
+      "id": "text_48e75f5af100",
+      "label": "We design, develop, test and prepare the product for release.",
+      "group": "Delivery stages",
+      "kind": "text",
+      "defaultValue": "We design, develop, test and prepare the product for release."
+    },
+    {
+      "id": "text_df6b042f5983",
+      "label": "WHY TARISPACE",
+      "group": "Why Tarispace",
+      "kind": "text",
+      "defaultValue": "WHY TARISPACE"
+    },
+    {
+      "id": "text_e72f4554b1f2",
+      "label": "Built Around Your Business.",
+      "group": "Why Tarispace",
+      "kind": "text",
+      "defaultValue": "Built Around Your Business."
+    },
+    {
+      "id": "text_a41b189c6f4e",
+      "label": "Connected capabilities",
+      "group": "Why Tarispace",
+      "kind": "text",
+      "defaultValue": "Connected capabilities"
+    },
+    {
+      "id": "text_f7af8a173ad1",
+      "label": "Design, engineering and integration support the same project goals.",
+      "group": "Why Tarispace",
+      "kind": "text",
+      "defaultValue": "Design, engineering and integration support the same project goals."
+    },
+    {
+      "id": "text_41d336785dc0",
+      "label": "User-centred design",
+      "group": "Why Tarispace",
+      "kind": "text",
+      "defaultValue": "User-centred design"
+    },
+    {
+      "id": "text_a96f56706482",
+      "label": "We focus on clear interactions and real user needs.",
+      "group": "Why Tarispace",
+      "kind": "text",
+      "defaultValue": "We focus on clear interactions and real user needs."
+    },
+    {
+      "id": "text_8acb6ac8cdef",
+      "label": "Practical development",
+      "group": "Why Tarispace",
+      "kind": "text",
+      "defaultValue": "Practical development"
+    },
+    {
+      "id": "text_6f73d87e6192",
+      "label": "We consider the devices, services and processes involved.",
+      "group": "Why Tarispace",
+      "kind": "text",
+      "defaultValue": "We consider the devices, services and processes involved."
+    },
+    {
+      "id": "text_bdacc30b6abe",
+      "label": "Maintainable systems",
+      "group": "Why Tarispace",
+      "kind": "text",
+      "defaultValue": "Maintainable systems"
+    },
+    {
+      "id": "text_b486f8645b98",
+      "label": "We plan the work so it can be maintained and extended.",
+      "group": "Why Tarispace",
+      "kind": "text",
+      "defaultValue": "We plan the work so it can be maintained and extended."
+    },
+    {
+      "id": "text_1bb468f39e23",
+      "label": "Let’s Find the Right Technology Solution.",
+      "group": "Closing call to action",
+      "kind": "text",
+      "defaultValue": "Let’s Find the Right Technology Solution."
+    },
+    {
+      "id": "text_4649adce2ebe",
+      "label": "Share your requirements with us and we can discuss a practical next s…",
+      "group": "Closing call to action",
+      "kind": "text",
+      "defaultValue": "Share your requirements with us and we can discuss a practical next step."
+    },
+    {
+      "id": "seo_title",
+      "label": "Search engine page title",
+      "group": "Search and sharing",
+      "kind": "text",
+      "defaultValue": "Our Services"
+    },
+    {
+      "id": "seo_description",
+      "label": "Search engine page description",
+      "group": "Search and sharing",
+      "kind": "text",
+      "defaultValue": "Explore custom software, websites, mobile apps, AI automation, design and enterprise solutions from Tarispace."
+    }
+  ],
+  "portfolio": [
+    {
+      "id": "text_3a78695388b3",
+      "label": "Home",
+      "group": "Hero",
+      "kind": "text",
+      "defaultValue": "Home"
+    },
+    {
+      "id": "text_1853eb2e9e5e",
+      "label": "Portfolio",
+      "group": "Hero",
+      "kind": "text",
+      "defaultValue": "Portfolio"
+    },
+    {
+      "id": "text_3fbc19982183",
+      "label": "OUR PORTFOLIO · SOFTWARE & DIGITAL PRODUCTS",
+      "group": "Hero",
+      "kind": "text",
+      "defaultValue": "OUR PORTFOLIO · SOFTWARE & DIGITAL PRODUCTS"
+    },
+    {
+      "id": "text_0ef380aa9556",
+      "label": "We Build Websites,",
+      "group": "Hero",
+      "kind": "text",
+      "defaultValue": "We Build Websites,"
+    },
+    {
+      "id": "text_382555e94312",
+      "label": "Applications & Business Platforms.",
+      "group": "Hero",
+      "kind": "text",
+      "defaultValue": "Applications & Business Platforms."
+    },
+    {
+      "id": "text_d9e5c39f0acb",
+      "label": "Explore our public development projects and approved project work, fr…",
+      "group": "Hero",
+      "kind": "text",
+      "defaultValue": "Explore our public development projects and approved project work, from web products and commerce platforms to intelligent mobile applications."
+    },
+    {
+      "id": "text_9641de22232f",
+      "label": "See Our Work",
+      "group": "Hero",
+      "kind": "text",
+      "defaultValue": "See Our Work"
+    },
+    {
+      "id": "text_d729947f3c97",
+      "label": "Start a Project",
+      "group": "Hero",
+      "kind": "text",
+      "defaultValue": "Start a Project"
+    },
+    {
+      "id": "image_0a3306a6b167",
+      "label": "hero home",
+      "group": "Hero",
+      "kind": "image",
+      "defaultValue": "/images/hero-home.png"
+    },
+    {
+      "id": "text_537eccf1e6ff",
+      "label": "PUBLIC PROJECT PREVIEWS · EXPLORE",
+      "group": "Hero",
+      "kind": "text",
+      "defaultValue": "PUBLIC PROJECT PREVIEWS · EXPLORE"
+    },
+    {
+      "id": "text_8662575b9c7b",
+      "label": "Loading links…",
+      "group": "Hero",
+      "kind": "text",
+      "defaultValue": "Loading links…"
+    },
+    {
+      "id": "text_2975104784a4",
+      "label": "Web",
+      "group": "Company facts",
+      "kind": "text",
+      "defaultValue": "Web"
+    },
+    {
+      "id": "text_1d9976484394",
+      "label": "Digital platforms",
+      "group": "Company facts",
+      "kind": "text",
+      "defaultValue": "Digital platforms"
+    },
+    {
+      "id": "text_cbaad3cf4a65",
+      "label": "Mobile",
+      "group": "Company facts",
+      "kind": "text",
+      "defaultValue": "Mobile"
+    },
+    {
+      "id": "text_fc54dd5e3e07",
+      "label": "App development",
+      "group": "Company facts",
+      "kind": "text",
+      "defaultValue": "App development"
+    },
+    {
+      "id": "text_11fb682be0a0",
+      "label": "AI",
+      "group": "Company facts",
+      "kind": "text",
+      "defaultValue": "AI"
+    },
+    {
+      "id": "text_7826a49f4c6f",
+      "label": "Intelligent workflows",
+      "group": "Company facts",
+      "kind": "text",
+      "defaultValue": "Intelligent workflows"
+    },
+    {
+      "id": "text_04952a0f984d",
+      "label": "Nigeria",
+      "group": "Company facts",
+      "kind": "text",
+      "defaultValue": "Nigeria"
+    },
+    {
+      "id": "text_3b835690f428",
+      "label": "Engineering roots",
+      "group": "Company facts",
+      "kind": "text",
+      "defaultValue": "Engineering roots"
+    },
+    {
+      "id": "text_201d5d8bc636",
+      "label": "OUR WORK",
+      "group": "Portfolio catalogue",
+      "kind": "text",
+      "defaultValue": "OUR WORK"
+    },
+    {
+      "id": "text_0dc3e073cc82",
+      "label": "Websites & Platforms",
+      "group": "Portfolio catalogue",
+      "kind": "text",
+      "defaultValue": "Websites & Platforms"
+    },
+    {
+      "id": "text_e05df38da730",
+      "label": "Filter the project catalogue to explore public development work and p…",
+      "group": "Portfolio catalogue",
+      "kind": "text",
+      "defaultValue": "Filter the project catalogue to explore public development work and published solutions. Development projects are identified separately from live websites."
+    },
+    {
+      "id": "text_d4980fec784c",
+      "label": "Loading portfolio…",
+      "group": "Portfolio catalogue",
+      "kind": "text",
+      "defaultValue": "Loading portfolio…"
+    },
+    {
+      "id": "text_53db576d5c70",
+      "label": "WHAT WE BUILD",
+      "group": "Capabilities",
+      "kind": "text",
+      "defaultValue": "WHAT WE BUILD"
+    },
+    {
+      "id": "text_246e112b6fe4",
+      "label": "Services & Capabilities",
+      "group": "Capabilities",
+      "kind": "text",
+      "defaultValue": "Services & Capabilities"
+    },
+    {
+      "id": "text_23252eb503d0",
+      "label": "Technology for real business requirements.",
+      "group": "Capabilities",
+      "kind": "text",
+      "defaultValue": "Technology for real business requirements."
+    },
+    {
+      "id": "text_dcd3da1c9405",
+      "label": "Websites & Portals",
+      "group": "Capabilities",
+      "kind": "text",
+      "defaultValue": "Websites & Portals"
+    },
+    {
+      "id": "text_314db7a65ca5",
+      "label": "Responsive platforms, customer portals and web systems.",
+      "group": "Capabilities",
+      "kind": "text",
+      "defaultValue": "Responsive platforms, customer portals and web systems."
+    },
+    {
+      "id": "text_8b45106af1eb",
+      "label": "Mobile Applications",
+      "group": "Capabilities",
+      "kind": "text",
+      "defaultValue": "Mobile Applications"
+    },
+    {
+      "id": "text_6c51a01bd6cb",
+      "label": "Focused mobile products built around useful journeys.",
+      "group": "Capabilities",
+      "kind": "text",
+      "defaultValue": "Focused mobile products built around useful journeys."
+    },
+    {
+      "id": "text_cb86b124653a",
+      "label": "Business Software",
+      "group": "Capabilities",
+      "kind": "text",
+      "defaultValue": "Business Software"
+    },
+    {
+      "id": "text_19b7b0a8319e",
+      "label": "Workflows, reporting, data and internal tools.",
+      "group": "Capabilities",
+      "kind": "text",
+      "defaultValue": "Workflows, reporting, data and internal tools."
+    },
+    {
+      "id": "text_54c5bc176330",
+      "label": "Design & Delivery",
+      "group": "Capabilities",
+      "kind": "text",
+      "defaultValue": "Design & Delivery"
+    },
+    {
+      "id": "text_acc04ad03b69",
+      "label": "Product design, engineering, testing and handover.",
+      "group": "Capabilities",
+      "kind": "text",
+      "defaultValue": "Product design, engineering, testing and handover."
+    },
+    {
+      "id": "text_d1809293afed",
+      "label": "HOW WE WORK",
+      "group": "Project approach",
+      "kind": "text",
+      "defaultValue": "HOW WE WORK"
+    },
+    {
+      "id": "text_962ab96be5c3",
+      "label": "From First Idea to Launch.",
+      "group": "Project approach",
+      "kind": "text",
+      "defaultValue": "From First Idea to Launch."
+    },
+    {
+      "id": "text_873c53ab7f62",
+      "label": "We connect the business requirements, user experience and technical f…",
+      "group": "Project approach",
+      "kind": "text",
+      "defaultValue": "We connect the business requirements, user experience and technical foundation. Every project has a defined scope, a release plan and quality checks."
+    },
+    {
+      "id": "text_c16c19bd50b8",
+      "label": "Plan and understand",
+      "group": "Project approach",
+      "kind": "text",
+      "defaultValue": "Plan and understand"
+    },
+    {
+      "id": "text_01e7f384e061",
+      "label": "Design the experience",
+      "group": "Project approach",
+      "kind": "text",
+      "defaultValue": "Design the experience"
+    },
+    {
+      "id": "text_ae97f6f19598",
+      "label": "Build and test",
+      "group": "Project approach",
+      "kind": "text",
+      "defaultValue": "Build and test"
+    },
+    {
+      "id": "text_9d70b2dad091",
+      "label": "Launch and hand over",
+      "group": "Project approach",
+      "kind": "text",
+      "defaultValue": "Launch and hand over"
+    },
+    {
+      "id": "text_cef01612b8b8",
+      "label": "ENGINEERING FOUNDATION",
+      "group": "Engineering tools",
+      "kind": "text",
+      "defaultValue": "ENGINEERING FOUNDATION"
+    },
+    {
+      "id": "text_55fe48c9e99f",
+      "label": "Reliable Tools Behind Our Work.",
+      "group": "Engineering tools",
+      "kind": "text",
+      "defaultValue": "Reliable Tools Behind Our Work."
+    },
+    {
+      "id": "text_9fb5e851ca41",
+      "label": "Technologies used across our software development projects.",
+      "group": "Engineering tools",
+      "kind": "text",
+      "defaultValue": "Technologies used across our software development projects."
+    },
+    {
+      "id": "text_01fad993ff61",
+      "label": "React",
+      "group": "Engineering tools",
+      "kind": "text",
+      "defaultValue": "React"
+    },
+    {
+      "id": "text_30b7f8482c4f",
+      "label": "Next.js",
+      "group": "Engineering tools",
+      "kind": "text",
+      "defaultValue": "Next.js"
+    },
+    {
+      "id": "text_ed0504f70a48",
+      "label": "TypeScript",
+      "group": "Engineering tools",
+      "kind": "text",
+      "defaultValue": "TypeScript"
+    },
+    {
+      "id": "text_1fc0c785332e",
+      "label": "Node.js",
+      "group": "Engineering tools",
+      "kind": "text",
+      "defaultValue": "Node.js"
+    },
+    {
+      "id": "text_c903759742b7",
+      "label": "Flutter",
+      "group": "Engineering tools",
+      "kind": "text",
+      "defaultValue": "Flutter"
+    },
+    {
+      "id": "text_cc52d03280b7",
+      "label": "PostgreSQL",
+      "group": "Engineering tools",
+      "kind": "text",
+      "defaultValue": "PostgreSQL"
+    },
+    {
+      "id": "text_fe7ceb7816ed",
+      "label": "Supabase",
+      "group": "Engineering tools",
+      "kind": "text",
+      "defaultValue": "Supabase"
+    },
+    {
+      "id": "text_6fec5b215920",
+      "label": "Tailwind CSS",
+      "group": "Engineering tools",
+      "kind": "text",
+      "defaultValue": "Tailwind CSS"
+    },
+    {
+      "id": "text_1048f98ed78a",
+      "label": "Ready to Build Your Own Platform?",
+      "group": "Closing call to action",
+      "kind": "text",
+      "defaultValue": "Ready to Build Your Own Platform?"
+    },
+    {
+      "id": "text_44b241f2d987",
+      "label": "Tell us about the project you have in mind, the requirements and what…",
+      "group": "Closing call to action",
+      "kind": "text",
+      "defaultValue": "Tell us about the project you have in mind, the requirements and what success looks like."
+    },
+    {
+      "id": "seo_title",
+      "label": "Search engine page title",
+      "group": "Search and sharing",
+      "kind": "text",
+      "defaultValue": "Portfolio"
+    },
+    {
+      "id": "seo_description",
+      "label": "Search engine page description",
+      "group": "Search and sharing",
+      "kind": "text",
+      "defaultValue": "Explore selected websites, software development projects and published work from Tarispace."
+    },
+    {
+      "id": "project_buildmyportfolio_name",
+      "label": "Project name",
+      "group": "Project: BuildMyPortfolio",
+      "kind": "text",
+      "defaultValue": "BuildMyPortfolio"
+    },
+    {
+      "id": "project_buildmyportfolio_category",
+      "label": "Category",
+      "group": "Project: BuildMyPortfolio",
+      "kind": "text",
+      "defaultValue": "Web applications"
+    },
+    {
+      "id": "project_buildmyportfolio_summary",
+      "label": "Short description",
+      "group": "Project: BuildMyPortfolio",
+      "kind": "text",
+      "defaultValue": "An AI-assisted portfolio-building platform for developers and tech professionals."
+    },
+    {
+      "id": "project_buildmyportfolio_description",
+      "label": "Project detail",
+      "group": "Project: BuildMyPortfolio",
+      "kind": "text",
+      "defaultValue": "A web platform designed to help users create professional multi-page portfolio websites, with an AI-supported building workflow."
+    },
+    {
+      "id": "project_buildmyportfolio_status",
+      "label": "Project status",
+      "group": "Project: BuildMyPortfolio",
+      "kind": "text",
+      "defaultValue": "Public preview"
+    },
+    {
+      "id": "project_buildmyportfolio_url",
+      "label": "Public HTTPS URL",
+      "group": "Project: BuildMyPortfolio",
+      "kind": "url",
+      "defaultValue": "https://buildmyportfolio.vercel.app/"
+    },
+    {
+      "id": "project_buildmyportfolio_source",
+      "label": "Source HTTPS URL",
+      "group": "Project: BuildMyPortfolio",
+      "kind": "url",
+      "defaultValue": "https://github.com/decodelover/BuildMyPortfolio"
+    },
+    {
+      "id": "project_buildmyportfolio_feature0",
+      "label": "Feature 1",
+      "group": "Project: BuildMyPortfolio",
+      "kind": "text",
+      "defaultValue": "AI website builder"
+    },
+    {
+      "id": "project_buildmyportfolio_feature1",
+      "label": "Feature 2",
+      "group": "Project: BuildMyPortfolio",
+      "kind": "text",
+      "defaultValue": "Portfolio editor"
+    },
+    {
+      "id": "project_buildmyportfolio_feature2",
+      "label": "Feature 3",
+      "group": "Project: BuildMyPortfolio",
+      "kind": "text",
+      "defaultValue": "Responsive templates"
+    },
+    {
+      "id": "project_buildmyportfolio_image",
+      "label": "Project cover image",
+      "group": "Project: BuildMyPortfolio",
+      "kind": "image",
+      "defaultValue": ""
+    },
+    {
+      "id": "project_buildmyportfolio_visible",
+      "label": "Show project on website",
+      "group": "Project: BuildMyPortfolio",
+      "kind": "toggle",
+      "defaultValue": "show"
+    },
+    {
+      "id": "project_asteria-lux_name",
+      "label": "Project name",
+      "group": "Project: Asteria Luxury House",
+      "kind": "text",
+      "defaultValue": "Asteria Luxury House"
+    },
+    {
+      "id": "project_asteria-lux_category",
+      "label": "Category",
+      "group": "Project: Asteria Luxury House",
+      "kind": "text",
+      "defaultValue": "E-commerce"
+    },
+    {
+      "id": "project_asteria-lux_summary",
+      "label": "Short description",
+      "group": "Project: Asteria Luxury House",
+      "kind": "text",
+      "defaultValue": "A digital luxury storefront project with a customer catalogue and commerce workflows."
+    },
+    {
+      "id": "project_asteria-lux_description",
+      "label": "Project detail",
+      "group": "Project: Asteria Luxury House",
+      "kind": "text",
+      "defaultValue": "The public development project includes a customer storefront, search and category filtering, account flows, cart and administration foundations. The public storefront preview is available; the catalogue is currently unpopulated and payment and operational workflows depend on configuration."
+    },
+    {
+      "id": "project_asteria-lux_status",
+      "label": "Project status",
+      "group": "Project: Asteria Luxury House",
+      "kind": "text",
+      "defaultValue": "Public preview"
+    },
+    {
+      "id": "project_asteria-lux_url",
+      "label": "Public HTTPS URL",
+      "group": "Project: Asteria Luxury House",
+      "kind": "url",
+      "defaultValue": "https://asteria-lux.vercel.app/"
+    },
+    {
+      "id": "project_asteria-lux_source",
+      "label": "Source HTTPS URL",
+      "group": "Project: Asteria Luxury House",
+      "kind": "url",
+      "defaultValue": "https://github.com/decodelover/asteria-lux"
+    },
+    {
+      "id": "project_asteria-lux_feature0",
+      "label": "Feature 1",
+      "group": "Project: Asteria Luxury House",
+      "kind": "text",
+      "defaultValue": "Product catalogue"
+    },
+    {
+      "id": "project_asteria-lux_feature1",
+      "label": "Feature 2",
+      "group": "Project: Asteria Luxury House",
+      "kind": "text",
+      "defaultValue": "Shopping cart"
+    },
+    {
+      "id": "project_asteria-lux_feature2",
+      "label": "Feature 3",
+      "group": "Project: Asteria Luxury House",
+      "kind": "text",
+      "defaultValue": "Store administration"
+    },
+    {
+      "id": "project_asteria-lux_image",
+      "label": "Project cover image",
+      "group": "Project: Asteria Luxury House",
+      "kind": "image",
+      "defaultValue": ""
+    },
+    {
+      "id": "project_asteria-lux_visible",
+      "label": "Show project on website",
+      "group": "Project: Asteria Luxury House",
+      "kind": "toggle",
+      "defaultValue": "show"
+    },
+    {
+      "id": "project_ai-hustle_name",
+      "label": "Project name",
+      "group": "Project: AI Hustle Co-Pilot",
+      "kind": "text",
+      "defaultValue": "AI Hustle Co-Pilot"
+    },
+    {
+      "id": "project_ai-hustle_category",
+      "label": "Category",
+      "group": "Project: AI Hustle Co-Pilot",
+      "kind": "text",
+      "defaultValue": "AI & mobile"
+    },
+    {
+      "id": "project_ai-hustle_summary",
+      "label": "Short description",
+      "group": "Project: AI Hustle Co-Pilot",
+      "kind": "text",
+      "defaultValue": "A cross-platform development project for freelancer workflows and AI-assisted documents."
+    },
+    {
+      "id": "project_ai-hustle_description",
+      "label": "Project detail",
+      "group": "Project: AI Hustle Co-Pilot",
+      "kind": "text",
+      "defaultValue": "A Flutter application project exploring AI-assisted proposals, project workspaces and document creation. It includes a backend integration foundation and documented development features; it is not presented as a released commercial product."
+    },
+    {
+      "id": "project_ai-hustle_status",
+      "label": "Project status",
+      "group": "Project: AI Hustle Co-Pilot",
+      "kind": "text",
+      "defaultValue": "Development project"
+    },
+    {
+      "id": "project_ai-hustle_url",
+      "label": "Public HTTPS URL",
+      "group": "Project: AI Hustle Co-Pilot",
+      "kind": "url",
+      "defaultValue": ""
+    },
+    {
+      "id": "project_ai-hustle_source",
+      "label": "Source HTTPS URL",
+      "group": "Project: AI Hustle Co-Pilot",
+      "kind": "url",
+      "defaultValue": "https://github.com/decodelover/Ai-Hustle-Co-Pilot"
+    },
+    {
+      "id": "project_ai-hustle_feature0",
+      "label": "Feature 1",
+      "group": "Project: AI Hustle Co-Pilot",
+      "kind": "text",
+      "defaultValue": "Flutter application"
+    },
+    {
+      "id": "project_ai-hustle_feature1",
+      "label": "Feature 2",
+      "group": "Project: AI Hustle Co-Pilot",
+      "kind": "text",
+      "defaultValue": "AI-assisted documents"
+    },
+    {
+      "id": "project_ai-hustle_feature2",
+      "label": "Feature 3",
+      "group": "Project: AI Hustle Co-Pilot",
+      "kind": "text",
+      "defaultValue": "Project workspaces"
+    },
+    {
+      "id": "project_ai-hustle_image",
+      "label": "Project cover image",
+      "group": "Project: AI Hustle Co-Pilot",
+      "kind": "image",
+      "defaultValue": ""
+    },
+    {
+      "id": "project_ai-hustle_visible",
+      "label": "Show project on website",
+      "group": "Project: AI Hustle Co-Pilot",
+      "kind": "toggle",
+      "defaultValue": "show"
+    }
+  ],
+  "contact": [
+    {
+      "id": "text_dd84425b72da",
+      "label": "LinkedIn",
+      "group": "Contact methods",
+      "kind": "text",
+      "defaultValue": "LinkedIn"
+    },
+    {
+      "id": "text_bad57ef7837c",
+      "label": "Instagram",
+      "group": "Contact methods",
+      "kind": "text",
+      "defaultValue": "Instagram"
+    },
+    {
+      "id": "text_d41f5b4977ee",
+      "label": "Facebook",
+      "group": "Contact methods",
+      "kind": "text",
+      "defaultValue": "Facebook"
+    },
+    {
+      "id": "text_4b68ab3847fe",
+      "label": "X",
+      "group": "Contact methods",
+      "kind": "text",
+      "defaultValue": "X"
+    },
+    {
+      "id": "text_8b1a6c8923c7",
+      "label": "Email Us",
+      "group": "Contact methods",
+      "kind": "text",
+      "defaultValue": "Email Us"
+    },
+    {
+      "id": "text_af6bca7022f7",
+      "label": "Business, project and partnership enquiries.",
+      "group": "Contact methods",
+      "kind": "text",
+      "defaultValue": "Business, project and partnership enquiries."
+    },
+    {
+      "id": "text_27ae627d4eaf",
+      "label": "Send an email",
+      "group": "Contact methods",
+      "kind": "text",
+      "defaultValue": "Send an email"
+    },
+    {
+      "id": "text_b20265f22a1e",
+      "label": "Call Us",
+      "group": "Contact methods",
+      "kind": "text",
+      "defaultValue": "Call Us"
+    },
+    {
+      "id": "text_521c94d2385e",
+      "label": "Speak with Tarispace about your requirements.",
+      "group": "Contact methods",
+      "kind": "text",
+      "defaultValue": "Speak with Tarispace about your requirements."
+    },
+    {
+      "id": "text_5d82bf394a5a",
+      "label": "Call Tarispace",
+      "group": "Contact methods",
+      "kind": "text",
+      "defaultValue": "Call Tarispace"
+    },
+    {
+      "id": "text_65e7392579e1",
+      "label": "Send a Message",
+      "group": "Contact methods",
+      "kind": "text",
+      "defaultValue": "Send a Message"
+    },
+    {
+      "id": "text_9b8b5bdf2a1c",
+      "label": "Use the secure inquiry form to tell us what you need.",
+      "group": "Contact methods",
+      "kind": "text",
+      "defaultValue": "Use the secure inquiry form to tell us what you need."
+    },
+    {
+      "id": "text_b424fc80a796",
+      "label": "Open inquiry form",
+      "group": "Contact methods",
+      "kind": "text",
+      "defaultValue": "Open inquiry form"
+    },
+    {
+      "id": "text_c8fdf45a5716",
+      "label": "Company Location",
+      "group": "Contact methods",
+      "kind": "text",
+      "defaultValue": "Company Location"
+    },
+    {
+      "id": "text_88f898e2b399",
+      "label": "Contact us to arrange a project discussion or meeting.",
+      "group": "Contact methods",
+      "kind": "text",
+      "defaultValue": "Contact us to arrange a project discussion or meeting."
+    },
+    {
+      "id": "text_a1aac871dcf2",
+      "label": "Arrange a meeting",
+      "group": "Contact methods",
+      "kind": "text",
+      "defaultValue": "Arrange a meeting"
+    },
+    {
+      "id": "text_d598f6e62bc7",
+      "label": "Follow Tarispace",
+      "group": "Contact methods",
+      "kind": "text",
+      "defaultValue": "Follow Tarispace"
+    },
+    {
+      "id": "text_ee0a4b2bbf82",
+      "label": "Explore Our Work",
+      "group": "Contact methods",
+      "kind": "text",
+      "defaultValue": "Explore Our Work"
+    },
+    {
+      "id": "text_d3765b9071c4",
+      "label": "See the public software projects and platforms in our development por…",
+      "group": "Contact methods",
+      "kind": "text",
+      "defaultValue": "See the public software projects and platforms in our development portfolio."
+    },
+    {
+      "id": "text_e1eba71a8a82",
+      "label": "Visit Portfolio",
+      "group": "Contact methods",
+      "kind": "text",
+      "defaultValue": "Visit Portfolio"
+    },
+    {
+      "id": "text_00484dda9f7e",
+      "label": "GET IN TOUCH",
+      "group": "Hero",
+      "kind": "text",
+      "defaultValue": "GET IN TOUCH"
+    },
+    {
+      "id": "text_98b67063cf8e",
+      "label": "Contact Us",
+      "group": "Hero",
+      "kind": "text",
+      "defaultValue": "Contact Us"
+    },
+    {
+      "id": "text_e72b1c21266e",
+      "label": "Let’s Build Something",
+      "group": "Hero",
+      "kind": "text",
+      "defaultValue": "Let’s Build Something"
+    },
+    {
+      "id": "text_602cd315b859",
+      "label": "That Works.",
+      "group": "Hero",
+      "kind": "text",
+      "defaultValue": "That Works."
+    },
+    {
+      "id": "text_f4b9eb49dcc1",
+      "label": "Whether you need a website, an application, an improved operational s…",
+      "group": "Hero",
+      "kind": "text",
+      "defaultValue": "Whether you need a website, an application, an improved operational system or a technology partnership, we would like to hear about your project."
+    },
+    {
+      "id": "text_19ecf8fecb75",
+      "label": "Send Us a Message",
+      "group": "Hero",
+      "kind": "text",
+      "defaultValue": "Send Us a Message"
+    },
+    {
+      "id": "text_f59ae3829c48",
+      "label": "Other Ways to Reach Us",
+      "group": "Hero",
+      "kind": "text",
+      "defaultValue": "Other Ways to Reach Us"
+    },
+    {
+      "id": "text_74c792ccb163",
+      "label": "HOW CAN WE HELP?",
+      "group": "Project inquiry",
+      "kind": "text",
+      "defaultValue": "HOW CAN WE HELP?"
+    },
+    {
+      "id": "text_b68c844aa660",
+      "label": "Tell Us What You Are Here For.",
+      "group": "Project inquiry",
+      "kind": "text",
+      "defaultValue": "Tell Us What You Are Here For."
+    },
+    {
+      "id": "text_3dc11cc530bb",
+      "label": "Share the business challenge, the project you have in mind and the ou…",
+      "group": "Project inquiry",
+      "kind": "text",
+      "defaultValue": "Share the business challenge, the project you have in mind and the outcome you want to achieve."
+    },
+    {
+      "id": "text_89b551421d5f",
+      "label": "Build a Digital Product",
+      "group": "Project inquiry",
+      "kind": "text",
+      "defaultValue": "Build a Digital Product"
+    },
+    {
+      "id": "text_9e23f1592a61",
+      "label": "Websites, applications and software platforms.",
+      "group": "Project inquiry",
+      "kind": "text",
+      "defaultValue": "Websites, applications and software platforms."
+    },
+    {
+      "id": "text_eaf38838b583",
+      "label": "Improve Operations",
+      "group": "Project inquiry",
+      "kind": "text",
+      "defaultValue": "Improve Operations"
+    },
+    {
+      "id": "text_11713a01579d",
+      "label": "AI, automation and connected business systems.",
+      "group": "Project inquiry",
+      "kind": "text",
+      "defaultValue": "AI, automation and connected business systems."
+    },
+    {
+      "id": "text_cdb67e9500c7",
+      "label": "Develop a New Idea",
+      "group": "Project inquiry",
+      "kind": "text",
+      "defaultValue": "Develop a New Idea"
+    },
+    {
+      "id": "text_6a1da04ea9dd",
+      "label": "Product design, discovery and technical planning.",
+      "group": "Project inquiry",
+      "kind": "text",
+      "defaultValue": "Product design, discovery and technical planning."
+    },
+    {
+      "id": "text_0f5f6831dd7b",
+      "label": "Work With Tarispace",
+      "group": "Project inquiry",
+      "kind": "text",
+      "defaultValue": "Work With Tarispace"
+    },
+    {
+      "id": "text_ad3037c2f6e1",
+      "label": "Business, organisation and technology partnerships.",
+      "group": "Project inquiry",
+      "kind": "text",
+      "defaultValue": "Business, organisation and technology partnerships."
+    },
+    {
+      "id": "text_bcdd7e47673d",
+      "label": "REACH US DIRECTLY",
+      "group": "Contact methods",
+      "kind": "text",
+      "defaultValue": "REACH US DIRECTLY"
+    },
+    {
+      "id": "text_62cace4a045f",
+      "label": "Choose the Channel",
+      "group": "Contact methods",
+      "kind": "text",
+      "defaultValue": "Choose the Channel"
+    },
+    {
+      "id": "text_6353785afc80",
+      "label": "That Works for You.",
+      "group": "Contact methods",
+      "kind": "text",
+      "defaultValue": "That Works for You."
+    },
+    {
+      "id": "text_78c0c5fca2a5",
+      "label": "Send an email, use the project inquiry form or contact us to arrange …",
+      "group": "Contact methods",
+      "kind": "text",
+      "defaultValue": "Send an email, use the project inquiry form or contact us to arrange a conversation."
+    },
+    {
+      "id": "text_ff7004dbe0c2",
+      "label": "Loading contact details…",
+      "group": "Contact methods",
+      "kind": "text",
+      "defaultValue": "Loading contact details…"
+    },
+    {
+      "id": "text_04952a0f984d",
+      "label": "Nigeria",
+      "group": "Company facts",
+      "kind": "text",
+      "defaultValue": "Nigeria"
+    },
+    {
+      "id": "text_b1cc1fefd3a9",
+      "label": "Company jurisdiction",
+      "group": "Company facts",
+      "kind": "text",
+      "defaultValue": "Company jurisdiction"
+    },
+    {
+      "id": "text_e7f6c011776e",
+      "label": "6",
+      "group": "Company facts",
+      "kind": "text",
+      "defaultValue": "6"
+    },
+    {
+      "id": "text_e4000ef1cb41",
+      "label": "Core services",
+      "group": "Company facts",
+      "kind": "text",
+      "defaultValue": "Core services"
+    },
+    {
+      "id": "text_42be1f53d688",
+      "label": "Digital",
+      "group": "Company facts",
+      "kind": "text",
+      "defaultValue": "Digital"
+    },
+    {
+      "id": "text_55bc62278e40",
+      "label": "Business solutions",
+      "group": "Company facts",
+      "kind": "text",
+      "defaultValue": "Business solutions"
+    },
+    {
+      "id": "text_e4bb9f1ece9a",
+      "label": "Start",
+      "group": "Company facts",
+      "kind": "text",
+      "defaultValue": "Start"
+    },
+    {
+      "id": "text_413f1b7f1d82",
+      "label": "A conversation",
+      "group": "Company facts",
+      "kind": "text",
+      "defaultValue": "A conversation"
+    },
+    {
+      "id": "text_2301e9bf21d1",
+      "label": "ROOTED IN NIGERIA",
+      "group": "Company information",
+      "kind": "text",
+      "defaultValue": "ROOTED IN NIGERIA"
+    },
+    {
+      "id": "text_76037b8c3d31",
+      "label": "Technology for Businesses and Organisations.",
+      "group": "Company information",
+      "kind": "text",
+      "defaultValue": "Technology for Businesses and Organisations."
+    },
+    {
+      "id": "text_51aa5e7e88ce",
+      "label": "Tarispace Digital Solutions Ltd is registered in Nigeria. Contact us …",
+      "group": "Company information",
+      "kind": "text",
+      "defaultValue": "Tarispace Digital Solutions Ltd is registered in Nigeria. Contact us through the company email or the project form to discuss your requirements."
+    },
+    {
+      "id": "text_06b4e95eaa8f",
+      "label": "Email Tarispace",
+      "group": "Company information",
+      "kind": "text",
+      "defaultValue": "Email Tarispace"
+    },
+    {
+      "id": "text_46985ee73f18",
+      "label": "Before You Reach Out",
+      "group": "Company information",
+      "kind": "text",
+      "defaultValue": "Before You Reach Out"
+    },
+    {
+      "id": "text_c94a5b4d0d93",
+      "label": "It helps to share the current problem, the people who will use the sy…",
+      "group": "Company information",
+      "kind": "text",
+      "defaultValue": "It helps to share the current problem, the people who will use the system, your expected outcome and any relevant timeline. You do not need a complete specification to start a conversation."
+    },
+    {
+      "id": "text_dc9520b45b3c",
+      "label": "BEFORE YOU REACH OUT",
+      "group": "Frequently asked questions",
+      "kind": "text",
+      "defaultValue": "BEFORE YOU REACH OUT"
+    },
+    {
+      "id": "text_d3207ea3e17a",
+      "label": "Frequently Asked Questions.",
+      "group": "Frequently asked questions",
+      "kind": "text",
+      "defaultValue": "Frequently Asked Questions."
+    },
+    {
+      "id": "text_c12924aa1791",
+      "label": "Useful answers to common questions about starting a project.",
+      "group": "Frequently asked questions",
+      "kind": "text",
+      "defaultValue": "Useful answers to common questions about starting a project."
+    },
+    {
+      "id": "text_bed83f14199f",
+      "label": "What should I include in my inquiry?",
+      "group": "Frequently asked questions",
+      "kind": "text",
+      "defaultValue": "What should I include in my inquiry?"
+    },
+    {
+      "id": "text_6918058ba668",
+      "label": "Describe your business need, users, existing process and expected out…",
+      "group": "Frequently asked questions",
+      "kind": "text",
+      "defaultValue": "Describe your business need, users, existing process and expected outcome. You can include relevant timeline or budget constraints."
+    },
+    {
+      "id": "text_1e5b7fb9bb6f",
+      "label": "Can I discuss an idea without a finished specification?",
+      "group": "Frequently asked questions",
+      "kind": "text",
+      "defaultValue": "Can I discuss an idea without a finished specification?"
+    },
+    {
+      "id": "text_17e48956ed81",
+      "label": "Yes. We can discuss the problem and possible approach before defining…",
+      "group": "Frequently asked questions",
+      "kind": "text",
+      "defaultValue": "Yes. We can discuss the problem and possible approach before defining detailed requirements."
+    },
+    {
+      "id": "text_3a571bf8a6cc",
+      "label": "How do we agree on a project scope?",
+      "group": "Frequently asked questions",
+      "kind": "text",
+      "defaultValue": "How do we agree on a project scope?"
+    },
+    {
+      "id": "text_a07c40b51233",
+      "label": "We establish requirements, priorities, technical constraints and deli…",
+      "group": "Frequently asked questions",
+      "kind": "text",
+      "defaultValue": "We establish requirements, priorities, technical constraints and delivery expectations before agreeing on the work."
+    },
+    {
+      "id": "text_fdc5a9c6c0c7",
+      "label": "Can Tarispace work on an existing application?",
+      "group": "Frequently asked questions",
+      "kind": "text",
+      "defaultValue": "Can Tarispace work on an existing application?"
+    },
+    {
+      "id": "text_54afe59ece2b",
+      "label": "Describe the existing system and the improvements you need. We can di…",
+      "group": "Frequently asked questions",
+      "kind": "text",
+      "defaultValue": "Describe the existing system and the improvements you need. We can discuss the technical context and a suitable next step."
+    },
+    {
+      "id": "seo_title",
+      "label": "Search engine page title",
+      "group": "Search and sharing",
+      "kind": "text",
+      "defaultValue": "Contact Us"
+    },
+    {
+      "id": "seo_description",
+      "label": "Search engine page description",
+      "group": "Search and sharing",
+      "kind": "text",
+      "defaultValue": "Start a business project, software inquiry or partnership conversation with Tarispace Digital Solutions Ltd."
+    },
+    {
+      "id": "form_kicker",
+      "label": "Form kicker",
+      "group": "Contact form",
+      "kind": "text",
+      "defaultValue": "Project inquiry"
+    },
+    {
+      "id": "form_title",
+      "label": "Form heading",
+      "group": "Contact form",
+      "kind": "text",
+      "defaultValue": "Tell us what you need."
+    },
+    {
+      "id": "form_description",
+      "label": "Form introduction",
+      "group": "Contact form",
+      "kind": "text",
+      "defaultValue": "Start with a few details about your business and the project you have in mind. Required fields are marked with an asterisk."
+    }
+  ],
+  "footer": [
+    {
+      "id": "footer_description",
+      "label": "Company summary",
+      "group": "Footer",
+      "kind": "text",
+      "defaultValue": "Tarispace Digital Solutions Ltd. Developing technology that helps organisations work, serve customers and grow."
+    },
+    {
+      "id": "brand_logo",
+      "label": "Gold T logo artwork",
+      "group": "Brand identity",
+      "kind": "image",
+      "defaultValue": ""
+    }
+  ]
+}

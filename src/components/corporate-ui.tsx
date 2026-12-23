@@ -1,4 +1,6 @@
-import Image from "next/image";
+import { WebsiteImage as Image } from "@/components/website-image";
+import { getPublicPageValues } from "@/lib/data/website-content";
+import { createPageTranslator } from "@/lib/website-content";
 import Link from "next/link";
 import { ArrowRight, ArrowDown, Bot, Boxes, Building2, Code2, Layers3, Smartphone } from "lucide-react";
 import type { ReactNode } from "react";
@@ -25,10 +27,15 @@ export function CorporateHero({kicker,title,description,children,breadcrumb,home
  </Wrap></section>
 }
 export function Facts({items}:{items:readonly (readonly [string,string])[]}){return <section className="corp-facts"><Wrap className="corp-facts-grid">{items.map(([value,label])=><div key={label}><strong>{value}</strong><span>{label}</span></div>)}</Wrap></section>}
-export function ImageCapabilities() {
+export async function getCapabilityCards() {
+  const {text,image}=createPageTranslator("home",await getPublicPageValues("home"));
+  return capabilities.map(item=>({...item,title:text(item.title),summary:text(item.summary),image:image(item.image)}));
+}
+export async function ImageCapabilities() {
+  const cards=await getCapabilityCards();
   return (
     <div className="corp-image-grid">
-      {capabilities.map((item, index) => {
+      {cards.map((item, index) => {
         const Icon = item.icon;
         return (
           <div key={item.id} className={"corp-image-item " + (index > 2 ? "corp-image-wide" : "")}>
@@ -57,5 +64,5 @@ export function ImageCapabilities() {
   );
 }
 export function CorporateCta({kicker="LET'S WORK TOGETHER",title,description,primary="Start a Project",secondary="Our Services"}:{kicker?:string;title:ReactNode;description:string;primary?:string;secondary?:string}){return <section className="corp-dark corp-cta"><Mark/><Wrap className="relative z-10"><Kicker light>{kicker}</Kicker><h2>{title}</h2><p>{description}</p><div className="corp-actions"><ButtonLink href="/contact" kind="gold">{primary}</ButtonLink><ButtonLink href="/services" kind="light">{secondary}</ButtonLink></div></Wrap></section>}
-export function FocusPills(){return <div className="corp-pills">{capabilities.map(item=>{const Icon=item.icon;return <Link href={item.href} key={item.id}><Icon aria-hidden="true" className="size-4 text-gold-dark"/>{item.title}</Link>})}<Link href="/services#enterprise"><Boxes className="size-4 text-gold-dark" aria-hidden="true"/>Systems Integration</Link></div>}
+export async function FocusPills(){const cards=await getCapabilityCards();return <div className="corp-pills">{cards.map(item=>{const Icon=item.icon;return <Link href={item.href} key={item.id}><Icon aria-hidden="true" className="size-4 text-gold-dark"/>{item.title}</Link>})}<Link href="/services#enterprise"><Boxes className="size-4 text-gold-dark" aria-hidden="true"/>Systems Integration</Link></div>}
 export function DownLink({href="#main-section",children="SCROLL TO EXPLORE"}:{href?:string;children?:ReactNode}){return <Link className="corp-down" href={href}>{children}<ArrowDown className="size-4" aria-hidden="true"/></Link>}
