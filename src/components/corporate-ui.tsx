@@ -4,8 +4,8 @@ import { ArrowRight, ArrowDown, Bot, Boxes, Building2, Code2, Layers3, Smartphon
 import type { ReactNode } from "react";
 
 export const capabilities = [
-  { id: "software", title: "Software & Web Development", summary: "Custom software · Web applications · Business platforms", icon: Code2, image: "/images/capability-software.webp", position: "center", href: "/services#software" },
-  { id: "mobile", title: "Mobile Applications", summary: "Mobile experiences · API integration · App development", icon: Smartphone, image: "/images/capability-mobile.webp", position: "center", href: "/services#mobile" },
+  { id: "software", title: "Software & Web Development", summary: "Custom software · Web applications · Business platforms", icon: Code2, image: "/images/capability-software-web-agent.webp", position: "center", href: "/services#software" },
+  { id: "mobile", title: "Mobile Applications", summary: "Mobile experiences · API integration · App development", icon: Smartphone, image: "/images/capability-mobile-app-stores.webp", position: "center", href: "/services#mobile" },
   { id: "automation", title: "AI & Automation", summary: "AI integration · Workflow automation · Intelligent systems", icon: Bot, image: "/images/capability-automation.webp", position: "center", href: "/services#automation" },
   { id: "design", title: "Product & Experience Design", summary: "UI/UX · Digital products · Design systems", icon: Layers3, image: "/images/capability-design.webp", position: "center", href: "/services#design" },
   { id: "enterprise", title: "Enterprise Digital Solutions", summary: "Business systems · Integrations · Digital operations", icon: Building2, image: "/images/capability-enterprise.webp", position: "center", href: "/services#enterprise" },
