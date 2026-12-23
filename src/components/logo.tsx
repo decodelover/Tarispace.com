@@ -4,14 +4,15 @@ import { cn } from "@/lib/utils";
 type LogoProps = {
   className?: string;
   compact?: boolean;
+  stacked?: boolean;
 };
 
-export function Logo({ className, compact = false }: LogoProps) {
+export function Logo({ className, compact = false, stacked = false }: LogoProps) {
   return (
     <Link
       href="/"
-      aria-label="Tarispace home, temporary logo treatment"
-      className={cn("group/logo inline-flex items-center gap-3 rounded-sm", className)}
+      aria-label="Tarispace home"
+      className={cn("group/logo inline-flex items-center rounded-sm", stacked ? "w-[6.3rem] flex-col gap-1.5" : "gap-3", className)}
       data-logo-status="temporary"
     >
       <span
@@ -23,7 +24,7 @@ export function Logo({ className, compact = false }: LogoProps) {
         </span>
         <span className="absolute right-1 bottom-1 h-px w-3 bg-gold" />
       </span>
-      {!compact && <span className="max-w-24 text-center text-[0.48rem] font-bold leading-tight tracking-[0.2em] text-gold-dark uppercase">Digital Solution</span>}
+      {!compact && <span className={cn("text-center text-[0.55rem] font-bold leading-tight tracking-[0.13em] text-gold-dark uppercase", stacked ? "whitespace-nowrap" : "max-w-26")}>Digital Solution</span>}
     </Link>
   );
 }

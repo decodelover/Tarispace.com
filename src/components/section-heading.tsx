@@ -16,7 +16,7 @@ export function SectionHeading({
   return (
     <div className={cn("max-w-[46rem]", align === "center" && "mx-auto text-center")}>
       <p className="eyebrow mb-4">{eyebrow}</p>
-      <h2 className="text-balance font-sans text-[clamp(2rem,4vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.04em]">
+      <h2 className="text-balance font-sans text-[clamp(2rem,3.5vw,3.25rem)] font-semibold leading-[1.05] tracking-[-0.04em]">
         {title}
       </h2>
       {description && (

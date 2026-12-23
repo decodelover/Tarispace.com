@@ -4,7 +4,7 @@ import { Container } from "@/components/container";
 import { MotionReveal } from "@/components/motion-reveal";
 import { buttonVariants } from "@/components/ui/button";
 
-export function PageCta({ title = "Let’s shape the right technology path.", description = "Tell us about the business need, operating context, and outcome you want to explore." }: { title?: string; description?: string }) {
+export function PageCta({ title = "Let’s talk about your next digital project.", description = "Share what you need to build, improve or simplify. We can discuss the right approach." }: { title?: string; description?: string }) {
   return (
     <section className="border-t border-foreground/10 bg-milk py-6 sm:py-8">
       <Container>

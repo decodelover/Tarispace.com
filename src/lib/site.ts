@@ -61,20 +61,20 @@ export const services: Service[] = [
 
 export const principles = [
   {
-    title: "Innovative thinking",
-    text: "We examine the real problem before selecting the technology.",
+    title: "Practical innovation",
+    text: "We examine the business need before choosing the technology stack.",
   },
   {
-    title: "Quality engineering",
-    text: "Maintainable systems and thoughtful details are part of the product, not an afterthought.",
+    title: "Engineering discipline",
+    text: "We account for testing, accessibility, maintainability and security during development.",
   },
   {
-    title: "Adaptable foundations",
-    text: "Systems should support measured growth and changing requirements.",
+    title: "Maintainable systems",
+    text: "We design clear foundations that can evolve without unnecessary complexity.",
   },
   {
-    title: "Business-focused development",
-    text: "Every delivery choice stays connected to a clear organizational outcome.",
+    title: "Clear communication",
+    text: "We make requirements, decisions, trade-offs and progress visible throughout the engagement.",
   },
 ] as const;
 
@@ -86,9 +86,9 @@ export const industries = [
 ] as const;
 
 export const approach = [
-  ["01", "Discover", "Understand the opportunity, users, constraints, and definition of success."],
-  ["02", "Strategize", "Set the product direction, priorities, technical approach, and delivery plan."],
-  ["03", "Design", "Shape accessible experiences and validate how the product should work."],
-  ["04", "Develop", "Build with clear architecture, quality checks, and visible progress."],
-  ["05", "Launch and support", "Release with care, learn from use, and support measured improvement."],
+  ["01", "Discover", "Understand the business problem, users and desired outcome."],
+  ["02", "Strategize", "Agree on the scope, priorities and technical plan."],
+  ["03", "Design", "Design the interface and validate the essential user journeys."],
+  ["04", "Develop", "Build in stages, integrate the systems and test the work."],
+  ["05", "Launch and support", "Prepare the release, handover and a plan for ongoing support."],
 ] as const;

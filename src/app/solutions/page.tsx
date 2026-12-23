@@ -33,11 +33,11 @@ const solutionQuestions = [
 export default function SolutionsPage() {
   return (
     <>
-      <PageHero eyebrow="Digital solutions" title="Technology shaped around a specific operating problem." description="Tarispace designs systems for customer services, internal operations, information flow, and repeatable business processes." image="/images/hero-technology.png" variant="editorial" imagePosition="object-[68%_center] lg:object-center" breadcrumbs={[{ label: "Home", href: "/" }, { label: "Solutions" }]} />
+      <PageHero eyebrow="Digital solutions" title="Business solutions built around actual workflows." description="Explore customer portals, operational systems, AI workflows and connected platforms that can support how your organisation works." image="/images/hero-technology.png" variant="editorial" imagePosition="object-[68%_center] lg:object-center" breadcrumbs={[{ label: "Home", href: "/" }, { label: "Solutions" }]} />
 
       <section className="bg-white py-20 sm:py-24 lg:py-28">
         <Container>
-          <MotionReveal><SectionHeading eyebrow="Solution areas" title="Common systems we can help organizations plan and build." description="Each solution starts with the work it must support. The technology follows from that context." /></MotionReveal>
+          <MotionReveal><SectionHeading eyebrow="Solution areas" title="Four solution areas." description="We define the people, processes and information involved before deciding how the system should work." /></MotionReveal>
           <div className="mt-12 grid border-t border-foreground/12 md:grid-cols-2">
             {solutionAreas.map((item, index) => { const Icon = item.icon; return <MotionReveal key={item.title} delay={(index % 2) * 0.04}><article id={item.id} className={`scroll-mt-28 h-full border-b border-foreground/12 py-8 md:px-7 ${index % 2 ? "md:border-l" : ""}`}><Icon className="size-5 text-gold-dark" aria-hidden="true" /><h2 className="mt-8 text-2xl font-semibold tracking-[-0.035em]">{item.title}</h2><p className="mt-4 max-w-xl text-sm leading-7 text-muted-foreground">{item.text}</p></article></MotionReveal>; })}
           </div>
@@ -47,14 +47,14 @@ export default function SolutionsPage() {
       <section className="border-y border-foreground/8 bg-milk py-20 sm:py-24 lg:py-28">
         <Container>
           <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
-            <MotionReveal className="lg:col-span-5"><SectionHeading eyebrow="Solution definition" title="Four questions keep the work grounded." description="Clear answers make scope, architecture, design, and delivery choices easier to test." /><ShieldCheck className="mt-8 size-8 text-gold-dark" aria-hidden="true" /></MotionReveal>
+            <MotionReveal className="lg:col-span-5"><SectionHeading eyebrow="Solution definition" title="What we establish before development." description="A useful brief helps clarify the scope, the technical requirements and what the first version should deliver." /><ShieldCheck className="mt-8 size-8 text-gold-dark" aria-hidden="true" /></MotionReveal>
             <div className="lg:col-span-7">{solutionQuestions.map(([title, text], index) => <MotionReveal key={title} delay={index * 0.04}><article className="grid gap-3 border-t border-foreground/12 py-6 sm:grid-cols-[3rem_1fr]"><span className="font-mono text-xs font-semibold text-gold-dark">0{index + 1}</span><div><h2 className="text-lg font-semibold tracking-[-0.025em]">{title}</h2><p className="mt-2 text-sm leading-7 text-muted-foreground">{text}</p></div></article></MotionReveal>)}</div>
           </div>
         </Container>
       </section>
 
       <Suspense fallback={null}><PublishedProducts /></Suspense>
-      <PageCta title="Bring us the process that needs to work better." description="We will help turn the problem into a clear solution scope and a practical delivery path." />
+      <PageCta title="Let’s discuss the system you need." description="Tell us about the current process and the change you want to make. We can discuss the suitable scope and technical approach." />
     </>
   );
 }
@@ -62,5 +62,5 @@ export default function SolutionsPage() {
 async function PublishedProducts() {
   const result = await getPublishedSolutions();
   if (result.error || !result.data.length) return null;
-  return <section className="bg-white py-20 sm:py-24"><Container><MotionReveal><SectionHeading eyebrow="Tarispace products" title="Published software products." description="These products have their own purpose, audience, and current release information." /></MotionReveal><div className="mt-12 grid gap-x-10 lg:grid-cols-2">{result.data.map((solution) => <SolutionCard key={solution.id} solution={{ slug: solution.slug, name: solution.title, summary: solution.summary, status: "Available" }} />)}</div></Container></section>;
+  return <section className="bg-white py-20 sm:py-24"><Container><MotionReveal><SectionHeading eyebrow="Tarispace products" title="Products from Tarispace." description="Explore the software products and information published by Tarispace." /></MotionReveal><div className="mt-12 grid gap-x-10 lg:grid-cols-2">{result.data.map((solution) => <SolutionCard key={solution.id} solution={{ slug: solution.slug, name: solution.title, summary: solution.summary, status: "Published" }} />)}</div></Container></section>;
 }

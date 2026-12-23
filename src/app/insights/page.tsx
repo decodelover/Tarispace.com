@@ -18,29 +18,29 @@ export const metadata: Metadata = createPageMetadata({
 const perspectives = [
   {
     number: "01",
-    title: "Start with the operating problem",
-    text: "A useful brief explains what happens today, where work breaks down, who feels the impact, and what a better result would change. That context is more useful than arriving with a fixed feature list.",
+    title: "Define the business problem first",
+    text: "Before choosing features, explain how the process works today, where people struggle and what a better outcome would look like. This gives the product team a clear starting point.",
   },
   {
     number: "02",
-    title: "Automate a defined decision or task",
-    text: "Automation works best when the input, expected output, exceptions, and human responsibility are clear. A narrow workflow can provide better evidence than a broad system built around assumptions.",
+    title: "Start automation with a specific task",
+    text: "Identify the information going in, the expected result, the exceptions and the decisions that still require a person. A focused workflow makes it easier to test whether automation is useful.",
   },
   {
     number: "03",
-    title: "Plan for operation, not only launch",
-    text: "Software needs ownership, support, security updates, useful documentation, and room to change. Those needs should influence the architecture and scope before development begins.",
+    title: "Plan beyond launch day",
+    text: "Decide who will operate the system, maintain it, update it and support its users. Those responsibilities influence the scope and architecture long before release.",
   },
 ] as const;
 
 export default function InsightsPage() {
   return (
     <>
-      <PageHero eyebrow="Insights & news" title="Ideas for better digital decisions." description="Perspectives from Tarispace on product planning, software delivery, automation, and the day-to-day operation of digital systems." image="/images/hero-company.png" variant="centered" imagePosition="object-[60%_center] lg:object-center" breadcrumbs={[{ label: "Home", href: "/" }, { label: "Insights" }]} />
+      <PageHero eyebrow="Insights & news" title="Tarispace insights." description="Perspectives on planning software projects, designing better digital products, AI and the realities of maintaining systems." image="/images/hero-company.png" variant="centered" imagePosition="object-[60%_center] lg:object-center" breadcrumbs={[{ label: "Home", href: "/" }, { label: "Insights" }]} />
 
       <section className="bg-white py-20 sm:py-24 lg:py-28">
         <Container>
-          <MotionReveal><SectionHeading eyebrow="Our perspective" title="Three principles we bring to technology work." description="They help teams move from a broad idea to a clearer problem, a realistic scope, and a system that can be operated well." /></MotionReveal>
+          <MotionReveal><SectionHeading eyebrow="Our perspective" title="What to consider before building." description="Three practical starting points for organisations planning a digital project." /></MotionReveal>
           <div className="mt-12 grid border-t border-foreground/12 lg:grid-cols-3">
             {perspectives.map((item, index) => <MotionReveal key={item.title} delay={index * 0.04}><article className="h-full border-b border-foreground/12 py-8 lg:border-r lg:px-7"><span className="font-mono text-xs font-semibold text-gold-dark">{item.number}</span><h2 className="mt-10 text-2xl font-semibold tracking-[-0.035em]">{item.title}</h2><p className="mt-4 text-sm leading-7 text-muted-foreground">{item.text}</p></article></MotionReveal>)}
           </div>
@@ -48,7 +48,7 @@ export default function InsightsPage() {
       </section>
 
       <Suspense fallback={null}><PublishedInsights /></Suspense>
-      <PageCta title="Have a technology question worth examining?" description="Talk to Tarispace about the operating context, the decisions involved, and the outcome you need." />
+      <PageCta title="Discuss a technology challenge." description="Share the business problem and the decisions you are weighing. We can discuss how technology could help." />
     </>
   );
 }

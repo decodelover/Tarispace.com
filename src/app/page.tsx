@@ -1,8 +1,8 @@
 import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import Image from "next/image";
+import { SolutionExplorer } from "@/components/solution-explorer";
 import { Suspense } from "react";
-import { serviceDetails } from "@/lib/content";
+import { industryFocus, serviceDetails } from "@/lib/content";
 import { PublishedHighlights } from "@/components/published-highlights";
 import { Container } from "@/components/container";
 import { FullScreenHero } from "@/components/full-screen-hero";
@@ -10,7 +10,7 @@ import { MotionReveal } from "@/components/motion-reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { ServiceCard } from "@/components/service-card";
 import { buttonVariants } from "@/components/ui/button";
-import { approach, industries, principles } from "@/lib/site";
+import { approach, principles } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export default function Home() {
@@ -21,14 +21,14 @@ export default function Home() {
         eyebrow="Tarispace Digital Solutions Ltd"
         title={
           <>
-            <span className="sm:block">Technology Built for</span>{" "}
-            <span className="sm:block text-gold">Real-World Impact.</span>
+            <span className="block">Software that makes</span>{" "}
+            <span className="block text-gold-dark">business work better.</span>
           </>
         }
-        description="We build software, digital platforms and automation that help organizations solve real problems and move forward."
+        description="Tarispace is a Nigerian technology company designing web and mobile applications, business software and AI-powered workflows for organisations."
       >
         <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <Link href="/services" className={buttonVariants({ variant: "accent", size: "xl" })}>
+          <Link href="/services" className={buttonVariants({ variant: "default", size: "xl" })}>
             Explore Our Services
             <ArrowRight aria-hidden="true" />
           </Link>
@@ -36,38 +36,38 @@ export default function Home() {
             href="/contact"
             className={cn(
               buttonVariants({ variant: "outline", size: "xl" }),
-              "border-white/45 text-white hover:border-white hover:bg-white hover:text-foreground",
+              "border-foreground/25",
             )}
           >
             Start a Project
           </Link>
         </div>
-        <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-white/20 pt-5 text-[0.7rem] font-semibold tracking-[0.02em] text-white/70">
+        <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-foreground/15 pt-5 text-xs font-semibold tracking-[0.02em] text-muted-foreground">
           <span>Software engineering</span>
           <span className="size-1 rounded-full bg-gold" aria-hidden="true" />
           <span>Digital platforms</span>
           <span className="size-1 rounded-full bg-gold" aria-hidden="true" />
           <span>AI &amp; automation</span>
         </div>
-        <Link href="#expertise" className="mt-8 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-white/90 transition-colors hover:text-gold">
+        <Link href="#expertise" className="mt-8 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-gold-dark transition-colors hover:text-foreground">
           <ArrowDown className="size-4" aria-hidden="true" /> Discover our capabilities
         </Link>
       </FullScreenHero>
 
-      <section id="expertise" className="bg-milk py-20 sm:py-24 lg:py-28">
+      <section id="expertise" className="bg-white py-20 sm:py-24 lg:py-28">
         <Container>
           <MotionReveal>
             <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-8">
                 <SectionHeading
                   eyebrow="Our expertise"
-                  title="Technology capabilities shaped around business needs."
-                  description="Service areas span product planning, experience design, software development, enterprise systems, and automation."
+                  title="What we build."
+                  description="From the first product idea to a working system, we combine software engineering, design and automation around your organisation’s goals."
                 />
               </div>
               <div className="lg:col-span-4 lg:flex lg:justify-end">
                 <Link href="/services" className={buttonVariants({ variant: "link" })}>
-                  View all capabilities
+                  View all services
                   <ArrowRight aria-hidden="true" />
                 </Link>
               </div>
@@ -83,17 +83,17 @@ export default function Home() {
         </Container>
       </section>
 
-      <section className="bg-white py-20 sm:py-24 lg:py-28">
+      <section className="border-y border-foreground/8 bg-milk py-20 sm:py-24 lg:py-28">
         <Container>
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
             <MotionReveal className="lg:col-span-5">
               <SectionHeading
                 eyebrow="Why Tarispace"
-                title="Clear decisions from strategy through delivery."
-                description="Good technology begins with a clear understanding of the problem and the people affected by it."
+                title="Engineering with a business purpose."
+                description="Before writing code, we need to know what the software must do, who will use it and how it fits into the business."
               />
               <p className="mt-8 max-w-md border-l-2 border-gold pl-5 text-sm font-medium leading-6 text-foreground/75">
-                We connect business strategy with engineering discipline from the first conversation.
+                The result should be a system your team can use, maintain and build on.
               </p>
               <Link href="/about" className={cn(buttonVariants({ variant: "link" }), "mt-7")}>Get to know Tarispace <ArrowRight aria-hidden="true" /></Link>
             </MotionReveal>
@@ -114,38 +114,15 @@ export default function Home() {
         </Container>
       </section>
 
-      <section className="border-y border-foreground/8 bg-milk py-20 sm:py-24 lg:py-28">
+      <section className="bg-white py-16 sm:py-24 lg:py-28">
         <Container>
-          <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
-            <MotionReveal className="lg:col-span-6">
-              <SectionHeading
-                eyebrow="Our solutions"
-                title="Digital products designed to remain useful as needs evolve."
-                description="Tarispace designs customer portals, workflow systems, automation tools, and connected digital platforms around specific operating needs."
-              />
-              <Link href="/solutions" className={cn(buttonVariants({ variant: "link" }), "mt-8")}>
-                Explore the solutions space
-                <ArrowRight aria-hidden="true" />
-              </Link>
-            </MotionReveal>
-            <MotionReveal delay={0.08} className="lg:col-span-6">
-              <div className="group overflow-hidden rounded-lg border border-foreground/10 bg-white">
-                <div className="relative aspect-[16/9] overflow-hidden bg-milk">
-                  <Image src="/images/hero-technology.png" alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.025]" />
-                </div>
-                <div className="grid gap-3 p-6 sm:p-7">
-                  <p className="eyebrow">Built around real needs</p>
-                  <div className="grid gap-2 sm:grid-cols-2">
-                    {[["Customer portals", "customer-portals"], ["Internal operations", "operations"], ["AI & automation", "automation"], ["Integrated platforms", "platforms"]].map(([item, anchor]) => (
-                      <Link key={item} href={`/solutions#${anchor}`} className="flex min-h-12 items-center justify-between gap-2 border-b border-foreground/10 py-2 text-sm font-semibold transition-colors hover:text-gold-dark">
-                        {item}<ArrowUpRight aria-hidden="true" className="size-4 shrink-0 text-gold-dark" />
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </MotionReveal>
-          </div>
+          <MotionReveal>
+            <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+              <SectionHeading eyebrow="Digital solutions" title="Find the right system for your business." description="Explore four ways software can improve customer service, internal operations and the flow of information." />
+              <Link href="/solutions" className={buttonVariants({ variant:"link" })}>Explore all solutions <ArrowRight aria-hidden="true"/></Link>
+            </div>
+          </MotionReveal>
+          <SolutionExplorer />
         </Container>
       </section>
 
@@ -156,8 +133,8 @@ export default function Home() {
               <div className="lg:col-span-8">
                 <SectionHeading
                   eyebrow="Focus areas"
-                  title="Technology that respects the operating context."
-                  description="Each industry has different users, responsibilities, access conditions, and operating constraints."
+                  title="Different industries. Different priorities."
+                  description="We adapt the technology to the people, processes and responsibilities of each sector."
                 />
               </div>
               <div className="lg:col-span-4 lg:flex lg:justify-end">
@@ -169,10 +146,10 @@ export default function Home() {
             </div>
           </MotionReveal>
           <div className="mt-12 grid border-t border-foreground/12 sm:grid-cols-2">
-            {industries.map((industry, index) => (
-              <MotionReveal key={industry.name} delay={(index % 2) * 0.05}>
+            {industryFocus.map((industry, index) => (
+              <MotionReveal key={industry.title} delay={(index % 2) * 0.05}>
                 <Link
-                  href="/industries"
+                  href={`/industries#sector-${industry.number}`}
                   className={cn(
                     "group flex min-h-32 items-center justify-between gap-6 border-b border-foreground/12 py-6 transition-[background-color,border-color,color] duration-200 hover:border-gold/60 hover:bg-milk hover:text-gold-dark sm:px-5",
                     index % 2 === 1 && "sm:border-l",
@@ -180,7 +157,7 @@ export default function Home() {
                 >
                   <div className="flex items-center gap-5">
                     <span className="font-mono text-[0.65rem] font-semibold text-gold-dark">0{index + 1}</span>
-                    <h3 className="text-base font-semibold tracking-[-0.02em]">{industry.name}</h3>
+                    <h3 className="text-base font-semibold tracking-[-0.02em]">{industry.title}</h3>
                   </div>
                   <ArrowRight className="size-4 text-foreground/35 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
                 </Link>
@@ -195,8 +172,8 @@ export default function Home() {
           <MotionReveal>
             <SectionHeading
               eyebrow="Our approach"
-              title="A deliberate path from question to launch."
-              description="A transparent working rhythm keeps decisions grounded, progress visible, and the final product connected to its purpose."
+              title="From discovery to delivery."
+              description="We make the scope, priorities and progress visible at every stage of the engagement."
             />
           </MotionReveal>
           <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
@@ -227,16 +204,16 @@ export default function Home() {
               <div className="lg:col-span-7">
                 <SectionHeading
                   eyebrow="Insights"
-                  title="Useful thinking, published with care."
-                  description="Read Tarispace perspectives on product planning, software delivery, automation, and digital operations."
+                  title="Ideas for better technology decisions."
+                  description="Practical perspectives on building, improving and operating digital systems."
                 />
               </div>
               <div className="lg:col-span-5">
                 <Link href="/case-studies" className="group mb-4 flex min-h-20 items-center justify-between gap-5 rounded-lg border border-foreground/10 p-5 hover:border-gold-dark"><span><span className="eyebrow block">Project work</span><span className="mt-2 block text-lg font-semibold">How we deliver</span></span><ArrowUpRight className="size-5 text-gold-dark" aria-hidden="true" /></Link>
                 <div className="rounded-lg bg-milk p-6 sm:p-8">
                   <p className="text-[0.68rem] font-semibold tracking-[0.1em] text-gold-dark uppercase">From the Tarispace desk</p>
-                  <p className="mt-4 text-lg font-semibold tracking-[-0.02em]">Practical thinking for better digital decisions.</p>
-                  <p className="mt-2 text-sm leading-6 text-muted-foreground">Explore concise perspectives on scoping, automation, delivery, and operating software well.</p>
+                  <p className="mt-4 text-lg font-semibold tracking-[-0.02em]">Make the next technology decision with clarity.</p>
+                  <p className="mt-2 text-sm leading-6 text-muted-foreground">Explore how to define project scope, choose useful automation and plan for the life of a product.</p>
                   <Link href="/insights" className={cn(buttonVariants({ variant: "link" }), "mt-6")}>
                     Visit Insights
                     <ArrowRight aria-hidden="true" />
@@ -259,7 +236,7 @@ export default function Home() {
                     Let&apos;s build what&apos;s next.
                   </h2>
                   <p className="mt-5 max-w-xl text-sm leading-6 text-muted-foreground sm:text-base">
-                    Bring the business need. We&apos;ll help shape a practical technology path forward.
+                    Tell us about your project, the challenge you want to solve and the outcome you have in mind.
                   </p>
                 </div>
                 <div className="lg:col-span-4 lg:flex lg:justify-end">

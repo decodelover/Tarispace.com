@@ -138,3 +138,38 @@
   to { transform: scale(1); }
 }
 #expertise, #inquiry { scroll-margin-top: 7rem; }
+
+/* A restrained editorial image reveal and user-controlled tab transitions. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-visual {
+    animation: tarispace-visual-reveal 850ms cubic-bezier(.2,.75,.25,1) both;
+  }
+  .solution-panel-enter {
+    animation: tarispace-entrance 280ms cubic-bezier(.2,.75,.25,1) both;
+  }
+}
+@keyframes tarispace-visual-reveal {
+  from { opacity: 0; transform: translateX(18px); clip-path: inset(0 6% 0 0); }
+  to { opacity: 1; transform: translateX(0); clip-path: inset(0 0 0 0); }
+}
+
+.nav-item::after {
+  content: "";
+  position: absolute;
+  bottom: 5px;
+  left: 0.7rem;
+  right: 0.7rem;
+  height: 1px;
+  background: var(--gold-dark);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms ease-out;
+}
+.nav-item:hover::after,
+.nav-item[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+details summary:focus-visible {
+  outline: 2px solid var(--gold-dark);
+  outline-offset: 4px;
+}

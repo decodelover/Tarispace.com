@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function InsightDetailPage({ params }: Props) {
   const result = await getPublishedArticleBySlug((await params).slug);
   if (!result.data && result.error?.code !== "query_failed") notFound();
-  if (!result.data) return <PageHero eyebrow="Insights unavailable" title="This article cannot be loaded right now." description="No substitute article content is being shown. Please return to the Insights page and try again later." image="/images/hero-company.png" variant="compact" breadcrumbs={[{ label: "Home", href: "/" }, { label: "Insights", href: "/insights" }, { label: "Unavailable" }]} />;
+  if (!result.data) return <PageHero eyebrow="Insights unavailable" title="This article cannot be loaded right now." description="Please return to the Insights page and try again later." image="/images/hero-company.png" variant="compact" breadcrumbs={[{ label: "Home", href: "/" }, { label: "Insights", href: "/insights" }, { label: "Unavailable" }]} />;
 
   const article = result.data;
   const articleUrl=absoluteSiteUrl(`/insights/${article.slug}`);

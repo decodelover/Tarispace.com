@@ -58,7 +58,7 @@ export function MobileNav() {
       {open && createPortal(
         <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="Site navigation" className="fixed inset-0 z-50 overflow-y-auto bg-white" id="mobile-navigation">
           <div className="flex h-[4.75rem] items-center justify-between border-b border-foreground/10 px-5 sm:h-20 sm:px-8">
-            <Logo />
+            <Logo stacked />
             <button
               type="button"
               ref={closeButtonRef}

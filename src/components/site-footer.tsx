@@ -25,9 +25,9 @@ export function SiteFooter() {
         <div className="h-px w-14 bg-gold" aria-hidden="true" />
         <div className="mt-10 grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-6">
-            <Logo />
+            <Logo stacked />
             <p className="mt-6 max-w-md text-sm leading-7 text-muted-foreground">
-              Tarispace Digital Solutions Ltd is a Nigerian information technology and digital solutions company.
+              Tarispace Digital Solutions Ltd is a Nigerian technology company specialising in software development, product design and digital solutions.
             </p>
           </div>
 

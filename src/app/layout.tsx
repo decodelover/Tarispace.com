@@ -22,11 +22,11 @@ const dmSerif = DM_Serif_Display({
 export const metadata: Metadata = {
   metadataBase: getConfiguredSiteUrl() ?? undefined,
   title: {
-    default: "Tarispace | Digital Solutions for Real-World Impact",
+    default: "Tarispace | Software Development & Digital Solutions",
     template: "%s | Tarispace",
   },
   description:
-    "Tarispace Digital Solutions Ltd is a Nigerian information technology and digital solutions company.",
+    "Tarispace Digital Solutions Ltd is a Nigerian technology company providing custom software development, web and mobile applications, UI/UX design and AI automation.",
   ...(absoluteSiteUrl("/") ? { alternates: { canonical: absoluteSiteUrl("/")! } } : {}),
   applicationName: "Tarispace",
   keywords: [
@@ -40,14 +40,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_NG",
     siteName: "Tarispace",
-    title: "Tarispace | Technology Built for Real-World Impact",
+    title: "Tarispace | Software Development & Digital Solutions",
     description:
-      "Software, digital platforms, and technology systems for businesses and organizations.",
+      "Custom software, web and mobile development, product design and AI automation for organisations.",
   },
   twitter: {
     card: "summary",
-    title: "Tarispace | Technology Built for Real-World Impact",
-    description: "Software, digital platforms, and technology systems for businesses and organizations.",
+    title: "Tarispace | Software Development & Digital Solutions",
+    description: "Custom software, web and mobile development, product design and AI automation for organisations.",
   },
   robots: isIndexingEnabled() ? { index: true, follow: true } : { index: false, follow: false },
 };

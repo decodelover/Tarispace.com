@@ -21,8 +21,8 @@ export default function ServicesPage() {
     <>
       <PageHero
         eyebrow="Technology services"
-        title="Digital systems built around how your organization works."
-        description="Tarispace combines product planning, design, engineering, and automation to solve defined business and operational problems."
+        title="Software engineering and digital services."
+        description="We design and build custom software, web and mobile applications, digital experiences and business automation for organisations."
         image="/images/hero-technology.png"
         variant="centered"
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Services" }]}
@@ -33,8 +33,8 @@ export default function ServicesPage() {
           <MotionReveal>
             <SectionHeading
               eyebrow="Service portfolio"
-              title="Six connected capabilities, shaped to fit the work."
-              description="An engagement can focus on one capability or combine several around a broader product or operations goal."
+              title="Six services, one engineering approach."
+              description="Choose a specific service or combine capabilities for a complete product or business system."
             />
           </MotionReveal>
           <div className="mt-14 grid border-t border-foreground/12 lg:grid-cols-2">
@@ -68,7 +68,7 @@ export default function ServicesPage() {
 
       <section className="border-y border-foreground/8 bg-milk py-20 sm:py-24 lg:py-28">
         <Container>
-          <MotionReveal><SectionHeading eyebrow="Delivery process" title="A clear route from the first question to a working release." description="The scope changes by engagement, but the work follows a consistent decision-making process." /></MotionReveal>
+          <MotionReveal><SectionHeading eyebrow="Delivery process" title="How we take projects from idea to release." description="We establish requirements, agree on priorities, build in stages and plan for operation. The details are specific to each project." /></MotionReveal>
           <div className="mt-12 border-t border-foreground/12">
             {approach.map(([number, title, description], index) => (
               <MotionReveal key={title} delay={index * 0.03}>
@@ -82,7 +82,7 @@ export default function ServicesPage() {
           </div>
         </Container>
       </section>
-      <PageCta title="Tell us what needs to work better." description="Share the process, product, or operating problem. We will help define a practical first step." />
+      <PageCta title="Have a project in mind?" description="Tell us what you need to build or improve, and we can discuss the most useful next step." />
     </>
   );
 }
