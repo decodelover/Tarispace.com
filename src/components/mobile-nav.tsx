@@ -3,6 +3,7 @@
 import { ArrowRight, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Logo } from "@/components/logo";
 import { buttonVariants } from "@/components/ui/button";
 import { navigation } from "@/lib/site";
@@ -54,7 +55,7 @@ export function MobileNav() {
         {open ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
       </button>
 
-      {open && (
+      {open && createPortal(
         <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="Site navigation" className="fixed inset-0 z-50 overflow-y-auto bg-white" id="mobile-navigation">
           <div className="flex h-[4.75rem] items-center justify-between border-b border-foreground/10 px-5 sm:h-20 sm:px-8">
             <Logo />
@@ -92,7 +93,7 @@ export function MobileNav() {
               <ArrowRight aria-hidden="true" />
             </Link>
           </nav>
-        </div>
+        </div>, document.body
       )}
     </div>
   );

@@ -1,7 +1,8 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { AlertCircle, LockKeyhole } from "lucide-react";
+import { AlertCircle, ArrowRight, LockKeyhole } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
@@ -19,7 +20,7 @@ export function ContactForm() {
       const response = await fetch("/api/inquiries", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(values) });
       const result = await response.json() as { ok?: boolean; message?: string };
       if (!response.ok || !result.ok) {
-        setStatus({ kind: "error", message: result.message ?? "The inquiry could not be submitted. No delivery was confirmed." });
+        setStatus({ kind: "error", message: response.status === 503 ? "The inquiry service is temporarily unavailable. Please try again later. Nothing was submitted." : result.message ?? "We couldn’t submit your inquiry. Please try again." });
         return;
       }
       reset();
@@ -32,7 +33,11 @@ export function ContactForm() {
 
   return (
     <form noValidate onSubmit={handleSubmit(submitInquiry)} className="space-y-6">
-      <div className="rounded-md border border-gold/35 bg-gold/10 p-4 text-sm leading-6 text-foreground"><div className="flex gap-3"><LockKeyhole className="mt-0.5 size-4 shrink-0 text-gold-dark" aria-hidden="true" /><p><strong>Secure delivery requires the configured backend.</strong> The form confirms success only after Supabase stores the inquiry. If setup is incomplete, you will receive an accurate error and nothing will be claimed as delivered.</p></div></div>
+      <div className="border-b border-foreground/10 pb-6">
+        <p className="eyebrow">Project inquiry</p>
+        <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">Tell us what you need.</h2>
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">Start with a few details about your business and the project you have in mind. Required fields are marked with an asterisk.</p>
+      </div>
       <div className="absolute left-[-10000px] top-auto h-px w-px overflow-hidden" aria-hidden="true"><label htmlFor="website">Website</label><input id="website" type="text" tabIndex={-1} autoComplete="off" {...register("website")} /></div>
       <div className="grid gap-6 sm:grid-cols-2">
         <Field label="Full name" required error={errors.fullName?.message} id="fullName"><input id="fullName" autoComplete="name" placeholder="Your full name" className={fieldClass} {...register("fullName")} {...errorProps("fullName")} /></Field>
@@ -41,9 +46,10 @@ export function ContactForm() {
         <Field label="Phone number" error={errors.phone?.message} id="phone"><input id="phone" type="tel" autoComplete="tel" inputMode="tel" placeholder="Optional" className={fieldClass} {...register("phone")} {...errorProps("phone")} /></Field>
       </div>
       <Field label="Service interest" required error={errors.service?.message} id="service"><select id="service" className={fieldClass} defaultValue="" {...register("service")} {...errorProps("service")}><option value="" disabled>Select an area</option><option>Custom Software Development</option><option>Web Applications</option><option>Mobile Application Development</option><option>Artificial Intelligence and Automation</option><option>UI/UX Design</option><option>Enterprise Digital Solutions</option><option>Not sure yet</option></select></Field>
-      <Field label="Project description" required error={errors.description?.message} id="description"><textarea id="description" rows={7} placeholder="Describe the business need, users, current process, and outcome you want to explore." className={`${fieldClass} resize-y`} {...register("description")} {...errorProps("description")} /><p className="mt-2 text-xs leading-5 text-muted-foreground">Do not include passwords, financial account information, health records, or other sensitive personal data.</p></Field>
-      <div><label className="flex cursor-pointer items-start gap-3 text-sm leading-6"><input type="checkbox" className="mt-1 size-4 rounded border-input accent-gold-dark" {...register("consent")} {...errorProps("consent")} /><span>I consent to Tarispace processing this information for a future business inquiry, subject to the draft privacy notice. <span className="text-gold-dark" aria-hidden="true">*</span></span></label>{errors.consent ? <p id="consent-error" role="alert" className="mt-2 flex items-center gap-2 text-xs font-medium text-red-700"><AlertCircle className="size-3.5" aria-hidden="true" />{errors.consent.message}</p> : null}</div>
-      <div className="flex flex-col gap-4 border-t border-foreground/12 pt-6 sm:flex-row sm:items-center sm:justify-between"><Button type="submit" size="lg" disabled={isSubmitting}>{isSubmitting ? "Submitting securely…" : "Submit inquiry"}</Button><p className="max-w-sm text-xs leading-5 text-muted-foreground">Protected by server validation, request throttling, and private database access.</p></div>
+      <Field label="Project description" required error={errors.description?.message} id="description"><textarea id="description" rows={7} placeholder="What are you building or trying to improve? Tell us the problem, your goals, and any timeline you have in mind." className={`${fieldClass} resize-y`} {...register("description")} {...errorProps("description")} /><p className="mt-2 text-xs leading-5 text-muted-foreground">Do not include passwords, financial account information, health records, or other sensitive personal data.</p></Field>
+      <div><label className="flex cursor-pointer items-start gap-3 text-sm leading-6"><input type="checkbox" className="mt-1 size-4 rounded border-input accent-gold-dark" {...register("consent")} {...errorProps("consent")} /><span>I consent to Tarispace processing my information to review this business inquiry, subject to the draft privacy notice. <span className="text-gold-dark" aria-hidden="true">*</span></span></label>{errors.consent ? <p id="consent-error" role="alert" className="mt-2 flex items-center gap-2 text-xs font-medium text-red-700"><AlertCircle className="size-3.5" aria-hidden="true" />{errors.consent.message}</p> : null}</div>
+      <div className="flex flex-col gap-4 border-t border-foreground/12 pt-6 sm:flex-row sm:items-center sm:justify-between"><Button type="submit" size="lg" disabled={isSubmitting}>{isSubmitting ? "Submitting securely…" : "Send project inquiry"}<ArrowRight aria-hidden="true" /></Button><p className="max-w-sm text-xs leading-5 text-muted-foreground">Your details are submitted through our secure inquiry form. See our draft privacy notice below.</p></div>
+      <div className="flex items-center gap-2 text-xs leading-5 text-muted-foreground"><LockKeyhole className="size-3.5 shrink-0 text-gold-dark" aria-hidden="true" /><Link href="/privacy" className="underline underline-offset-4 hover:text-gold-dark">Read the draft privacy notice</Link></div>
       {status.kind !== "idle" ? <div role={status.kind === "error" ? "alert" : "status"} className={`rounded-md border p-4 text-sm leading-6 ${status.kind === "success" ? "border-green-200 bg-green-50 text-green-900" : "border-red-200 bg-red-50 text-red-800"}`}><strong>{status.kind === "success" ? "Inquiry received." : "Inquiry not submitted."}</strong> {status.message}</div> : null}
     </form>
   );

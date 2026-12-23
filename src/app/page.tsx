@@ -1,12 +1,16 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
+import { Suspense } from "react";
+import { serviceDetails } from "@/lib/content";
+import { PublishedHighlights } from "@/components/published-highlights";
 import { Container } from "@/components/container";
 import { FullScreenHero } from "@/components/full-screen-hero";
 import { MotionReveal } from "@/components/motion-reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { ServiceCard } from "@/components/service-card";
 import { buttonVariants } from "@/components/ui/button";
-import { approach, industries, principles, services } from "@/lib/site";
+import { approach, industries, principles } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export default function Home() {
@@ -18,10 +22,10 @@ export default function Home() {
         title={
           <>
             <span className="sm:block">Technology Built for</span>{" "}
-            <span className="sm:block">Real-World Impact.</span>
+            <span className="sm:block text-gold">Real-World Impact.</span>
           </>
         }
-        description="Tarispace designs and develops software, digital platforms, and technology systems for businesses and organizations."
+        description="We build software, digital platforms and automation that help organizations solve real problems and move forward."
       >
         <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
           <Link href="/services" className={buttonVariants({ variant: "accent", size: "xl" })}>
@@ -35,7 +39,7 @@ export default function Home() {
               "border-white/45 text-white hover:border-white hover:bg-white hover:text-foreground",
             )}
           >
-            Contact Us
+            Start a Project
           </Link>
         </div>
         <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-white/20 pt-5 text-[0.7rem] font-semibold tracking-[0.02em] text-white/70">
@@ -45,6 +49,9 @@ export default function Home() {
           <span className="size-1 rounded-full bg-gold" aria-hidden="true" />
           <span>AI &amp; automation</span>
         </div>
+        <Link href="#expertise" className="mt-8 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-white/90 transition-colors hover:text-gold">
+          <ArrowDown className="size-4" aria-hidden="true" /> Discover our capabilities
+        </Link>
       </FullScreenHero>
 
       <section id="expertise" className="bg-milk py-20 sm:py-24 lg:py-28">
@@ -66,8 +73,8 @@ export default function Home() {
               </div>
             </div>
           </MotionReveal>
-          <div className="mt-12 grid gap-x-10 lg:grid-cols-2">
-            {services.map((service, index) => (
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {serviceDetails.map((service, index) => (
               <MotionReveal key={service.title} delay={(index % 2) * 0.05}>
                 <ServiceCard service={service} />
               </MotionReveal>
@@ -86,8 +93,9 @@ export default function Home() {
                 description="Good technology begins with a clear understanding of the problem and the people affected by it."
               />
               <p className="mt-8 max-w-md border-l-2 border-gold pl-5 text-sm font-medium leading-6 text-foreground/75">
-                Decisions stay connected to the operating need, from discovery through delivery.
+                We connect business strategy with engineering discipline from the first conversation.
               </p>
+              <Link href="/about" className={cn(buttonVariants({ variant: "link" }), "mt-7")}>Get to know Tarispace <ArrowRight aria-hidden="true" /></Link>
             </MotionReveal>
             <div className="grid gap-x-8 sm:grid-cols-2 lg:col-span-7">
               {principles.map((principle, index) => (
@@ -121,28 +129,19 @@ export default function Home() {
               </Link>
             </MotionReveal>
             <MotionReveal delay={0.08} className="lg:col-span-6">
-              <div className="rounded-xl border border-foreground/10 bg-white p-6 shadow-[0_18px_55px_rgba(62,55,33,0.07)] sm:p-8">
-                <div className="flex items-center justify-between gap-4 border-b border-foreground/10 pb-5">
-                  <div>
-                    <p className="text-[0.68rem] font-semibold tracking-[0.1em] text-gold-dark uppercase">Product principles</p>
-                    <p className="mt-1.5 text-sm font-semibold">The standard for Tarispace solutions</p>
-                  </div>
-                  <span className="rounded-full bg-milk px-3 py-1 text-[0.65rem] font-semibold text-muted-foreground">Delivery standard</span>
+              <div className="group overflow-hidden rounded-lg border border-foreground/10 bg-white">
+                <div className="relative aspect-[16/9] overflow-hidden bg-milk">
+                  <Image src="/images/hero-technology.png" alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.025]" />
                 </div>
-                <div className="divide-y divide-foreground/10">
-                  {[
-                    ["01", "Useful by design", "Built around a defined operational or customer need."],
-                    ["02", "Ready to evolve", "Structured for responsible iteration as requirements change."],
-                    ["03", "Fit to operate", "Designed with maintainability, clarity, and support in mind."],
-                  ].map(([number, title, description]) => (
-                    <div key={number} className="grid gap-3 py-5 sm:grid-cols-[2.5rem_1fr] sm:gap-4">
-                      <span className="font-mono text-[0.65rem] font-semibold text-gold-dark">{number}</span>
-                      <div>
-                        <h3 className="text-sm font-semibold">{title}</h3>
-                        <p className="mt-1.5 text-sm leading-6 text-muted-foreground">{description}</p>
-                      </div>
-                    </div>
-                  ))}
+                <div className="grid gap-3 p-6 sm:p-7">
+                  <p className="eyebrow">Built around real needs</p>
+                  <div className="grid gap-2 sm:grid-cols-2">
+                    {[["Customer portals", "customer-portals"], ["Internal operations", "operations"], ["AI & automation", "automation"], ["Integrated platforms", "platforms"]].map(([item, anchor]) => (
+                      <Link key={item} href={`/solutions#${anchor}`} className="flex min-h-12 items-center justify-between gap-2 border-b border-foreground/10 py-2 text-sm font-semibold transition-colors hover:text-gold-dark">
+                        {item}<ArrowUpRight aria-hidden="true" className="size-4 shrink-0 text-gold-dark" />
+                      </Link>
+                    ))}
+                  </div>
                 </div>
               </div>
             </MotionReveal>
@@ -200,20 +199,26 @@ export default function Home() {
               description="A transparent working rhythm keeps decisions grounded, progress visible, and the final product connected to its purpose."
             />
           </MotionReveal>
-          <div className="mt-12 border-t border-foreground/12">
+          <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {approach.map(([number, title, description], index) => (
-              <MotionReveal key={title} delay={index * 0.035}>
-                <article className="grid gap-3 border-b border-foreground/12 py-6 sm:grid-cols-12 sm:items-center sm:gap-6">
-                  <span className="font-mono text-[0.65rem] font-semibold text-gold-dark sm:col-span-1">{number}</span>
-                  <h3 className="text-xl font-semibold tracking-[-0.035em] sm:col-span-3 sm:text-2xl">{title}</h3>
-                  <p className="max-w-2xl text-sm leading-6 text-muted-foreground sm:col-span-7">{description}</p>
-                  <span className="hidden justify-self-end text-xs font-semibold text-foreground/30 sm:col-span-1 sm:block">/ 05</span>
-                </article>
-              </MotionReveal>
+              <li key={title}>
+                <MotionReveal delay={index * 0.055} className="h-full">
+                  <article className="flex h-full flex-col border-t-2 border-gold/75 bg-white p-6 sm:min-h-56">
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-xs font-semibold tracking-widest text-gold-dark">STEP {number}</span>
+                      {index < approach.length - 1 && <ArrowRight className="size-4 text-gold-dark" aria-hidden="true" />}
+                    </div>
+                    <h3 className="mt-7 text-xl font-semibold tracking-[-0.035em]">{title}</h3>
+                    <p className="mt-3 text-sm leading-6 text-muted-foreground">{description}</p>
+                  </article>
+                </MotionReveal>
+              </li>
             ))}
-          </div>
+          </ol>
         </Container>
       </section>
+
+      <Suspense fallback={null}><PublishedHighlights /></Suspense>
 
       <section className="bg-white py-20 sm:py-24 lg:py-28">
         <Container>
@@ -227,6 +232,7 @@ export default function Home() {
                 />
               </div>
               <div className="lg:col-span-5">
+                <Link href="/case-studies" className="group mb-4 flex min-h-20 items-center justify-between gap-5 rounded-lg border border-foreground/10 p-5 hover:border-gold-dark"><span><span className="eyebrow block">Project work</span><span className="mt-2 block text-lg font-semibold">How we deliver</span></span><ArrowUpRight className="size-5 text-gold-dark" aria-hidden="true" /></Link>
                 <div className="rounded-lg bg-milk p-6 sm:p-8">
                   <p className="text-[0.68rem] font-semibold tracking-[0.1em] text-gold-dark uppercase">From the Tarispace desk</p>
                   <p className="mt-4 text-lg font-semibold tracking-[-0.02em]">Practical thinking for better digital decisions.</p>

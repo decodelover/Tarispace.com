@@ -112,3 +112,29 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Editorial motion: one entrance, no endless animation or scroll hijacking. */
+.hero-stage { scroll-margin-top: 6rem; }
+.hero-enter-title { animation-delay: 90ms; }
+.hero-enter-description { animation-delay: 170ms; }
+.hero-enter-actions { animation-delay: 240ms; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-enter {
+    animation-name: tarispace-entrance;
+    animation-duration: 680ms;
+    animation-timing-function: cubic-bezier(.2,.75,.25,1);
+    animation-fill-mode: both;
+  }
+  .hero-image {
+    animation: tarispace-image-settle 1100ms cubic-bezier(.2,.75,.25,1) both;
+  }
+}
+@keyframes tarispace-entrance {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes tarispace-image-settle {
+  from { transform: scale(1.035); }
+  to { transform: scale(1); }
+}
+#expertise, #inquiry { scroll-margin-top: 7rem; }

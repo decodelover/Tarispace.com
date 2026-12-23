@@ -17,10 +17,10 @@ export const metadata: Metadata = createPageMetadata({
 });
 
 const solutionAreas = [
-  { title: "Customer and service portals", text: "Secure web experiences that give customers, partners, or members a clear way to access services, submit information, and track activity.", icon: PanelsTopLeft },
-  { title: "Operations and workflow systems", text: "Internal tools that organize requests, approvals, records, tasks, and reporting around the way a team works.", icon: Workflow },
-  { title: "Automation and AI-assisted tools", text: "Focused automations that move information, reduce repetitive work, and keep people in control of important decisions.", icon: Bot },
-  { title: "Integrated digital platforms", text: "Connected applications and services that bring separate workflows into a more coherent operating system.", icon: Boxes },
+  { id: "customer-portals", title: "Customer and service portals", text: "Secure web experiences that give customers, partners, or members a clear way to access services, submit information, and track activity.", icon: PanelsTopLeft },
+  { id: "operations", title: "Operations and workflow systems", text: "Internal tools that organize requests, approvals, records, tasks, and reporting around the way a team works.", icon: Workflow },
+  { id: "automation", title: "Automation and AI-assisted tools", text: "Focused automations that move information, reduce repetitive work, and keep people in control of important decisions.", icon: Bot },
+  { id: "platforms", title: "Integrated digital platforms", text: "Connected applications and services that bring separate workflows into a more coherent operating system.", icon: Boxes },
 ] as const;
 
 const solutionQuestions = [
@@ -39,7 +39,7 @@ export default function SolutionsPage() {
         <Container>
           <MotionReveal><SectionHeading eyebrow="Solution areas" title="Common systems we can help organizations plan and build." description="Each solution starts with the work it must support. The technology follows from that context." /></MotionReveal>
           <div className="mt-12 grid border-t border-foreground/12 md:grid-cols-2">
-            {solutionAreas.map((item, index) => { const Icon = item.icon; return <MotionReveal key={item.title} delay={(index % 2) * 0.04}><article className={`h-full border-b border-foreground/12 py-8 md:px-7 ${index % 2 ? "md:border-l" : ""}`}><Icon className="size-5 text-gold-dark" aria-hidden="true" /><h2 className="mt-8 text-2xl font-semibold tracking-[-0.035em]">{item.title}</h2><p className="mt-4 max-w-xl text-sm leading-7 text-muted-foreground">{item.text}</p></article></MotionReveal>; })}
+            {solutionAreas.map((item, index) => { const Icon = item.icon; return <MotionReveal key={item.title} delay={(index % 2) * 0.04}><article id={item.id} className={`scroll-mt-28 h-full border-b border-foreground/12 py-8 md:px-7 ${index % 2 ? "md:border-l" : ""}`}><Icon className="size-5 text-gold-dark" aria-hidden="true" /><h2 className="mt-8 text-2xl font-semibold tracking-[-0.035em]">{item.title}</h2><p className="mt-4 max-w-xl text-sm leading-7 text-muted-foreground">{item.text}</p></article></MotionReveal>; })}
           </div>
         </Container>
       </section>
