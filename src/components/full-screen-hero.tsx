@@ -24,7 +24,7 @@ export function FullScreenHero({
             <p className="hero-enter flex items-center gap-3 text-xs font-semibold tracking-[0.14em] text-gold-dark uppercase">
               <span className="h-px w-8 bg-gold-dark" aria-hidden="true" />{eyebrow}
             </p>
-            <h1 className="hero-enter hero-enter-title mt-7 font-sans text-[clamp(2.75rem,5.1vw,5.75rem)] font-semibold leading-[1.01] tracking-[-0.065em] text-balance">{title}</h1>
+            <h1 className="hero-enter hero-enter-title mt-7 font-sans text-[clamp(2.5rem,5.1vw,5.75rem)] font-semibold leading-[1.01] tracking-[-0.06em]">{title}</h1>
             <p className="hero-enter hero-enter-description mt-7 max-w-[35rem] text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">{description}</p>
             <div className="hero-enter hero-enter-actions">{children}</div>
           </div>

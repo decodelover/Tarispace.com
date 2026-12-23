@@ -21,25 +21,26 @@ export default function Home() {
         eyebrow="Tarispace Digital Solutions Ltd"
         title={
           <>
-            <span className="block">Software that makes</span>{" "}
-            <span className="block text-gold-dark">business work better.</span>
+            <span className="block">Software that</span>{" "}
+            <span className="block">makes business</span>{" "}
+            <span className="block text-gold-dark">work better.</span>
           </>
         }
         description="Tarispace is a Nigerian technology company designing web and mobile applications, business software and AI-powered workflows for organisations."
       >
         <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <Link href="/services" className={buttonVariants({ variant: "default", size: "xl" })}>
-            Explore Our Services
+          <Link href="/contact" className={buttonVariants({ variant: "default", size: "xl" })}>
+            Start a Project
             <ArrowRight aria-hidden="true" />
           </Link>
           <Link
-            href="/contact"
+            href="/services"
             className={cn(
               buttonVariants({ variant: "outline", size: "xl" }),
               "border-foreground/25",
             )}
           >
-            Start a Project
+            Explore Our Services
           </Link>
         </div>
         <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-foreground/15 pt-5 text-xs font-semibold tracking-[0.02em] text-muted-foreground">
