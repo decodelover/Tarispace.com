@@ -16,14 +16,14 @@ import { Button } from "@/components/ui/button";
 const initialState: SignInState = { error: null };
 
 const inputClass =
-  "h-12 w-full rounded-xl border border-input bg-white pr-12 pl-12 text-base sm:text-sm shadow-xs transition-[border-color,box-shadow] placeholder:text-foreground/35 hover:border-gold-dark/50 focus-visible:border-gold-dark focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold/15 disabled:cursor-not-allowed disabled:bg-milk disabled:opacity-60";
+  "admin-login-input h-13 w-full border border-input bg-white pr-12 pl-12 text-base transition-[border-color,box-shadow] placeholder:text-foreground/50 hover:border-gold-dark/50 focus-visible:border-gold-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/30 disabled:cursor-not-allowed disabled:bg-milk disabled:opacity-60";
 
 export function SignInForm({ configured }: { configured: boolean }) {
   const [state, action, pending] = useActionState(signIn, initialState);
   const [showPassword, setShowPassword] = useState(false);
 
   return (
-    <form action={action} className="mt-7 space-y-5">
+    <form action={action} className="admin-login-form" aria-busy={pending}>
       {/* Email */}
       <div>
         <label htmlFor="email" className="admin-auth-label">Email address</label>
@@ -69,8 +69,9 @@ export function SignInForm({ configured }: { configured: boolean }) {
           type="button"
           onClick={() => setShowPassword((v) => !v)}
           disabled={!configured || pending}
-          className="absolute top-1/2 right-1.5 grid size-10 -translate-y-1/2 place-items-center rounded-lg text-foreground/40 transition-colors hover:bg-milk hover:text-gold-dark"
+          className="absolute top-1/2 right-1 grid size-11 -translate-y-1/2 place-items-center text-foreground/65 transition-colors hover:bg-milk hover:text-gold-dark"
           aria-label={showPassword ? "Hide password" : "Show password"}
+          aria-pressed={showPassword}
         >
           {showPassword ? (
             <EyeOff className="size-[1.05rem]" aria-hidden="true" />
@@ -100,7 +101,7 @@ export function SignInForm({ configured }: { configured: boolean }) {
         type="submit"
         size="lg"
         disabled={!configured || pending}
-        className="admin-auth-submit mt-1.5 h-12 w-full rounded-xl text-sm"
+        className="admin-auth-submit admin-login-submit w-full text-sm"
       >
         {pending ? "Verifying…" : "Sign in securely"}
         <ArrowRight
@@ -110,7 +111,7 @@ export function SignInForm({ configured }: { configured: boolean }) {
       </Button>
 
       {/* Security note */}
-      <p className="flex items-start justify-center gap-2 pt-1 text-center text-[0.7rem] leading-5 text-muted-foreground">
+      <p className="admin-login-security">
         <ShieldCheck
           className="mt-0.5 size-3.5 shrink-0 text-gold-dark"
           aria-hidden="true"
