@@ -1,68 +1,32 @@
 import type { Metadata } from "next";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Container } from "@/components/container";
-import { MotionReveal } from "@/components/motion-reveal";
-import { PageCta } from "@/components/page-cta";
-import { PageHero } from "@/components/page-hero";
-import { buttonVariants } from "@/components/ui/button";
+import { CorporateHero, CorporateCta, Kicker, SectionTitle, Wrap, ButtonLink } from "@/components/corporate-ui";
 import { getService } from "@/lib/content";
 import { getPublishedServiceBySlug } from "@/lib/data/public-content";
 import { createPageMetadata } from "@/lib/metadata";
-
-type Props = { params: Promise<{ slug: string }> };
-export const instant = false;
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
-  const [result, fallback] = await Promise.all([getPublishedServiceBySlug(slug), Promise.resolve(getService(slug))]);
-  const service = result.data ?? fallback;
-  if (!service) notFound();
-  return createPageMetadata({ title: service.title, description: service.summary, path: `/services/${slug}` });
+type Props={params:Promise<{slug:string}>};
+export const instant=false;
+export async function generateMetadata({params}:Props):Promise<Metadata>{
+ const {slug}=await params;
+ const [result,fallback]=await Promise.all([getPublishedServiceBySlug(slug),Promise.resolve(getService(slug))]);
+ const service=result.data??fallback;if(!service)notFound();
+ return createPageMetadata({title:service.title,description:service.summary,path:`/services/${slug}`});
 }
-
-export default async function ServicePage({ params }: Props) {
-  const { slug } = await params;
-  const result = await getPublishedServiceBySlug(slug);
-  const fallback = getService(slug);
-  const service = result.data ?? fallback;
-  if (!service) notFound();
-
-  const title = service.title;
-  const summary = service.summary;
-  const overview = "description" in service ? service.description : service.overview;
-  const capabilities = service.capabilities;
-  const detail = fallback;
-
-  return (
-    <>
-      <PageHero eyebrow="Tarispace service" title={title} description={summary} image="/images/hero-technology.png" variant="compact" breadcrumbs={[{ label: "Home", href: "/" }, { label: "Services", href: "/services" }, { label: title }]} />
-
-      <section className="bg-white py-20 sm:py-24 lg:py-28">
-        <Container>
-          <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
-            <MotionReveal className="lg:col-span-7">
-              <p className="eyebrow">Service overview</p>
-              <p className="mt-5 whitespace-pre-line text-lg leading-8 text-muted-foreground">{overview}</p>
-              {detail ? <div className="mt-10 border-t border-foreground/12 pt-8"><h2 className="text-2xl font-semibold tracking-[-0.035em]">Where this service can help</h2><div className="mt-6 grid gap-x-8 sm:grid-cols-2">{detail.challenges.map((item) => <div key={item} className="flex gap-3 border-t border-foreground/10 py-4 text-sm leading-6"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-gold" aria-hidden="true" />{item}</div>)}</div></div> : null}
-            </MotionReveal>
-            <MotionReveal delay={0.05} className="lg:col-span-5">
-              <div className="border-t-2 border-gold bg-milk p-6 sm:p-8">
-                <p className="eyebrow">Capabilities</p>
-                <ul className="mt-5 divide-y divide-foreground/12 border-y border-foreground/12">
-                  {capabilities.map((item) => <li key={item} className="flex gap-3 py-4 text-sm"><Check className="mt-0.5 size-4 shrink-0 text-gold-dark" aria-hidden="true" />{item}</li>)}
-                </ul>
-              </div>
-            </MotionReveal>
-          </div>
-        </Container>
-      </section>
-
-      {detail ? <section className="border-y border-foreground/8 bg-milk py-20 sm:py-24"><Container><div className="grid gap-14 lg:grid-cols-12 lg:gap-16"><MotionReveal className="lg:col-span-4"><p className="eyebrow">How the work develops</p><h2 className="mt-4 text-3xl font-semibold tracking-[-0.04em]">What delivery looks like.</h2></MotionReveal><div className="lg:col-span-8">{detail.approach.map((step, index) => <MotionReveal key={step} delay={index * 0.03}><article className="grid grid-cols-[2.5rem_1fr] gap-4 border-t border-foreground/12 py-5"><span className="font-mono text-xs font-semibold text-gold-dark">{String(index + 1).padStart(2, "0")}</span><p className="text-sm leading-7 text-muted-foreground">{step}</p></article></MotionReveal>)}</div></div></Container></section> : null}
-
-      <section className="bg-white py-16 sm:py-20"><Container><MotionReveal><div className="flex flex-col gap-6 border-y border-foreground/12 py-8 sm:flex-row sm:items-center sm:justify-between"><div><p className="eyebrow">Related services</p><p className="mt-2 text-sm text-muted-foreground">These services can complement the work where the project requires them.</p></div><div className="flex flex-wrap gap-3">{detail?.related.slice(0, 3).map((relatedSlug) => { const related = getService(relatedSlug); return related ? <Link key={relatedSlug} href={`/services/${relatedSlug}`} className={buttonVariants({ variant: "outline", size: "sm" })}>{related.shortTitle}<ArrowRight aria-hidden="true" /></Link> : null; }) ?? <Link href="/services" className={buttonVariants({ variant: "outline", size: "sm" })}>All services<ArrowRight aria-hidden="true" /></Link>}</div></div></MotionReveal></Container></section>
-      <PageCta title={`Discuss ${title.toLowerCase()} with Tarispace.`} description="Describe your requirements, the people who will use the system and the outcome you want to achieve." />
-    </>
-  );
+export default async function ServicePage({params}:Props){
+ const {slug}=await params;
+ const result=await getPublishedServiceBySlug(slug);
+ const detail=getService(slug);const service=result.data??detail;if(!service)notFound();
+ const overview="description" in service?service.description:service.overview;
+ return <div className="corp-page">
+ <CorporateHero kicker="TARISPACE SERVICES" title={<>{service.title}<br/><span className="corp-gold">Built Around Your Needs.</span></>} description={service.summary} breadcrumb="Our Services"><div className="corp-actions"><ButtonLink href="/contact">Discuss Your Project</ButtonLink><ButtonLink href="#overview" kind="outline">Explore This Service</ButtonLink></div></CorporateHero>
+ <section id="overview" className="corp-section"><Wrap className="corp-row">
+ <div><Kicker>SERVICE OVERVIEW</Kicker><h2>Technology That Fits the Work.</h2><p className="corp-muted whitespace-pre-line">{overview}</p>{detail&&<ul className="mt-6 grid gap-4">{detail.challenges.map(x=><li key={x} className="flex items-start gap-3 text-sm leading-6"><CheckCircle2 className="size-4 mt-0.5 shrink-0 text-gold-dark"/>{x}</li>)}</ul>}</div>
+ <article className="corp-card corp-light"><Kicker>WHAT WE CAN DO</Kicker><h3 className="!text-2xl mt-3">Capabilities</h3><ul className="mt-4 divide-y divide-foreground/10">{service.capabilities.map(x=><li className="flex gap-3 py-3 text-sm" key={x}><Check className="size-4 shrink-0 text-gold-dark"/>{x}</li>)}</ul></article>
+ </Wrap></section>
+ {detail&&<><section className="corp-section corp-dark"><Wrap><SectionTitle kicker="HOW WE WORK" title="A Clear Path to Delivery." description="We work in defined stages, with the scope and decisions visible along the way." light/><div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">{detail.approach.map((step,i)=><article key={step} className="corp-card"><p className="corp-kicker corp-kicker-light">STEP 0{i+1}</p><p className="mt-5">{step}</p></article>)}</div></Wrap></section><section className="corp-section corp-light"><Wrap><SectionTitle kicker="POTENTIAL OUTCOMES" title="What This Service Can Help Achieve."/><div className="grid gap-5 md:grid-cols-2">{detail.benefits.map(b=><article key={b} className="corp-card"><div className="flex items-start gap-3"><CheckCircle2 className="size-5 shrink-0 text-gold-dark"/><p>{b}</p></div></article>)}</div></Wrap></section></>}
+ <section className="corp-section"><Wrap><SectionTitle kicker="RELATED SERVICES" title="Explore Other Capabilities."/><div className="grid gap-4 md:grid-cols-3">{(detail?.related??[]).map(s=>getService(s)).filter(Boolean).map(s=><Link className="corp-card" href={`/services/${s!.slug}`} key={s!.slug}><h3>{s!.title}</h3><p className="corp-muted">{s!.summary}</p><span className="corp-card-link">View service<ArrowRight className="size-4"/></span></Link>)}</div><div className="mt-8"><ButtonLink href="/services" kind="outline">View All Services</ButtonLink></div></Wrap></section>
+ <CorporateCta title="Let’s Discuss Your Requirements." description="Tell us what you want to build or improve, and we can agree on the right approach."/>
+ </div>
 }

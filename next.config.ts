@@ -33,6 +33,17 @@ const nextConfig: NextConfig = {
       bodySizeLimit: "4mb",
     },
   },
+  async redirects() {
+    return [
+      { source: "/solutions", destination: "/services", permanent: true },
+      { source: "/solutions/:slug", destination: "/portfolio", permanent: true },
+      { source: "/case-studies", destination: "/portfolio", permanent: true },
+      { source: "/industries", destination: "/services#arms", permanent: true },
+      { source: "/insights", destination: "/about", permanent: true },
+      { source: "/insights/:slug", destination: "/about", permanent: true },
+      { source: "/careers", destination: "/contact", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

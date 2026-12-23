@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Serif_Display, Manrope } from "next/font/google";
+import { DM_Serif_Display, Manrope, Montserrat } from "next/font/google";
 import type { ReactNode } from "react";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -11,6 +11,8 @@ const manrope = Manrope({
   subsets: ["latin"],
   display: "swap",
 });
+
+const montserrat = Montserrat({ variable:"--font-montserrat", subsets:["latin"], display:"swap" });
 
 const dmSerif = DM_Serif_Display({
   variable: "--font-dm-serif",
@@ -67,7 +69,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
     : null;
 
   return (
-    <html lang="en" className={`${manrope.variable} ${dmSerif.variable}`}>
+    <html lang="en" className={`${manrope.variable} ${dmSerif.variable} ${montserrat.variable}`}>
       <body className="flex min-h-screen flex-col">
         {organization ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(organization) }} /> : null}
         <a

@@ -1,77 +1,26 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import { Compass, Eye, ShieldCheck, Code2, UsersRound, ArrowRight } from "lucide-react";
 import { createPageMetadata } from "@/lib/metadata";
-import { Compass, Eye, Gem, Lightbulb, Scale, ShieldCheck, UsersRound } from "lucide-react";
-import { Container } from "@/components/container";
+import { CorporateHero, CorporateCta, DownLink, Kicker, SectionTitle, Wrap, capabilities } from "@/components/corporate-ui";
 import { MotionReveal } from "@/components/motion-reveal";
-import { PageCta } from "@/components/page-cta";
-import { PageHero } from "@/components/page-hero";
-import { SectionHeading } from "@/components/section-heading";
-
-export const metadata: Metadata = createPageMetadata({ title: "About Us", description: "Learn about Tarispace Digital Solutions Ltd, a Nigerian information technology and digital solutions company.", path: "/about" });
-
-const values = [
-  { title: "Business purpose", text: "We choose technology based on the result the business needs, not the latest trend.", icon: Compass },
-  { title: "Quality and accountability", text: "We value careful engineering, sound design, testing and clear ownership of decisions.", icon: Gem },
-  { title: "Integrity", text: "We communicate honestly about scope, progress, limitations and responsibilities.", icon: ShieldCheck },
-  { title: "Responsible innovation", text: "We consider privacy, security and the people affected when introducing new technology.", icon: Scale },
-] as const;
-
-export default function AboutPage() {
-  return (
-    <>
-      <PageHero eyebrow="About Tarispace" title="About Tarispace." description="We are a Nigerian technology company focused on software development, product design and digital solutions for organisations." image="/images/hero-company.png" imagePosition="object-[62%_center] lg:object-center" breadcrumbs={[{ label: "Home", href: "/" }, { label: "About Us" }]} />
-
-      <section className="bg-white py-20 sm:py-24 lg:py-28">
-        <Container>
-          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-            <MotionReveal className="lg:col-span-5"><SectionHeading eyebrow="Company introduction" title="Our company and what we stand for." /></MotionReveal>
-            <MotionReveal delay={0.06} className="lg:col-span-7">
-              <div className="space-y-5 text-base leading-8 text-muted-foreground">
-                <p>Tarispace Digital Solutions Ltd was incorporated in Nigeria on October 15, 2025 as a Private Company Limited by Shares.</p>
-                <p>Tarispace brings together custom software, web and mobile development, UI/UX design, AI integrations and enterprise digital systems. Our focus is on practical technology that supports how organisations operate and serve their customers.</p>
-                <p>We work with clients to understand their priorities, define a clear scope, develop and test the solution, and plan for its operation after launch.</p>
-              </div>
-              <dl className="mt-10 grid gap-6 border-t border-foreground/12 pt-7 sm:grid-cols-2">
-                <div><dt className="eyebrow">Legal identity</dt><dd className="mt-2 text-sm font-semibold">Tarispace Digital Solutions Ltd</dd></div>
-                <div><dt className="eyebrow">Company type</dt><dd className="mt-2 text-sm font-semibold">Private Company Limited by Shares</dd></div>
-                <div><dt className="eyebrow">Incorporated</dt><dd className="mt-2 text-sm font-semibold">October 15, 2025 · Nigeria</dd></div>
-                <div><dt className="eyebrow">Industry</dt><dd className="mt-2 text-sm font-semibold">Information Technology and Digital Solutions</dd></div>
-              </dl>
-            </MotionReveal>
-          </div>
-        </Container>
-      </section>
-
-      <section className="border-y border-foreground/8 bg-milk py-20 sm:py-24 lg:py-28">
-        <Container>
-          <div className="grid gap-8 lg:grid-cols-2">
-            <MotionReveal><article className="h-full border-t-2 border-gold bg-white p-7 sm:p-9"><Compass className="size-6 text-gold-dark" aria-hidden="true" /><p className="eyebrow mt-8">Our mission</p><h2 className="mt-4 text-3xl font-semibold tracking-[-0.04em]">Make technology a practical advantage.</h2><p className="mt-5 text-sm leading-7 text-muted-foreground">To design and develop dependable software that helps organisations improve operations, reach customers and build for the future.</p></article></MotionReveal>
-            <MotionReveal delay={0.06}><article className="h-full border-t-2 border-foreground bg-white p-7 sm:p-9"><Eye className="size-6 text-gold-dark" aria-hidden="true" /><p className="eyebrow mt-8">Our vision</p><h2 className="mt-4 text-3xl font-semibold tracking-[-0.04em]">Become a trusted African technology company.</h2><p className="mt-5 text-sm leading-7 text-muted-foreground">To earn trust through strong engineering, reliable delivery and digital products that address meaningful needs.</p></article></MotionReveal>
-          </div>
-        </Container>
-      </section>
-
-      <section className="bg-white py-20 sm:py-24 lg:py-28">
-        <Container>
-          <MotionReveal><SectionHeading eyebrow="Core values" title="The principles behind our work." description="These standards guide how we approach projects and work with our clients." /></MotionReveal>
-          <div className="mt-12 grid border-t border-foreground/12 sm:grid-cols-2 lg:grid-cols-4">
-            {values.map((value, index) => { const Icon = value.icon; return <MotionReveal key={value.title} delay={index * 0.04}><article className="h-full border-b border-foreground/12 px-0 py-7 sm:px-5 lg:border-r"><Icon className="size-5 text-gold-dark" aria-hidden="true" /><h3 className="mt-7 text-lg font-semibold tracking-[-0.025em]">{value.title}</h3><p className="mt-3 text-sm leading-6 text-muted-foreground">{value.text}</p></article></MotionReveal>; })}
-          </div>
-        </Container>
-      </section>
-
-      <section className="bg-milk py-20 sm:py-24 lg:py-28">
-        <Container>
-          <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
-            <MotionReveal className="lg:col-span-5"><SectionHeading eyebrow="What we do" title="One connected approach to design and engineering." description="We bring business analysis, product design and software development together so the technical solution supports the business." /></MotionReveal>
-            <div className="lg:col-span-7">
-              <MotionReveal><article className="border-t border-foreground/12 py-7"><Lightbulb className="size-5 text-gold-dark" aria-hidden="true" /><h3 className="mt-5 text-2xl font-semibold tracking-[-0.035em]">Our approach to innovation</h3><p className="mt-4 max-w-2xl text-sm leading-7 text-muted-foreground">We evaluate new tools against specific use cases. Where AI is involved, we consider data quality, oversight and the limits of automation before deciding how it should be used.</p></article></MotionReveal>
-              <MotionReveal delay={0.06}><article className="border-y border-foreground/12 py-7"><UsersRound className="size-5 text-gold-dark" aria-hidden="true" /><h3 className="mt-5 text-2xl font-semibold tracking-[-0.035em]">Working with teams</h3><p className="mt-4 max-w-2xl text-sm leading-7 text-muted-foreground">We involve the people who understand the work, agree on the important requirements and discuss trade-offs before they become expensive changes.</p></article></MotionReveal>
-            </div>
-          </div>
-        </Container>
-      </section>
-      <PageCta />
-    </>
-  );
-}
+import Link from "next/link";
+export const metadata:Metadata=createPageMetadata({title:"About Us",description:"Meet Tarispace Digital Solutions Ltd, a Nigerian software and digital solutions company.",path:"/about"});
+const stories=[
+ {number:"01",label:"THE CHALLENGE",title:"Business ideas deserve better digital systems.",copy:"Organisations often rely on disconnected tools, manual processes or software that no longer fits the way they work. The right technology can help, but it starts with understanding the problem and agreeing on what a better outcome looks like.",image:"/images/hero-company.png",caption:"UNDERSTAND THE BUSINESS"},
+ {number:"02",label:"OUR APPROACH",title:"Engineering, design and automation in one process.",copy:"We bring the people, requirements and systems into the same conversation. A project begins with discovery, moves through design and development, and is tested against the agreed scope before release.",image:"/images/hero-technology.png",caption:"BUILD WITH PURPOSE"},
+ {number:"03",label:"OUR DIRECTION",title:"Digital solutions built for lasting use.",copy:"Our ambition is to become a trusted technology company that builds dependable products for organisations in Nigeria and beyond. We focus on maintainable foundations, useful interfaces and responsible innovation rather than technology for its own sake.",image:"/images/hero-home.png",caption:"DESIGN FOR THE FUTURE"},
+];
+export default function AboutPage(){return <div className="corp-page">
+ <CorporateHero kicker="ABOUT TARISPACE" title={<>Building the Connection Between <span className="corp-gold">Ideas and Impact.</span></>} description="Tarispace Digital Solutions Ltd is a Nigerian information technology and digital solutions company. We help organisations turn meaningful ideas into working software, useful digital experiences and dependable systems."><DownLink>SCROLL TO EXPLORE</DownLink></CorporateHero>
+ <section id="main-section" className="corp-section corp-dark"><Wrap><MotionReveal><div className="corp-thesis"><Kicker light>OUR PURPOSE</Kicker><blockquote>We believe businesses should have access to technology that fits their needs, supports their people and creates long-term value.</blockquote><p>Our work spans custom software, web and mobile applications, AI automation, experience design and enterprise digital solutions.</p></div></MotionReveal></Wrap></section>
+ <section className="corp-section corp-light"><Wrap className="grid gap-5 md:grid-cols-2">
+  <MotionReveal><article className="corp-card"><div className="corp-card-icon"><Eye/></div><Kicker>VISION</Kicker><h2 className="mt-3 mb-4">Where We Are Going.</h2><p className="corp-muted">To become a trusted African technology company, recognised for dependable engineering, responsible innovation and digital products that address meaningful needs.</p></article></MotionReveal>
+  <MotionReveal delay={.06}><article className="corp-card"><div className="corp-card-icon"><Compass/></div><Kicker>MISSION</Kicker><h2 className="mt-3 mb-4">What We Work Towards.</h2><p className="corp-muted">To design and build software that helps organisations improve their operations, serve customers and develop technology they can maintain over time.</p></article></MotionReveal>
+ </Wrap></section>
+ <section className="corp-section"><Wrap className="space-y-20">{stories.map((s,i)=><MotionReveal key={s.number}><div className="corp-row"><div className={i%2?"md:order-2":""}><p className="font-black text-gold-dark text-4xl mb-4">{s.number}</p><Kicker>{s.label}</Kicker><h2>{s.title}</h2><p className="corp-muted">{s.copy}</p></div><figure className={i%2?"md:order-1":""}><div className="corp-feature-image"><Image src={s.image} alt="" fill sizes="(min-width: 768px) 50vw, 100vw"/></div><figcaption className="mt-2 text-xs tracking-widest font-semibold text-gold-dark">{s.caption}</figcaption></figure></div></MotionReveal>)}</Wrap></section>
+ <section className="corp-section corp-dark"><Wrap><SectionTitle kicker="OUR PRINCIPLES" title="How We Approach Technology" description="The values that guide the way we define, design and deliver solutions." light/><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{[{icon:Compass,title:"Purpose",text:"Choose technology based on the business need."},{icon:Code2,title:"Quality",text:"Build with testing, maintainability and clear technical decisions."},{icon:ShieldCheck,title:"Integrity",text:"Be honest about scope, progress and responsibilities."},{icon:UsersRound,title:"Collaboration",text:"Work with the people who understand the problem."}].map(item=><article className="corp-card" key={item.title}><div className="corp-card-icon"><item.icon/></div><h3>{item.title}</h3><p>{item.text}</p></article>)}</div></Wrap></section>
+ <section className="corp-section" id="pillars"><Wrap><SectionTitle kicker="OUR STRUCTURE" title="Five Connected Capability Areas" description="Our company brings complementary services together around the needs of each engagement."/><div className="grid gap-4 md:grid-cols-2">{capabilities.map((item,i)=><Link className="corp-card" key={item.id} href={item.href}><div className="flex justify-between items-start"><div className="corp-card-icon"><item.icon/></div><span className="font-semibold text-gold-dark">0{i+1}</span></div><h3>{item.title}</h3><p className="corp-muted">{item.summary}</p><span className="corp-card-link">Explore service <ArrowRight className="size-4"/></span></Link>)}</div></Wrap></section>
+ <section className="corp-section corp-light"><Wrap><SectionTitle kicker="COMPANY INFORMATION" title="A Nigerian Technology Company"/><dl className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{[["Legal name","Tarispace Digital Solutions Ltd"],["Company type","Private Company Limited by Shares"],["Jurisdiction","Nigeria"],["Industry","Information Technology and Digital Solutions"]].map(([key,value])=><div key={key} className="border-t border-gold pt-4"><dt className="corp-kicker">{key}</dt><dd className="mt-2 font-semibold">{value}</dd></div>)}</dl></Wrap></section>
+ <CorporateCta title="Let’s Build the Next Solution Together." description="Bring your business idea, existing platform or operating challenge to Tarispace."/>
+ </div>}

@@ -1,11 +1,9 @@
 export const navigation = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
-  { label: "Services", href: "/services" },
-  { label: "Solutions", href: "/solutions" },
-  { label: "Industries", href: "/industries" },
-  { label: "Insights", href: "/insights" },
-  { label: "Contact", href: "/contact" },
+  { label: "Our Services", href: "/services" },
+  { label: "Portfolio", href: "/portfolio" },
+  { label: "Contact Us", href: "/contact" },
 ] as const;
 export type Service = {
   slug: string;

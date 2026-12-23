@@ -1,88 +1,33 @@
-import type { Metadata } from "next";
-import { ArrowRight, Check } from "lucide-react";
+import type {Metadata} from "next";
 import Link from "next/link";
-import { Container } from "@/components/container";
-import { MotionReveal } from "@/components/motion-reveal";
-import { PageCta } from "@/components/page-cta";
-import { PageHero } from "@/components/page-hero";
-import { SectionHeading } from "@/components/section-heading";
+import Image from "next/image";
+import { ArrowRight, Blocks, Bot, Building2, Code2, LayoutTemplate, Rocket, Smartphone, Check } from "lucide-react";
+import { CorporateHero, CorporateCta, Facts, SectionTitle, Wrap, ButtonLink, capabilities } from "@/components/corporate-ui";
 import { serviceDetails } from "@/lib/content";
 import { createPageMetadata } from "@/lib/metadata";
-import { approach } from "@/lib/site";
-
-export const metadata: Metadata = createPageMetadata({
-  title: "Services",
-  description: "Explore Tarispace software development, web, mobile, AI, design, and enterprise digital services.",
-  path: "/services",
-});
-
-export default function ServicesPage() {
-  return (
-    <>
-      <PageHero
-        eyebrow="Technology services"
-        title="Software engineering and digital services."
-        description="We design and build custom software, web and mobile applications, digital experiences and business automation for organisations."
-        image="/images/hero-technology.png"
-        variant="centered"
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Services" }]}
-      />
-
-      <section className="bg-white py-20 sm:py-24 lg:py-28">
-        <Container>
-          <MotionReveal>
-            <SectionHeading
-              eyebrow="Service portfolio"
-              title="Six services, one engineering approach."
-              description="Choose a specific service or combine capabilities for a complete product or business system."
-            />
-          </MotionReveal>
-          <div className="mt-14 grid border-t border-foreground/12 lg:grid-cols-2">
-            {serviceDetails.map((service, index) => {
-              const Icon = service.icon;
-              return (
-                <MotionReveal key={service.slug} delay={(index % 2) * 0.04}>
-                  <Link
-                    href={`/services/${service.slug}`}
-                    className={`group grid h-full min-h-80 content-between border-b border-foreground/12 py-8 transition-[background-color,border-color] hover:border-gold-dark hover:bg-milk/70 sm:px-7 ${index % 2 ? "lg:border-l" : ""}`}
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-xs font-semibold text-gold-dark">{service.number}</span>
-                      <Icon className="size-5 text-foreground/35 transition-colors group-hover:text-gold-dark" aria-hidden="true" />
-                    </div>
-                    <div className="mt-14">
-                      <h2 className="text-2xl font-semibold tracking-[-0.04em] transition-colors group-hover:text-gold-dark">{service.title}</h2>
-                      <p className="mt-3 max-w-xl text-sm leading-7 text-muted-foreground">{service.summary}</p>
-                      <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
-                        {service.capabilities.slice(0, 3).map((capability) => <span key={capability} className="inline-flex items-center gap-2 text-xs font-semibold text-foreground/65"><Check className="size-3 text-gold-dark" aria-hidden="true" />{capability}</span>)}
-                      </div>
-                      <span className="mt-8 inline-flex items-center gap-2 text-sm font-semibold">View service <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" /></span>
-                    </div>
-                  </Link>
-                </MotionReveal>
-              );
-            })}
-          </div>
-        </Container>
-      </section>
-
-      <section className="border-y border-foreground/8 bg-milk py-20 sm:py-24 lg:py-28">
-        <Container>
-          <MotionReveal><SectionHeading eyebrow="Delivery process" title="How we take projects from idea to release." description="We establish requirements, agree on priorities, build in stages and plan for operation. The details are specific to each project." /></MotionReveal>
-          <div className="mt-12 border-t border-foreground/12">
-            {approach.map(([number, title, description], index) => (
-              <MotionReveal key={title} delay={index * 0.03}>
-                <article className="grid gap-3 border-b border-foreground/12 py-6 sm:grid-cols-12 sm:items-center sm:gap-6">
-                  <span className="font-mono text-xs font-semibold text-gold-dark sm:col-span-1">{number}</span>
-                  <h3 className="text-xl font-semibold tracking-[-0.03em] sm:col-span-3">{title}</h3>
-                  <p className="max-w-2xl text-sm leading-7 text-muted-foreground sm:col-span-8">{description}</p>
-                </article>
-              </MotionReveal>
-            ))}
-          </div>
-        </Container>
-      </section>
-      <PageCta title="Have a project in mind?" description="Tell us what you need to build or improve, and we can discuss the most useful next step." />
-    </>
-  );
-}
+export const metadata:Metadata=createPageMetadata({title:"Our Services",description:"Explore custom software, websites, mobile apps, AI automation, design and enterprise solutions from Tarispace.",path:"/services"});
+const intent=[
+ {title:"I need a website or business app",text:"Build a responsive website, customer portal or custom system for your organisation.",href:"#software",icon:Code2},
+ {title:"I’m developing a digital product",text:"Shape your product experience and build the software that supports it.",href:"#mobile",icon:Rocket},
+ {title:"I want to automate my operations",text:"Connect your tools and reduce repetitive work with practical automation.",href:"#automation",icon:Bot},
+ {title:"I need enterprise technology",text:"Modernise internal processes, services and connected business systems.",href:"#enterprise",icon:Building2},
+];
+const groups=[
+ {id:"software",title:"Software & Web Development",desc:"We build responsive web applications, business platforms and custom software around agreed requirements.",items:["Company websites and portals","Custom business applications","Frontend and backend engineering","API integration"],links:[["Custom software","/services/custom-software-development"],["Web applications","/services/web-application-development"]]},
+ {id:"mobile",title:"Mobile Applications",desc:"Develop mobile products around user journeys, platform requirements and reliable backend services.",items:["Cross-platform apps","API integration","Mobile product design"],links:[["Explore mobile development","/services/mobile-application-development"]]},
+ {id:"automation",title:"AI & Automation",desc:"Identify suitable repetitive workflows, connect systems, and integrate AI with clear oversight.",items:["AI services","Workflow design","Data integration"],links:[["Explore automation","/services/artificial-intelligence-automation"]]},
+ {id:"design",title:"Product & Experience Design",desc:"Define clear interfaces and useful digital experiences before and during engineering.",items:["UI/UX design","Prototypes","Design systems"],links:[["Explore product design","/services/ui-ux-design"]]},
+ {id:"enterprise",title:"Enterprise Digital Solutions",desc:"Plan and build internal systems and integrations that improve operations.",items:["Internal portals","Process digitisation","System architecture"],links:[["Explore enterprise solutions","/services/enterprise-digital-solutions"]]},
+];
+export default function ServicesPage(){return <div className="corp-page">
+ <CorporateHero kicker="WHAT WE OFFER" breadcrumb="Our Services" title={<>Connected Capabilities.<br/> <span className="corp-gold">One Way Forward.</span></>} description="Tarispace brings software engineering, mobile development, product design and AI automation together. Whether you need a new digital product or an improved business system, we can discuss an approach that fits."><div className="corp-actions"><ButtonLink href="#arms">Explore Our Services</ButtonLink><ButtonLink kind="outline" href="/contact">Talk to Us</ButtonLink></div></CorporateHero>
+ <Facts items={[["5","Capability areas"],["6","Core services"],["AI","Automation ready"],["End-to-End","Discovery to release"]]}/>
+ <section className="corp-section"><Wrap><SectionTitle kicker="START HERE" title="What Are You Building?" description="Choose the challenge that sounds closest to your business need."/><div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">{intent.map(x=><Link href={x.href} className="corp-card corp-light" key={x.href}><div className="corp-card-icon"><x.icon className="size-6"/></div><h3>{x.title}</h3><p className="corp-muted">{x.text}</p><span className="corp-card-link">Explore this area <ArrowRight className="size-4"/></span></Link>)}</div></Wrap></section>
+ <section id="arms" className="corp-section corp-dark"><Wrap><SectionTitle kicker="OUR CAPABILITIES" title={<>Five Areas.<br/> One Connected Approach.</>} description="Each capability supports a distinct need. Together, they offer a complete path from the initial idea to a working digital solution." light/><div className="grid gap-5 lg:grid-cols-3">
+ {groups.map((g,i)=>{const Icon=capabilities[i].icon;return <article id={g.id} key={g.id} className={"corp-card "+(i===0?"lg:col-span-2 lg:row-span-2":"")}><div className="flex items-start justify-between"><div className="corp-card-icon"><Icon className="size-6"/></div><span className="text-xs font-semibold tracking-widest text-gold">0{i+1}</span></div><h3 className={i===0?"!text-3xl":""}>{g.title}</h3><p>{g.desc}</p><ul className="grid gap-2 my-5 text-sm sm:grid-cols-2">{g.items.map(item=><li key={item} className="flex gap-2 items-center"><Check className="size-4 text-gold shrink-0"/>{item}</li>)}</ul><div className="mt-auto flex gap-4 flex-wrap">{g.links.map(([label,href])=><Link className="corp-card-link" key={href} href={href}>{label}<ArrowRight className="size-4"/></Link>)}</div>{i===0&&<div className="relative mt-5 aspect-[16/6] overflow-hidden"><Image src="/images/hero-technology.png" alt="" fill sizes="(min-width:1024px) 66vw, 100vw" className="object-cover"/></div>}</article>})}
+ </div></Wrap></section>
+ <section className="corp-section corp-light"><Wrap><SectionTitle kicker="POPULAR SERVICES" title="What We Can Build for You." description="Explore specific technology services and the types of work they support."/><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{serviceDetails.map(s=><Link className="corp-card" key={s.slug} href={"/services/"+s.slug}><div className="corp-card-icon"><s.icon/></div><h3>{s.title}</h3><p className="corp-muted">{s.summary}</p><span className="corp-card-link">Learn more <ArrowRight className="size-4"/></span></Link>)}</div></Wrap></section>
+ <section className="corp-section"><Wrap><SectionTitle kicker="HOW WE WORK" title="Getting Started Is Straightforward." description="We explain the next steps, define the scope and deliver in stages."/><div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">{[["01","Reach Out","Tell us what you want to build, automate or improve."],["02","Discovery","We discuss your goals, users and constraints."],["03","Plan & Proposal","We agree on the work, priorities and delivery plan."],["04","Build & Deliver","We design, develop, test and prepare the product for release."]].map(([n,t,d])=><div key={n} className="border-t-2 border-gold pt-6"><b className="text-gold-dark text-3xl">{n}</b><h3 className="mt-4">{t}</h3><p className="corp-muted mt-3">{d}</p></div>)}</div></Wrap></section>
+ <section className="corp-dark corp-section"><Wrap><SectionTitle kicker="WHY TARISPACE" title="Built Around Your Business." light/><div className="grid gap-4 md:grid-cols-2">{[{icon:Blocks,title:"Connected capabilities",text:"Design, engineering and integration support the same project goals."},{icon:LayoutTemplate,title:"User-centred design",text:"We focus on clear interactions and real user needs."},{icon:Smartphone,title:"Practical development",text:"We consider the devices, services and processes involved."},{icon:Building2,title:"Maintainable systems",text:"We plan the work so it can be maintained and extended."}].map(x=><article className="corp-card" key={x.title}><div className="corp-card-icon"><x.icon/></div><h3>{x.title}</h3><p>{x.text}</p></article>)}</div></Wrap></section>
+ <CorporateCta title="Let’s Find the Right Technology Solution." description="Share your requirements with us and we can discuss a practical next step."/>
+ </div>}

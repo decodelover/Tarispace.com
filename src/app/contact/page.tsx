@@ -1,47 +1,35 @@
-import type { Metadata } from "next";
-import { ChevronDown, MessageSquareText, Route, ShieldCheck } from "lucide-react";
+import type {Metadata} from "next";
 import { Suspense } from "react";
-import { ApprovedContactDetails } from "@/components/approved-contact";
+import Link from "next/link";
+import { ArrowRight, Building2, ClipboardList, Mail, MessageCircle, Phone, MapPin, Share2, ChevronDown, Code2, Bot, Rocket } from "lucide-react";
+import { CorporateHero, Facts, Kicker, Mark, SectionTitle, Wrap, ButtonLink } from "@/components/corporate-ui";
 import { ContactForm } from "@/components/contact-form";
-import { Container } from "@/components/container";
-import { MotionReveal } from "@/components/motion-reveal";
-import { PageHero } from "@/components/page-hero";
-import { SectionHeading } from "@/components/section-heading";
+import { getApprovedPublicSettings } from "@/lib/data/public-content";
+import { telephoneHref } from "@/lib/site-settings";
 import { createPageMetadata } from "@/lib/metadata";
-
-export const metadata: Metadata = createPageMetadata({ title: "Contact", description: "Send a business, project, or partnership inquiry to Tarispace Digital Solutions Ltd.", path: "/contact" });
-
-export default function ContactPage() {
-  return (
-    <>
-      <PageHero eyebrow="Start a conversation" title="Let’s discuss your project." description="Contact us about a new digital product, an existing business system or a technology partnership." image="/images/hero-company.png" variant="compact" imagePosition="object-[62%_center] lg:object-center" breadcrumbs={[{ label: "Home", href: "/" }, { label: "Contact" }]} />
-      <section className="bg-white py-20 sm:py-24 lg:py-28"><Container><div className="grid gap-14 lg:grid-cols-12 lg:gap-16"><MotionReveal className="lg:col-span-5"><SectionHeading eyebrow="Business inquiries" title="Business and project inquiries." description="Tell us what you are planning, the problem you want to address and what would make the project successful." /><div className="mt-10 space-y-6 border-t border-foreground/12 pt-7"><Suspense fallback={<p className="text-sm text-muted-foreground">Loading contact details…</p>}><ApprovedContactDetails /></Suspense>{[
-                { title: "Your inquiry", text: "Describe the problem, the people affected, the current process, and the result you need.", icon: MessageSquareText },
-                { title: "First discussion", text: "We discuss your goals, requirements, priorities and any important technical or business constraints.", icon: ShieldCheck },
-                { title: "A practical next step", text: "We identify a suitable next step, whether that is a scoped discussion, further discovery or a project brief.", icon: Route },
-              ].map((item) => { const Icon = item.icon; return <div key={item.title} className="flex gap-4"><Icon className="mt-1 size-4 shrink-0 text-gold-dark" aria-hidden="true" /><div><h2 className="text-sm font-semibold">{item.title}</h2><p className="mt-1 text-sm leading-6 text-muted-foreground">{item.text}</p></div></div>; })}</div></MotionReveal><MotionReveal delay={0.06} className="lg:col-span-7"><div id="inquiry" className="rounded-xl border border-foreground/10 bg-milk p-5 shadow-[0_16px_48px_rgba(26,26,26,0.06)] sm:p-8 lg:p-10"><ContactForm /></div></MotionReveal></div></Container></section>
-      <section className="border-t border-foreground/10 bg-milk py-16 sm:py-24">
-        <Container>
-          <div className="grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
-            <SectionHeading eyebrow="Before we begin" title="A few helpful answers." description="Find out what to prepare for a first conversation with our team." />
-            <div className="divide-y divide-foreground/10 border-y border-foreground/10">
-              {[
-                ["What should I include in my inquiry?", "Tell us the business problem, who will use the solution, what is in place today and the outcome you want. If you have a timeline or constraints, mention them."],
-                ["Can I discuss an idea without a finished specification?", "Yes. The first discussion is an opportunity to clarify the problem, priorities and possible approach before defining a project scope."],
-                ["How is the scope of a project determined?", "We consider the users, requirements, technical constraints and delivery priorities together. The next step depends on what the project needs."],
-                ["Can Tarispace work on an existing application?", "Describe your existing system, its current challenges and the improvement you need. That context helps us assess the work and the best starting point."],
-              ].map(([question, answer]) => (
-                <details key={question} className="group">
-                  <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-5 py-4 text-base font-semibold tracking-tight [&::-webkit-details-marker]:hidden">
-                    {question}<ChevronDown aria-hidden="true" className="size-5 shrink-0 text-gold-dark transition-transform duration-200 group-open:rotate-180" />
-                  </summary>
-                  <p className="max-w-2xl pb-5 pr-8 text-sm leading-7 text-muted-foreground">{answer}</p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </Container>
-      </section>
-    </>
-  );
+export const metadata:Metadata=createPageMetadata({title:"Contact Us",description:"Start a business project, software inquiry or partnership conversation with Tarispace Digital Solutions Ltd.",path:"/contact"});
+async function ContactMethods(){
+ const {data}=await getApprovedPublicSettings();
+ const email=data.email||"contact@tarispace.com";
+ const social=[["LinkedIn",data.linkedin],["Instagram",data.instagram],["Facebook",data.facebook],["X",data.x]].filter(([,href])=>Boolean(href));
+ return <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+ <a href={`mailto:${email}`} className="corp-card"><div className="corp-card-icon"><Mail/></div><h3>Email Us</h3><p className="font-semibold break-all">{email}</p><p className="corp-muted mt-2">Business, project and partnership enquiries.</p><span className="corp-card-link">Send an email <ArrowRight className="size-4"/></span></a>
+ {data.phone?<a href={telephoneHref(data.phone)} className="corp-card"><div className="corp-card-icon"><Phone/></div><h3>Call Us</h3><p className="font-semibold">{data.phone}</p><p className="corp-muted mt-2">Speak with Tarispace about your requirements.</p><span className="corp-card-link">Call Tarispace <ArrowRight className="size-4"/></span></a>:<Link href="#contact-form" className="corp-card"><div className="corp-card-icon"><MessageCircle/></div><h3>Send a Message</h3><p className="corp-muted">Use the secure inquiry form to tell us what you need.</p><span className="corp-card-link">Open inquiry form <ArrowRight className="size-4"/></span></Link>}
+ <article className="corp-card"><div className="corp-card-icon"><MapPin/></div><h3>Company Location</h3><p className="font-semibold whitespace-pre-line">{data.address||"Nigeria"}</p><p className="corp-muted mt-2">Contact us to arrange a project discussion or meeting.</p><a className="corp-card-link" href={`mailto:${email}?subject=Meeting%20inquiry`}>Arrange a meeting <ArrowRight className="size-4"/></a></article>
+ <article className="corp-card"><div className="corp-card-icon"><Share2/></div><h3>{social.length?"Follow Tarispace":"Explore Our Work"}</h3>{social.length?<div className="flex gap-2 flex-wrap">{social.map(([label,href])=><a key={label} href={href!} target="_blank" rel="noopener noreferrer" className="border border-foreground/15 px-3 py-2 text-sm font-semibold hover:text-gold-dark">{label}</a>)}</div>:<><p className="corp-muted">See the public software projects and platforms in our development portfolio.</p><Link href="/portfolio" className="corp-card-link">Visit Portfolio <ArrowRight className="size-4"/></Link></>}</article>
+ </div>
 }
+export default function ContactPage(){return <div className="corp-page">
+ <CorporateHero kicker="GET IN TOUCH" breadcrumb="Contact Us" title={<>Let’s Build Something <span className="corp-gold">That Works.</span></>} description="Whether you need a website, an application, an improved operational system or a technology partnership, we would like to hear about your project."><div className="corp-actions"><ButtonLink href="#contact-form">Send Us a Message</ButtonLink><ButtonLink href="#contact-methods" kind="outline">Other Ways to Reach Us</ButtonLink></div></CorporateHero>
+ <Facts items={[["Nigeria","Company jurisdiction"],["6","Core services"],["Digital","Business solutions"],["Start","A conversation"]]}/>
+ <section id="contact-methods" className="corp-section"><Wrap><SectionTitle kicker="REACH US DIRECTLY" title={<>Choose the Channel<br/> That Works for You.</>} description="Send an email, use the project inquiry form or contact us to arrange a conversation."/><Suspense fallback={<p>Loading contact details…</p>}><ContactMethods/></Suspense></Wrap></section>
+ <section id="contact-form" className="corp-section corp-dark"><Mark/><Wrap className="relative z-10 grid gap-12 lg:grid-cols-[1fr_1.1fr]"><div><SectionTitle kicker="HOW CAN WE HELP?" title="Tell Us What You Are Here For." description="Share the business challenge, the project you have in mind and the outcome you want to achieve." light/><div className="grid gap-4">
+ {[{icon:Code2,title:"Build a Digital Product",text:"Websites, applications and software platforms."},{icon:Bot,title:"Improve Operations",text:"AI, automation and connected business systems."},{icon:Rocket,title:"Develop a New Idea",text:"Product design, discovery and technical planning."},{icon:Building2,title:"Work With Tarispace",text:"Business, organisation and technology partnerships."}].map(x=><article className="flex gap-4 border-b border-white/15 py-4" key={x.title}><x.icon className="text-gold size-6 shrink-0"/><div><h3>{x.title}</h3><p className="mt-2">{x.text}</p></div></article>)}</div></div><div className="bg-white text-foreground p-6 sm:p-10 shadow-xl corp-contact-form"><ContactForm/></div></Wrap></section>
+ <section className="corp-section corp-light"><Wrap className="corp-row"><div><Kicker>ROOTED IN NIGERIA</Kicker><h2>Technology for Businesses and Organisations.</h2><p className="corp-muted">Tarispace Digital Solutions Ltd is registered in Nigeria. Contact us through the company email or the project form to discuss your requirements.</p><a className="corp-card-link" href="mailto:contact@tarispace.com">Email Tarispace <ArrowRight className="size-4"/></a></div><article className="corp-card"><div className="corp-card-icon"><ClipboardList/></div><h3>Before You Reach Out</h3><p className="corp-muted">It helps to share the current problem, the people who will use the system, your expected outcome and any relevant timeline. You do not need a complete specification to start a conversation.</p></article></Wrap></section>
+ <section className="corp-section"><Wrap><SectionTitle kicker="BEFORE YOU REACH OUT" title="Frequently Asked Questions." description="Useful answers to common questions about starting a project." center/><div className="mx-auto max-w-4xl border-y border-foreground/15 divide-y divide-foreground/15">{[
+ ["What should I include in my inquiry?","Describe your business need, users, existing process and expected outcome. You can include relevant timeline or budget constraints."],
+ ["Can I discuss an idea without a finished specification?","Yes. We can discuss the problem and possible approach before defining detailed requirements."],
+ ["How do we agree on a project scope?","We establish requirements, priorities, technical constraints and delivery expectations before agreeing on the work."],
+ ["Can Tarispace work on an existing application?","Describe the existing system and the improvements you need. We can discuss the technical context and a suitable next step."],
+ ].map(([q,a])=><details key={q} className="group"><summary className="flex min-h-16 cursor-pointer list-none justify-between items-center gap-4 py-5 font-bold [&::-webkit-details-marker]:hidden">{q}<ChevronDown className="size-5 shrink-0 text-gold-dark transition-transform group-open:rotate-180"/></summary><p className="corp-muted pb-5 max-w-3xl">{a}</p></details>)}</div></Wrap></section>
+ </div>}
