@@ -785,6 +785,20 @@
       "group": "Search and sharing",
       "kind": "text",
       "defaultValue": "Meet Tarispace Digital Solutions Ltd, a Nigerian software and digital solutions company."
+    },
+    {
+      "id": "news_kicker",
+      "label": "news kicker",
+      "group": "Published updates",
+      "kind": "text",
+      "defaultValue": "COMPANY UPDATES"
+    },
+    {
+      "id": "news_title",
+      "label": "news title",
+      "group": "Published updates",
+      "kind": "text",
+      "defaultValue": "Insights & news."
     }
   ],
   "services": [
@@ -1438,6 +1452,608 @@
       "group": "Search and sharing",
       "kind": "text",
       "defaultValue": "Explore custom software, websites, mobile apps, AI automation, design and enterprise solutions from Tarispace."
+    },
+    {
+      "id": "detail_custom-software-development_challenges_0",
+      "label": "Challenges 1",
+      "group": "Service page: Custom Software Development",
+      "kind": "text",
+      "defaultValue": "Work spread across disconnected tools"
+    },
+    {
+      "id": "detail_custom-software-development_challenges_1",
+      "label": "Challenges 2",
+      "group": "Service page: Custom Software Development",
+      "kind": "text",
+      "defaultValue": "Manual tasks that are difficult to monitor"
+    },
+    {
+      "id": "detail_custom-software-development_challenges_2",
+      "label": "Challenges 3",
+      "group": "Service page: Custom Software Development",
+      "kind": "text",
+      "defaultValue": "Legacy systems that are difficult to extend"
+    },
+    {
+      "id": "detail_custom-software-development_challenges_3",
+      "label": "Challenges 4",
+      "group": "Service page: Custom Software Development",
+      "kind": "text",
+      "defaultValue": "Requirements that do not fit off-the-shelf software"
+    },
+    {
+      "id": "detail_custom-software-development_approach_0",
+      "label": "Approach 1",
+      "group": "Service page: Custom Software Development",
+      "kind": "text",
+      "defaultValue": "Frame the operational problem and desired outcome."
+    },
+    {
+      "id": "detail_custom-software-development_approach_1",
+      "label": "Approach 2",
+      "group": "Service page: Custom Software Development",
+      "kind": "text",
+      "defaultValue": "Agree on the essential features for the first release."
+    },
+    {
+      "id": "detail_custom-software-development_approach_2",
+      "label": "Approach 3",
+      "group": "Service page: Custom Software Development",
+      "kind": "text",
+      "defaultValue": "Design and validate critical workflows."
+    },
+    {
+      "id": "detail_custom-software-development_approach_3",
+      "label": "Approach 4",
+      "group": "Service page: Custom Software Development",
+      "kind": "text",
+      "defaultValue": "Build in reviewable stages with quality checks."
+    },
+    {
+      "id": "detail_custom-software-development_approach_4",
+      "label": "Approach 5",
+      "group": "Service page: Custom Software Development",
+      "kind": "text",
+      "defaultValue": "Prepare the release, documentation, and support path."
+    },
+    {
+      "id": "detail_custom-software-development_benefits_0",
+      "label": "Benefits 1",
+      "group": "Service page: Custom Software Development",
+      "kind": "text",
+      "defaultValue": "Software aligned to approved requirements"
+    },
+    {
+      "id": "detail_custom-software-development_benefits_1",
+      "label": "Benefits 2",
+      "group": "Service page: Custom Software Development",
+      "kind": "text",
+      "defaultValue": "A clearer foundation for future change"
+    },
+    {
+      "id": "detail_custom-software-development_benefits_2",
+      "label": "Benefits 3",
+      "group": "Service page: Custom Software Development",
+      "kind": "text",
+      "defaultValue": "Less reliance on fragmented workflows"
+    },
+    {
+      "id": "detail_custom-software-development_benefits_3",
+      "label": "Benefits 4",
+      "group": "Service page: Custom Software Development",
+      "kind": "text",
+      "defaultValue": "Improved maintainability and operational visibility"
+    },
+    {
+      "id": "detail_web-application-development_challenges_0",
+      "label": "Challenges 1",
+      "group": "Service page: Web Applications",
+      "kind": "text",
+      "defaultValue": "Services that need an easier online customer journey"
+    },
+    {
+      "id": "detail_web-application-development_challenges_1",
+      "label": "Challenges 2",
+      "group": "Service page: Web Applications",
+      "kind": "text",
+      "defaultValue": "Internal workflows spread across unsuitable tools"
+    },
+    {
+      "id": "detail_web-application-development_challenges_2",
+      "label": "Challenges 3",
+      "group": "Service page: Web Applications",
+      "kind": "text",
+      "defaultValue": "Customer journeys with avoidable friction"
+    },
+    {
+      "id": "detail_web-application-development_challenges_3",
+      "label": "Challenges 4",
+      "group": "Service page: Web Applications",
+      "kind": "text",
+      "defaultValue": "Platforms that need a maintainable modern foundation"
+    },
+    {
+      "id": "detail_web-application-development_approach_0",
+      "label": "Approach 1",
+      "group": "Service page: Web Applications",
+      "kind": "text",
+      "defaultValue": "Map users, tasks, and service constraints."
+    },
+    {
+      "id": "detail_web-application-development_approach_1",
+      "label": "Approach 2",
+      "group": "Service page: Web Applications",
+      "kind": "text",
+      "defaultValue": "Organise information and map the main user journeys."
+    },
+    {
+      "id": "detail_web-application-development_approach_2",
+      "label": "Approach 3",
+      "group": "Service page: Web Applications",
+      "kind": "text",
+      "defaultValue": "Prototype and validate important interactions."
+    },
+    {
+      "id": "detail_web-application-development_approach_3",
+      "label": "Approach 4",
+      "group": "Service page: Web Applications",
+      "kind": "text",
+      "defaultValue": "Build the application in stages that can be tested."
+    },
+    {
+      "id": "detail_web-application-development_approach_4",
+      "label": "Approach 5",
+      "group": "Service page: Web Applications",
+      "kind": "text",
+      "defaultValue": "Review accessibility, performance, and release readiness."
+    },
+    {
+      "id": "detail_web-application-development_benefits_0",
+      "label": "Benefits 1",
+      "group": "Service page: Web Applications",
+      "kind": "text",
+      "defaultValue": "Consistent access across modern devices"
+    },
+    {
+      "id": "detail_web-application-development_benefits_1",
+      "label": "Benefits 2",
+      "group": "Service page: Web Applications",
+      "kind": "text",
+      "defaultValue": "Clearer digital workflows"
+    },
+    {
+      "id": "detail_web-application-development_benefits_2",
+      "label": "Benefits 3",
+      "group": "Service page: Web Applications",
+      "kind": "text",
+      "defaultValue": "A foundation designed for iteration"
+    },
+    {
+      "id": "detail_web-application-development_benefits_3",
+      "label": "Benefits 4",
+      "group": "Service page: Web Applications",
+      "kind": "text",
+      "defaultValue": "Improved usability and maintainability"
+    },
+    {
+      "id": "detail_mobile-application-development_challenges_0",
+      "label": "Challenges 1",
+      "group": "Service page: Mobile Application Development",
+      "kind": "text",
+      "defaultValue": "Services that need convenient mobile access"
+    },
+    {
+      "id": "detail_mobile-application-development_challenges_1",
+      "label": "Challenges 2",
+      "group": "Service page: Mobile Application Development",
+      "kind": "text",
+      "defaultValue": "Field or distributed workflows"
+    },
+    {
+      "id": "detail_mobile-application-development_challenges_2",
+      "label": "Challenges 3",
+      "group": "Service page: Mobile Application Development",
+      "kind": "text",
+      "defaultValue": "Inconsistent experiences across devices"
+    },
+    {
+      "id": "detail_mobile-application-development_challenges_3",
+      "label": "Challenges 4",
+      "group": "Service page: Mobile Application Development",
+      "kind": "text",
+      "defaultValue": "Mobile concepts without a validated product scope"
+    },
+    {
+      "id": "detail_mobile-application-development_approach_0",
+      "label": "Approach 1",
+      "group": "Service page: Mobile Application Development",
+      "kind": "text",
+      "defaultValue": "Validate why a mobile application is the right channel."
+    },
+    {
+      "id": "detail_mobile-application-development_approach_1",
+      "label": "Approach 2",
+      "group": "Service page: Mobile Application Development",
+      "kind": "text",
+      "defaultValue": "Prioritize the essential mobile journeys."
+    },
+    {
+      "id": "detail_mobile-application-development_approach_2",
+      "label": "Approach 3",
+      "group": "Service page: Mobile Application Development",
+      "kind": "text",
+      "defaultValue": "Prototype interactions for target devices."
+    },
+    {
+      "id": "detail_mobile-application-development_approach_3",
+      "label": "Approach 4",
+      "group": "Service page: Mobile Application Development",
+      "kind": "text",
+      "defaultValue": "Develop and test against approved requirements."
+    },
+    {
+      "id": "detail_mobile-application-development_approach_4",
+      "label": "Approach 5",
+      "group": "Service page: Mobile Application Development",
+      "kind": "text",
+      "defaultValue": "Prepare release assets and an iteration plan."
+    },
+    {
+      "id": "detail_mobile-application-development_benefits_0",
+      "label": "Benefits 1",
+      "group": "Service page: Mobile Application Development",
+      "kind": "text",
+      "defaultValue": "Convenient access to services on mobile devices"
+    },
+    {
+      "id": "detail_mobile-application-development_benefits_1",
+      "label": "Benefits 2",
+      "group": "Service page: Mobile Application Development",
+      "kind": "text",
+      "defaultValue": "Consistent interaction patterns"
+    },
+    {
+      "id": "detail_mobile-application-development_benefits_2",
+      "label": "Benefits 3",
+      "group": "Service page: Mobile Application Development",
+      "kind": "text",
+      "defaultValue": "A focused initial release"
+    },
+    {
+      "id": "detail_mobile-application-development_benefits_3",
+      "label": "Benefits 4",
+      "group": "Service page: Mobile Application Development",
+      "kind": "text",
+      "defaultValue": "A clear plan for improving the app after release"
+    },
+    {
+      "id": "detail_artificial-intelligence-automation_challenges_0",
+      "label": "Challenges 1",
+      "group": "Service page: Artificial Intelligence and Automation",
+      "kind": "text",
+      "defaultValue": "Repetitive knowledge or operational tasks"
+    },
+    {
+      "id": "detail_artificial-intelligence-automation_challenges_1",
+      "label": "Challenges 2",
+      "group": "Service page: Artificial Intelligence and Automation",
+      "kind": "text",
+      "defaultValue": "Slow movement of information between systems"
+    },
+    {
+      "id": "detail_artificial-intelligence-automation_challenges_2",
+      "label": "Challenges 3",
+      "group": "Service page: Artificial Intelligence and Automation",
+      "kind": "text",
+      "defaultValue": "Unstructured information that is difficult to use"
+    },
+    {
+      "id": "detail_artificial-intelligence-automation_challenges_3",
+      "label": "Challenges 4",
+      "group": "Service page: Artificial Intelligence and Automation",
+      "kind": "text",
+      "defaultValue": "AI ideas without clear controls or success criteria"
+    },
+    {
+      "id": "detail_artificial-intelligence-automation_approach_0",
+      "label": "Approach 1",
+      "group": "Service page: Artificial Intelligence and Automation",
+      "kind": "text",
+      "defaultValue": "Identify a specific, measurable workflow problem."
+    },
+    {
+      "id": "detail_artificial-intelligence-automation_approach_1",
+      "label": "Approach 2",
+      "group": "Service page: Artificial Intelligence and Automation",
+      "kind": "text",
+      "defaultValue": "Assess data, risk, and oversight requirements."
+    },
+    {
+      "id": "detail_artificial-intelligence-automation_approach_2",
+      "label": "Approach 3",
+      "group": "Service page: Artificial Intelligence and Automation",
+      "kind": "text",
+      "defaultValue": "Prototype a focused workflow before expanding it."
+    },
+    {
+      "id": "detail_artificial-intelligence-automation_approach_3",
+      "label": "Approach 4",
+      "group": "Service page: Artificial Intelligence and Automation",
+      "kind": "text",
+      "defaultValue": "Test outputs and failure paths with users."
+    },
+    {
+      "id": "detail_artificial-intelligence-automation_approach_4",
+      "label": "Approach 5",
+      "group": "Service page: Artificial Intelligence and Automation",
+      "kind": "text",
+      "defaultValue": "Define monitoring, failure handling and human review."
+    },
+    {
+      "id": "detail_artificial-intelligence-automation_benefits_0",
+      "label": "Benefits 1",
+      "group": "Service page: Artificial Intelligence and Automation",
+      "kind": "text",
+      "defaultValue": "Less friction in suitable repeatable work"
+    },
+    {
+      "id": "detail_artificial-intelligence-automation_benefits_1",
+      "label": "Benefits 2",
+      "group": "Service page: Artificial Intelligence and Automation",
+      "kind": "text",
+      "defaultValue": "More consistent information flow"
+    },
+    {
+      "id": "detail_artificial-intelligence-automation_benefits_2",
+      "label": "Benefits 3",
+      "group": "Service page: Artificial Intelligence and Automation",
+      "kind": "text",
+      "defaultValue": "Clearer human oversight"
+    },
+    {
+      "id": "detail_artificial-intelligence-automation_benefits_3",
+      "label": "Benefits 4",
+      "group": "Service page: Artificial Intelligence and Automation",
+      "kind": "text",
+      "defaultValue": "Evidence for deciding whether to expand automation"
+    },
+    {
+      "id": "detail_ui-ux-design_challenges_0",
+      "label": "Challenges 1",
+      "group": "Service page: UI/UX Design",
+      "kind": "text",
+      "defaultValue": "Digital journeys that confuse or delay users"
+    },
+    {
+      "id": "detail_ui-ux-design_challenges_1",
+      "label": "Challenges 2",
+      "group": "Service page: UI/UX Design",
+      "kind": "text",
+      "defaultValue": "Inconsistent interface patterns"
+    },
+    {
+      "id": "detail_ui-ux-design_challenges_2",
+      "label": "Challenges 3",
+      "group": "Service page: UI/UX Design",
+      "kind": "text",
+      "defaultValue": "Product ideas that need validation before engineering"
+    },
+    {
+      "id": "detail_ui-ux-design_challenges_3",
+      "label": "Challenges 4",
+      "group": "Service page: UI/UX Design",
+      "kind": "text",
+      "defaultValue": "Complex information that needs a clearer structure"
+    },
+    {
+      "id": "detail_ui-ux-design_approach_0",
+      "label": "Approach 1",
+      "group": "Service page: UI/UX Design",
+      "kind": "text",
+      "defaultValue": "Understand users, tasks, and constraints."
+    },
+    {
+      "id": "detail_ui-ux-design_approach_1",
+      "label": "Approach 2",
+      "group": "Service page: UI/UX Design",
+      "kind": "text",
+      "defaultValue": "Map journeys and information structure."
+    },
+    {
+      "id": "detail_ui-ux-design_approach_2",
+      "label": "Approach 3",
+      "group": "Service page: UI/UX Design",
+      "kind": "text",
+      "defaultValue": "Explore interface options and test important interactions."
+    },
+    {
+      "id": "detail_ui-ux-design_approach_3",
+      "label": "Approach 4",
+      "group": "Service page: UI/UX Design",
+      "kind": "text",
+      "defaultValue": "Refine a coherent visual and interaction system."
+    },
+    {
+      "id": "detail_ui-ux-design_approach_4",
+      "label": "Approach 5",
+      "group": "Service page: UI/UX Design",
+      "kind": "text",
+      "defaultValue": "Document decisions for implementation."
+    },
+    {
+      "id": "detail_ui-ux-design_benefits_0",
+      "label": "Benefits 1",
+      "group": "Service page: UI/UX Design",
+      "kind": "text",
+      "defaultValue": "Clearer product decisions before development"
+    },
+    {
+      "id": "detail_ui-ux-design_benefits_1",
+      "label": "Benefits 2",
+      "group": "Service page: UI/UX Design",
+      "kind": "text",
+      "defaultValue": "More coherent user journeys"
+    },
+    {
+      "id": "detail_ui-ux-design_benefits_2",
+      "label": "Benefits 3",
+      "group": "Service page: UI/UX Design",
+      "kind": "text",
+      "defaultValue": "Reusable interface patterns"
+    },
+    {
+      "id": "detail_ui-ux-design_benefits_3",
+      "label": "Benefits 4",
+      "group": "Service page: UI/UX Design",
+      "kind": "text",
+      "defaultValue": "Reduced ambiguity between design and engineering"
+    },
+    {
+      "id": "detail_enterprise-digital-solutions_challenges_0",
+      "label": "Challenges 1",
+      "group": "Service page: Enterprise Digital Solutions",
+      "kind": "text",
+      "defaultValue": "Critical processes distributed across disconnected systems"
+    },
+    {
+      "id": "detail_enterprise-digital-solutions_challenges_1",
+      "label": "Challenges 2",
+      "group": "Service page: Enterprise Digital Solutions",
+      "kind": "text",
+      "defaultValue": "Limited visibility across business operations"
+    },
+    {
+      "id": "detail_enterprise-digital-solutions_challenges_2",
+      "label": "Challenges 3",
+      "group": "Service page: Enterprise Digital Solutions",
+      "kind": "text",
+      "defaultValue": "Modernization programmes with unclear priorities"
+    },
+    {
+      "id": "detail_enterprise-digital-solutions_challenges_3",
+      "label": "Challenges 4",
+      "group": "Service page: Enterprise Digital Solutions",
+      "kind": "text",
+      "defaultValue": "Technology choices that need stronger governance"
+    },
+    {
+      "id": "detail_enterprise-digital-solutions_approach_0",
+      "label": "Approach 1",
+      "group": "Service page: Enterprise Digital Solutions",
+      "kind": "text",
+      "defaultValue": "Assess the current operating and system landscape."
+    },
+    {
+      "id": "detail_enterprise-digital-solutions_approach_1",
+      "label": "Approach 2",
+      "group": "Service page: Enterprise Digital Solutions",
+      "kind": "text",
+      "defaultValue": "Prioritize needs by value, risk, and dependency."
+    },
+    {
+      "id": "detail_enterprise-digital-solutions_approach_2",
+      "label": "Approach 3",
+      "group": "Service page: Enterprise Digital Solutions",
+      "kind": "text",
+      "defaultValue": "Define the target architecture and a phased delivery plan."
+    },
+    {
+      "id": "detail_enterprise-digital-solutions_approach_3",
+      "label": "Approach 4",
+      "group": "Service page: Enterprise Digital Solutions",
+      "kind": "text",
+      "defaultValue": "Deliver and validate capabilities incrementally."
+    },
+    {
+      "id": "detail_enterprise-digital-solutions_approach_4",
+      "label": "Approach 5",
+      "group": "Service page: Enterprise Digital Solutions",
+      "kind": "text",
+      "defaultValue": "Support adoption, documentation, and responsible evolution."
+    },
+    {
+      "id": "detail_enterprise-digital-solutions_benefits_0",
+      "label": "Benefits 1",
+      "group": "Service page: Enterprise Digital Solutions",
+      "kind": "text",
+      "defaultValue": "A clearer modernization roadmap"
+    },
+    {
+      "id": "detail_enterprise-digital-solutions_benefits_1",
+      "label": "Benefits 2",
+      "group": "Service page: Enterprise Digital Solutions",
+      "kind": "text",
+      "defaultValue": "Better alignment between systems and operations"
+    },
+    {
+      "id": "detail_enterprise-digital-solutions_benefits_2",
+      "label": "Benefits 3",
+      "group": "Service page: Enterprise Digital Solutions",
+      "kind": "text",
+      "defaultValue": "Reduced fragmentation over time"
+    },
+    {
+      "id": "detail_enterprise-digital-solutions_benefits_3",
+      "label": "Benefits 4",
+      "group": "Service page: Enterprise Digital Solutions",
+      "kind": "text",
+      "defaultValue": "Systems designed to support changing requirements"
+    },
+    {
+      "id": "detail_kicker",
+      "label": "kicker",
+      "group": "Service detail page shared text",
+      "kind": "text",
+      "defaultValue": "TARISPACE SERVICES"
+    },
+    {
+      "id": "detail_headline",
+      "label": "headline",
+      "group": "Service detail page shared text",
+      "kind": "text",
+      "defaultValue": "Built Around Your Needs."
+    },
+    {
+      "id": "detail_overview_title",
+      "label": "overview title",
+      "group": "Service detail page shared text",
+      "kind": "text",
+      "defaultValue": "Technology That Fits the Work."
+    },
+    {
+      "id": "detail_approach_title",
+      "label": "approach title",
+      "group": "Service detail page shared text",
+      "kind": "text",
+      "defaultValue": "A Clear Path to Delivery."
+    },
+    {
+      "id": "detail_approach_desc",
+      "label": "approach desc",
+      "group": "Service detail page shared text",
+      "kind": "text",
+      "defaultValue": "We work in defined stages, with the scope and decisions visible along the way."
+    },
+    {
+      "id": "detail_benefits_title",
+      "label": "benefits title",
+      "group": "Service detail page shared text",
+      "kind": "text",
+      "defaultValue": "What This Service Can Help Achieve."
+    },
+    {
+      "id": "detail_cta_title",
+      "label": "cta title",
+      "group": "Service detail page shared text",
+      "kind": "text",
+      "defaultValue": "Let’s Discuss Your Requirements."
+    },
+    {
+      "id": "detail_cta_desc",
+      "label": "cta desc",
+      "group": "Service detail page shared text",
+      "kind": "text",
+      "defaultValue": "Tell us what you want to build or improve, and we can agree on the right approach."
     }
   ],
   "portfolio": [
@@ -2597,6 +3213,20 @@
       "group": "Contact form",
       "kind": "text",
       "defaultValue": "Start with a few details about your business and the project you have in mind. Required fields are marked with an asterisk."
+    },
+    {
+      "id": "careers_kicker",
+      "label": "careers kicker",
+      "group": "Published updates",
+      "kind": "text",
+      "defaultValue": "CAREERS"
+    },
+    {
+      "id": "careers_title",
+      "label": "careers title",
+      "group": "Published updates",
+      "kind": "text",
+      "defaultValue": "Work with Tarispace."
     }
   ],
   "footer": [

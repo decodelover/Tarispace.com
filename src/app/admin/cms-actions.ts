@@ -24,7 +24,7 @@ function done(path: string, message: string, tone: "success" | "error" = "succes
 async function adminClient() { await requireAdmin(); return createClient(); }
 function publicPaths(table: keyof typeof routes, slug?: string) {
   revalidatePath(routes[table]);
-  if (table === "services") { revalidatePath("/services"); if (slug) revalidatePath(`/services/${slug}`); }
+  if (table === "services") { revalidatePath("/services"); revalidatePath("/contact"); revalidatePath("/sitemap.xml"); if (slug) revalidatePath(`/services/${slug}`); }
   if (table === "solutions") { revalidatePath("/"); revalidatePath("/portfolio"); revalidatePath("/solutions"); if (slug) revalidatePath(`/solutions/${slug}`); }
   if (table === "posts") { revalidatePath("/about"); revalidatePath("/insights"); if (slug) revalidatePath(`/insights/${slug}`); }
   if (table === "case_studies") { revalidatePath("/"); revalidatePath("/portfolio"); revalidatePath("/case-studies"); }
