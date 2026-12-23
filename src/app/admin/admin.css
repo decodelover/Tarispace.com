@@ -79,8 +79,11 @@ body:has(.admin-area) > a[href="#main-content"] { display:none; }
 .admin-kpi-value { color:#21211f; font-size:34px; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:-.05em; line-height:1.15; margin-top:9px; }
 .admin-kpi-note { color:#6d6b64; font-size:11px; margin-top:4px; }
 .admin-data-warning { border-left:3px solid #d4af37; padding:9px 12px; background:#fff8e4; font-size:12px; color:#68511b; margin-top:12px; }
-.admin-work-grid { display:grid; gap:16px; margin-top:22px; grid-template-columns:minmax(0,1fr); align-items:start; }
+.admin-work-grid { display:grid; gap:16px; margin-top:22px; grid-template-columns:minmax(0,1fr); align-items:stretch; }
 .admin-surface { border:1px solid var(--admin-border); border-radius:8px; background:#fff; min-width:0; overflow:hidden; }
+.admin-work-grid > .admin-surface { display:flex; flex-direction:column; }
+.admin-work-grid .admin-dashboard-empty { flex:1; }
+.admin-inventory-footer { margin-top:auto; }
 .admin-surface-header { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:19px 20px 16px; border-bottom:1px solid var(--admin-border); }
 .admin-surface-header h2 { font-size:15px; font-weight:800; letter-spacing:-.022em; }
 .admin-surface-header p { margin-top:3px; font-size:12px; color:var(--admin-muted); }
@@ -127,7 +130,7 @@ body:has(.admin-area) > a[href="#main-content"] { display:none; }
 .admin-editor-form { padding:clamp(16px,3vw,30px); }
 .admin-editor-form > h2 { padding-bottom:15px; border-bottom:1px solid var(--admin-border); }
 .admin-editor-form > button[type=submit] { min-height:46px; }
-.admin-record-header,.admin-record-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(90px,.32fr) auto; align-items:center; padding:13px 18px; gap:16px; }
+.admin-record-header,.admin-record-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(94px,.26fr) 246px; align-items:center; padding:13px 18px; gap:16px; }
 .admin-record-header { background:#faf9f6; color:var(--admin-muted); text-transform:uppercase; letter-spacing:.05em; font-size:10px; font-weight:800; border-bottom:1px solid var(--admin-border); }
 .admin-record-row + .admin-record-row { border-top:1px solid var(--admin-border); }
 .admin-record-row { min-height:76px; }
